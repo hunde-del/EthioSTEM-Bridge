@@ -6,11 +6,13 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Science
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import com.ethiostem.bridge.ui.AiAssistantScreen
 import com.ethiostem.bridge.ui.BilingualReaderScreen
 import com.ethiostem.bridge.ui.VirtualLabScreen
 import com.ethiostem.bridge.ui.theme.EthioSTEMBridgeTheme
@@ -46,12 +48,20 @@ fun MainAppScaffold() {
                     icon = { Icon(Icons.Default.Science, contentDescription = "Virtual Lab") },
                     label = { Text("Virtual Lab") }
                 )
+                NavigationBarItem(
+                    selected = selectedTab == 2,
+                    onClick = { selectedTab = 2 },
+                    icon = { Icon(Icons.Default.AutoAwesome, contentDescription = "AI Helper") },
+                    label = { Text("AI Helper") }
+                )
             }
         }
     ) { innerPadding ->
+        val bottomModifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding())
         when (selectedTab) {
-            0 -> BilingualReaderScreen(modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding()))
-            1 -> VirtualLabScreen(modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding()))
+            0 -> BilingualReaderScreen(modifier = bottomModifier)
+            1 -> VirtualLabScreen(modifier = bottomModifier)
+            2 -> AiAssistantScreen(modifier = bottomModifier)
         }
     }
 }
