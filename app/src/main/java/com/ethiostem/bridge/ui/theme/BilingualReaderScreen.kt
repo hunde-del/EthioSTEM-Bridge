@@ -1,12 +1,13 @@
 package com.ethiostem.bridge.ui
 
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -27,9 +28,12 @@ enum class MotherTongue(val label: String) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BilingualReaderScreen(modifier: Modifier = Modifier) {
-    val chapters = remember { OfflineStemRepository.getChapters() }
-    var selectedChapter by remember { mutableStateOf(chapters.first()) }
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val chapters = remember { OfflineStemRepository.loadFromAssets(context) }
+    var selectedChapter by remember { mutableStateOf(chapters.firstOrNull()) }
     var selectedLang by remember { mutableStateOf(MotherTongue.AMHARIC) }
+
+    val currentChapter = selectedChapter ?: return
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -38,7 +42,7 @@ fun BilingualReaderScreen(modifier: Modifier = Modifier) {
                 title = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
-                            imageVector = Icons.Default.MenuBook,
+                            imageVector = Icons.AutoMirrored.Filled.MenuBook,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary
                         )
@@ -87,7 +91,7 @@ fun BilingualReaderScreen(modifier: Modifier = Modifier) {
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(chapters) { chapter ->
                         FilterChip(
-                            selected = chapter.id == selectedChapter.id,
+                            selected = chapter.id == currentChapter.id,
                             onClick = { selectedChapter = chapter },
                             label = { Text("G${chapter.grade} ${chapter.subject}") }
                         )
@@ -97,11 +101,11 @@ fun BilingualReaderScreen(modifier: Modifier = Modifier) {
 
             // Chapter Title Header Card
             item {
-                ChapterHeaderCard(chapter = selectedChapter, lang = selectedLang)
+                ChapterHeaderCard(chapter = currentChapter, lang = selectedLang)
             }
 
             // Bilingual Sections
-            items(selectedChapter.sections) { section ->
+            items(currentChapter.sections) { section ->
                 BilingualSectionCard(section = section, lang = selectedLang)
             }
 
@@ -115,7 +119,7 @@ fun BilingualReaderScreen(modifier: Modifier = Modifier) {
                 )
             }
 
-            items(selectedChapter.glossary) { term ->
+            items(currentChapter.glossary) { term ->
                 GlossaryCard(term = term, lang = selectedLang)
             }
         }

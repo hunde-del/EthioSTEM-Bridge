@@ -1,5 +1,9 @@
 package com.ethiostem.bridge.ui
 
+import android.net.Uri
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -8,22 +12,51 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.ethiostem.bridge.domain.OfflineStemAiEngine
+import com.ethiostem.bridge.util.TextbookOcrHelper
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AiAssistantScreen(modifier: Modifier = Modifier) {
+    val context = LocalContext.current
     var query by remember { mutableStateOf("") }
     var response by remember { mutableStateOf(OfflineStemAiEngine.askQuestion("")) }
-    val quickPrompts = listOf("Velocity", "Mitochondria", "Ohm's Law", "Scalar", "ATP", "Displacement")
+    var isScanning by remember { mutableStateOf(false) }
+    var pendingImageUri by remember { mutableStateOf<Uri?>(null) }
+    val quickPrompts = listOf("Velocity", "Mitochondria", "Ohm's Law", "pH Scale", "Scalar", "ATP")
+
+    // High-Resolution Camera Launcher for Offline Textbook OCR
+    val cameraLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.TakePicture()
+    ) { success ->
+        val uri = pendingImageUri
+        if (success && uri != null) {
+            isScanning = true
+            TextbookOcrHelper.extractTextFromUri(
+                context = context,
+                imageUri = uri,
+                onSuccess = { scannedText ->
+                    isScanning = false
+                    query = scannedText
+                    response = OfflineStemAiEngine.askQuestion(scannedText)
+                },
+                onError = { errorMsg ->
+                    isScanning = false
+                    Toast.makeText(context, errorMsg, Toast.LENGTH_LONG).show()
+                }
+            )
+        }
+    }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -38,7 +71,7 @@ fun AiAssistantScreen(modifier: Modifier = Modifier) {
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Offline AI Bridge",
+                            text = "Offline AI & Scanner",
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold
                         )
@@ -55,15 +88,35 @@ fun AiAssistantScreen(modifier: Modifier = Modifier) {
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            // Search / Textbook Paragraph Input
+            // Scan Physical Textbook Button
+            FilledTonalButton(
+                onClick = {
+                    val newUri = TextbookOcrHelper.createTempImageUri(context)
+                    pendingImageUri = newUri
+                    cameraLauncher.launch(newUri)
+                },
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(50.dp)
+            ) {
+                Icon(Icons.Default.CameraAlt, contentDescription = "Scan Textbook")
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = if (isScanning) "Reading Textbook Text..." else "Scan English Textbook Page (HD OCR)",
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+
+            // Search / Scanned Text Input
             OutlinedTextField(
                 value = query,
                 onValueChange = {
                     query = it
                     response = OfflineStemAiEngine.askQuestion(it)
                 },
-                label = { Text("Enter English STEM term or sentence") },
-                placeholder = { Text("e.g., What is mitochondria or velocity?") },
+                label = { Text("Scanned or typed English STEM text") },
+                placeholder = { Text("e.g., What is mitochondria or pH scale?") },
                 leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                 trailingIcon = {
                     if (query.isNotEmpty()) {
