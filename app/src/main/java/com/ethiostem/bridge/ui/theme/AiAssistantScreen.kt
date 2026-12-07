@@ -14,6 +14,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.FileUpload
 import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
@@ -26,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import com.ethiostem.bridge.domain.LocalNeuralLlmHelper
 import com.ethiostem.bridge.domain.OfflineStemAiEngine
 import com.ethiostem.bridge.util.DeviceCapabilityHelper
+import com.ethiostem.bridge.util.ModelFileHelper
 import com.ethiostem.bridge.util.TextbookOcrHelper
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -36,6 +38,9 @@ fun AiAssistantScreen(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
     val aiStatus = remember { DeviceCapabilityHelper.getDeviceAiStatus(context) }
+
+    var isModelImported by remember { mutableStateOf(ModelFileHelper.isModelAvailable(context)) }
+    var isImportingModel by remember { mutableStateOf(false) }
 
     var query by remember { mutableStateOf("") }
     var response by remember { mutableStateOf(OfflineStemAiEngine.askQuestion("")) }
@@ -65,6 +70,37 @@ fun AiAssistantScreen(modifier: Modifier = Modifier) {
             }
         } else {
             isGeneratingNeural = false
+        }
+    }
+
+    // File Picker for Local Gemma .task Model
+    val modelPickerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) {
+            isImportingModel = true
+            coroutineScope.launch {
+                val result = ModelFileHelper.importModelFromUri(context, uri)
+                isImportingModel = false
+                result.onSuccess {
+                    LocalNeuralLlmHelper.close()
+                    isModelImported = ModelFileHelper.isModelAvailable(context)
+                    Toast.makeText(
+                        context,
+                        "Offline Neural Model imported successfully!",
+                        Toast.LENGTH_LONG
+                    ).show()
+                    if (query.isNotBlank()) {
+                        processQueryHybrid(query)
+                    }
+                }.onFailure { error ->
+                    Toast.makeText(
+                        context,
+                        "Import failed: ${error.localizedMessage ?: "Unknown error"}",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
         }
     }
 
@@ -120,29 +156,68 @@ fun AiAssistantScreen(modifier: Modifier = Modifier) {
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            // Live Device RAM & Hybrid AI Status Banner
+            // Live Device RAM & Hybrid AI Status Banner + Model Import Picker
             Surface(
                 color = MaterialTheme.colorScheme.secondaryContainer,
                 shape = RoundedCornerShape(12.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Memory,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSecondaryContainer,
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        text = aiStatus.statusLabel,
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSecondaryContainer
-                    )
+                Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            imageVector = Icons.Default.Memory,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = if (aiStatus.supportsNeuralLlm && isModelImported) {
+                                "Neural AI Ready (Offline Gemma Model Active)"
+                            } else {
+                                aiStatus.statusLabel
+                            },
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer
+                        )
+                    }
+
+                    if (aiStatus.supportsNeuralLlm && !isModelImported) {
+                        Spacer(modifier = Modifier.height(8.dp))
+                        OutlinedButton(
+                            onClick = {
+                                try {
+                                    modelPickerLauncher.launch(arrayOf("*/*"))
+                                } catch (e: Exception) {
+                                    Toast.makeText(
+                                        context,
+                                        e.localizedMessage ?: "Unable to open file picker",
+                                        Toast.LENGTH_LONG
+                                    ).show()
+                                }
+                            },
+                            enabled = !isImportingModel,
+                            shape = RoundedCornerShape(10.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.FileUpload,
+                                contentDescription = "Import AI Model",
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = if (isImportingModel) {
+                                    "Importing Model File..."
+                                } else {
+                                    "Import Gemma (.task) Offline Model"
+                                },
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
                 }
             }
 

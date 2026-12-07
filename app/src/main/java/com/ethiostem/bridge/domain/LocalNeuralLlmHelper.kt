@@ -2,6 +2,7 @@ package com.ethiostem.bridge.domain
 
 import android.content.Context
 import com.ethiostem.bridge.util.DeviceCapabilityHelper
+import com.ethiostem.bridge.util.ModelFileHelper
 import com.google.mediapipe.tasks.genai.llminference.LlmInference
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -12,14 +13,14 @@ object LocalNeuralLlmHelper {
 
     fun isReady(context: Context): Boolean {
         val status = DeviceCapabilityHelper.getDeviceAiStatus(context)
-        return status.supportsNeuralLlm && status.isModelDownloaded
+        return status.supportsNeuralLlm && ModelFileHelper.isModelAvailable(context)
     }
 
     suspend fun generateStemExplanation(context: Context, textbookText: String): Result<String> =
         withContext(Dispatchers.IO) {
             try {
-                val modelFile = DeviceCapabilityHelper.getModelFilePath(context)
-                if (!modelFile.exists()) {
+                val modelFile = ModelFileHelper.getModelFile(context)
+                if (!ModelFileHelper.isModelAvailable(context)) {
                     return@withContext Result.failure(IllegalStateException("Offline neural model file not found."))
                 }
 
