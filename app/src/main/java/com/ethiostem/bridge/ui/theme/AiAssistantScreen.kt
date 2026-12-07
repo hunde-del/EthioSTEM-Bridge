@@ -14,6 +14,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -22,18 +23,50 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.ethiostem.bridge.domain.LocalNeuralLlmHelper
 import com.ethiostem.bridge.domain.OfflineStemAiEngine
+import com.ethiostem.bridge.util.DeviceCapabilityHelper
 import com.ethiostem.bridge.util.TextbookOcrHelper
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AiAssistantScreen(modifier: Modifier = Modifier) {
     val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
+    val aiStatus = remember { DeviceCapabilityHelper.getDeviceAiStatus(context) }
+
     var query by remember { mutableStateOf("") }
     var response by remember { mutableStateOf(OfflineStemAiEngine.askQuestion("")) }
+    var neuralSummary by remember { mutableStateOf<String?>(null) }
     var isScanning by remember { mutableStateOf(false) }
+    var isGeneratingNeural by remember { mutableStateOf(false) }
     var pendingImageUri by remember { mutableStateOf<Uri?>(null) }
+    var neuralJob by remember { mutableStateOf<Job?>(null) }
     val quickPrompts = listOf("Velocity", "Mitochondria", "Ohm's Law", "pH Scale", "Scalar", "ATP")
+
+    fun processQueryHybrid(text: String) {
+        neuralJob?.cancel()
+        query = text
+        response = OfflineStemAiEngine.askQuestion(text)
+        neuralSummary = null
+
+        if (text.isNotBlank() && LocalNeuralLlmHelper.isReady(context)) {
+            isGeneratingNeural = true
+            neuralJob = coroutineScope.launch {
+                val result = LocalNeuralLlmHelper.generateStemExplanation(context, text)
+                if (query == text) {
+                    isGeneratingNeural = false
+                    result.onSuccess { generated ->
+                        neuralSummary = generated
+                    }
+                }
+            }
+        } else {
+            isGeneratingNeural = false
+        }
+    }
 
     // High-Resolution Camera Launcher for Offline Textbook OCR
     val cameraLauncher = rememberLauncherForActivityResult(
@@ -47,8 +80,7 @@ fun AiAssistantScreen(modifier: Modifier = Modifier) {
                 imageUri = uri,
                 onSuccess = { scannedText ->
                     isScanning = false
-                    query = scannedText
-                    response = OfflineStemAiEngine.askQuestion(scannedText)
+                    processQueryHybrid(scannedText)
                 },
                 onError = { errorMsg ->
                     isScanning = false
@@ -86,15 +118,50 @@ fun AiAssistantScreen(modifier: Modifier = Modifier) {
                 .padding(innerPadding)
                 .padding(horizontal = 16.dp)
                 .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+            // Live Device RAM & Hybrid AI Status Banner
+            Surface(
+                color = MaterialTheme.colorScheme.secondaryContainer,
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Memory,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = aiStatus.statusLabel,
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer
+                    )
+                }
+            }
+
             // Scan Physical Textbook Button
             FilledTonalButton(
                 onClick = {
-                    val newUri = TextbookOcrHelper.createTempImageUri(context)
-                    pendingImageUri = newUri
-                    cameraLauncher.launch(newUri)
+                    try {
+                        val newUri = TextbookOcrHelper.createTempImageUri(context)
+                        pendingImageUri = newUri
+                        cameraLauncher.launch(newUri)
+                    } catch (e: Exception) {
+                        Toast.makeText(
+                            context,
+                            e.localizedMessage ?: "Unable to open camera",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
                 },
+                enabled = !isScanning,
                 shape = RoundedCornerShape(14.dp),
                 modifier = Modifier
                     .fillMaxWidth()
@@ -111,19 +178,13 @@ fun AiAssistantScreen(modifier: Modifier = Modifier) {
             // Search / Scanned Text Input
             OutlinedTextField(
                 value = query,
-                onValueChange = {
-                    query = it
-                    response = OfflineStemAiEngine.askQuestion(it)
-                },
+                onValueChange = { processQueryHybrid(it) },
                 label = { Text("Scanned or typed English STEM text") },
                 placeholder = { Text("e.g., What is mitochondria or pH scale?") },
                 leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                 trailingIcon = {
                     if (query.isNotEmpty()) {
-                        IconButton(onClick = {
-                            query = ""
-                            response = OfflineStemAiEngine.askQuestion("")
-                        }) {
+                        IconButton(onClick = { processQueryHybrid("") }) {
                             Icon(Icons.Default.Clear, contentDescription = "Clear")
                         }
                     }
@@ -136,12 +197,37 @@ fun AiAssistantScreen(modifier: Modifier = Modifier) {
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(quickPrompts) { sample ->
                     SuggestionChip(
-                        onClick = {
-                            query = sample
-                            response = OfflineStemAiEngine.askQuestion(sample)
-                        },
+                        onClick = { processQueryHybrid(sample) },
                         label = { Text(sample) }
                     )
+                }
+            }
+
+            // Optional Neural LLM Card (Shown when Gemma .task model is active)
+            if (isGeneratingNeural || neuralSummary != null) {
+                Card(
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer),
+                    shape = RoundedCornerShape(16.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(modifier = Modifier.padding(16.dp)) {
+                        Text(
+                            text = "On-Device Neural AI Tutor",
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onTertiaryContainer
+                        )
+                        Spacer(modifier = Modifier.height(6.dp))
+                        if (isGeneratingNeural) {
+                            LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                        } else {
+                            Text(
+                                text = neuralSummary.orEmpty(),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onTertiaryContainer
+                            )
+                        }
+                    }
                 }
             }
 
@@ -168,9 +254,7 @@ fun AiAssistantScreen(modifier: Modifier = Modifier) {
                         text = response.answerEn,
                         style = MaterialTheme.typography.bodyMedium
                     )
-
                     HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
-
                     Text(
                         text = "አማርኛ (Amharic)",
                         style = MaterialTheme.typography.labelLarge,
@@ -182,9 +266,7 @@ fun AiAssistantScreen(modifier: Modifier = Modifier) {
                         text = response.answerAm,
                         style = MaterialTheme.typography.bodyMedium
                     )
-
                     HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
-
                     Text(
                         text = "Afaan Oromoo",
                         style = MaterialTheme.typography.labelLarge,
