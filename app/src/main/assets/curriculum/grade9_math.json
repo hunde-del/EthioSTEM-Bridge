@@ -1,0 +1,30 @@
+[
+  {
+    "id": "g9_math_ch1",
+    "subject": "Mathematics",
+    "grade": 9,
+    "titleEn": "Unit 1: Real Numbers & Linear Equations",
+    "titleAm": "ምዕራፍ 1፦ እውነተኛ ቁጥሮች እና ሊኒየር እኩልታዎች",
+    "titleOm": "Boqonnaa 1: Lakkoofsota Dhugaa fi Himoota Walqixaa",
+    "sections": [
+      {
+        "sectionId": "g9_m1_s1",
+        "headingEn": "1.1 Real Number Sets & Properties",
+        "bodyEn": "Real numbers consist of Rational numbers (fractions and decimals) and Irrational numbers (e.g., √2, π) that cannot be expressed as simple ratios of integers.",
+        "explanationAm": "እውነተኛ ቁጥሮች ራሽናል ቁጥሮች (ክፍልፋዮች) እና ኢራሽናል ቁጥሮችን (ለምሳሌ፡ √2፣ π) ያጠቃልላሉ ።",
+        "explanationOm": "Lakkoofsonni dhugaa lakkoofsota raashinaalii fi irraashinaalii (fkn: √2, π) of keessatti qabatu.",
+        "keyTakeawayEn": "Real numbers span all continuous points on the mathematical number line."
+      }
+    ],
+    "glossary": [
+      {
+        "termEn": "Rational Number",
+        "termAm": "ራሽናል ቁጥር",
+        "termOm": "Lakkoofsa Raashinaalii",
+        "definitionEn": "Any number that can be expressed as a ratio p/q of integers.",
+        "definitionAm": "በክፍልፋይ p/q መልክ ሊጻፍ የሚችል ቁጥር ።",
+        "definitionOm": "Lakkoofsa bifa p/q tiin barreeffamuu danda'u."
+      }
+    ]
+  }
+]

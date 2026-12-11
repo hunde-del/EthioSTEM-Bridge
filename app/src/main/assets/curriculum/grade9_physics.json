@@ -1,0 +1,74 @@
+[
+  {
+    "id": "g9_phys_ch1",
+    "subject": "Physics",
+    "grade": 9,
+    "titleEn": "Unit 1: Physical Quantities & Measurement",
+    "titleAm": "ምዕራፍ 1፦ ፊዚካዊ መጠኖች እና ልኬት",
+    "titleOm": "Boqonnaa 1: Hammangaa Fisikaalaa fi Safara",
+    "sections": [
+      {
+        "sectionId": "g9_p1_s1",
+        "headingEn": "1.1 Scalar and Vector Quantities",
+        "bodyEn": "A scalar quantity has magnitude only (e.g., mass, time, speed, distance). A vector quantity has both magnitude and direction (e.g., velocity, force, displacement, acceleration).",
+        "explanationAm": "ስኬላር መጠን መጠን (magnitude) ብቻ ያለው ነው (ለምሳሌ፡ ስብስብ፣ ጊዜ፣ ፍጥነት)። ቬክተር መጠን ግን መጠን እና አቅጣጫ አለው (ለምሳሌ፡ የፍጥነት ለውጥ፣ ኃይል፣ መፈናቀል)።",
+        "explanationOm": "Hammi iskaalaarii hamma (magnitude) qofa qaba (fkn: ulfaatina, yeroo, ariitii). Hammi veektarii immoo hamma fi kallattii qaba (fkn: vailoosiitii, humna, tarkaanfii).",
+        "keyTakeawayEn": "Vectors require both numerical magnitude and specific spatial direction."
+      },
+      {
+        "sectionId": "g9_p1_s2",
+        "headingEn": "1.2 SI Base and Derived Units",
+        "bodyEn": "The International System of Units (SI) defines seven fundamental base units, including meter (m) for length, kilogram (kg) for mass, and second (s) for time. Derived units are built from base units, such as Newton (kg·m/s²) for force.",
+        "explanationAm": "የዓለም አቀፍ መለኪያ ሥርዓት (SI) ሰባት መሠረታዊ መለኪያዎችን ይይዛል (ሜትር፣ ኪሎግራም፣ ሰከንድ)። የወጡ መለኪያዎች ከመሠረታዊ መለኪያዎች የተገነቡ ናቸው (ለምሳሌ፡ ኒውተን)።",
+        "explanationOm": "Sirni Safara Addunyaa (SI) safaroota bu'uuraa torba (meetra, kiiloograama, sekondii) qaba. Safaroonni ba'an immoo safaroota bu'uuraa irraa ijaarama (fkn: Niyootinii).",
+        "keyTakeawayEn": "SI Base units form the fundamental building blocks for all scientific measurement."
+      }
+    ],
+    "glossary": [
+      {
+        "termEn": "Scalar",
+        "termAm": "ስኬላር",
+        "termOm": "Iskaalaarii",
+        "definitionEn": "A physical quantity that has magnitude only.",
+        "definitionAm": "መጠን ብቻ ያለው ፊዚካዊ መጠን።",
+        "definitionOm": "Hamma qofa kan qabu hammangaa fisikaalaa."
+      },
+      {
+        "termEn": "Vector",
+        "termAm": "ቬክተር",
+        "termOm": "Veektarii",
+        "definitionEn": "A physical quantity with both magnitude and direction.",
+        "definitionAm": "መጠን እና አቅጣጫ ያለው ፊዚካዊ መጠን።",
+        "definitionOm": "Hamma fi kallattii kan qabu hammangaa fisikaalaa."
+      }
+    ]
+  },
+  {
+    "id": "g9_phys_ch2",
+    "subject": "Physics",
+    "grade": 9,
+    "titleEn": "Unit 2: Kinematics (Motion in a Straight Line)",
+    "titleAm": "ምዕራፍ 2፦ የእንቅስቃሴ ጥናት በቅን መስመር",
+    "titleOm": "Boqonnaa 2: Socho'a Sarara Qajeelaa",
+    "sections": [
+      {
+        "sectionId": "g9_p2_s1",
+        "headingEn": "2.1 Distance vs Displacement & Velocity",
+        "bodyEn": "Distance is the total path length traveled (scalar). Displacement is the shortest straight-line vector distance from start to finish. Velocity is the rate of change of displacement (v = Δs/Δt).",
+        "explanationAm": "ርቀት የተጓዘው አጠቃላይ መንገድ ሲሆን (ስኬላር)፤ መፈናቀል ግን ከተነሱበት እስከ ደረሱበት ያለው አጭሩ መንገድ ነው (ቬክተር)። ቪሎሲቲ የመፈናቀል ለውጥ ፍጥነት ነው።",
+        "explanationOm": "Fageenyi dheerina daandii ammam akka deemamee dha. Tarkaanfiin (displacement) daandii qajeelaa gabaabaadha. Vailoosiitiin saffisa jijjiirama tarkaanfiiti.",
+        "keyTakeawayEn": "Velocity measures both how fast an object moves and its direction of travel."
+      }
+    ],
+    "glossary": [
+      {
+        "termEn": "Velocity",
+        "termAm": "ቪሎሲቲ (የአቅጣጫ ፍጥነት)",
+        "termOm": "Vailoosiitii",
+        "definitionEn": "Speed in a specified direction (displacement over time).",
+        "definitionAm": "የተወሰነ አቅጣጫ ያለው ፍጥነት (መፈናቀል ለጊዜ)።",
+        "definitionOm": "Saffisa kallattii murtaa'e qabu (tarkaanfii yeroof)."
+      }
+    ]
+  }
+]

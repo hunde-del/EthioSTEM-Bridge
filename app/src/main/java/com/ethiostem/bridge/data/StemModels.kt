@@ -8,7 +8,8 @@ data class StemChapter(
     val titleAm: String,
     val titleOm: String,
     val sections: List<BilingualSection>,
-    val glossary: List<GlossaryTerm>
+    val glossary: List<GlossaryTerm>,
+    val quizzes: List<QuizQuestion>? = null
 )
 
 data class BilingualSection(
@@ -27,4 +28,18 @@ data class GlossaryTerm(
     val definitionEn: String,
     val definitionAm: String,
     val definitionOm: String
+)
+
+data class QuizQuestion(
+    val questionId: String,
+    val questionEn: String,
+    val questionAm: String,
+    val questionOm: String,
+    val optionsEn: List<String>,
+    val optionsAm: List<String>,
+    val optionsOm: List<String>,
+    val correctOptionIndex: Int,
+    val explanationEn: String,
+    val explanationAm: String,
+    val explanationOm: String
 )

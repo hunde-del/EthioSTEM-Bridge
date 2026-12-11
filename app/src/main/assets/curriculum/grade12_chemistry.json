@@ -1,0 +1,30 @@
+[
+  {
+    "id": "g12_chem_ch1_electrochemistry",
+    "subject": "Chemistry",
+    "grade": 12,
+    "titleEn": "Unit 1: Electrochemistry & Galvanic Cells",
+    "titleAm": "ምዕራፍ 1፡ ኤሌክትሮኬሚስትሪ እና ጋልቫኒክ ሴሎች",
+    "titleOm": "Boqonnaa 1: Elektirookeemistirii fi Seelii Gaalvaanikii",
+    "sections": [
+      {
+        "sectionId": "g12_chem_s1",
+        "headingEn": "Oxidation-Reduction (Redox) Reactions",
+        "bodyEn": "In a galvanic cell, spontaneous redox reactions convert chemical energy into electrical energy: oxidation occurs at the anode (loss of electrons) and reduction occurs at the cathode (gain of electrons).",
+        "explanationAm": "በጋልቫኒክ ሴል ውስጥ ኬሚካላዊ ኃይል ወደ ኤሌክትሪክ ኃይል ይቀየራል፤ ኦክሲዴሽን (ኤሌክትሮን መስጠት) በአኖድ ላይ ሲካሄድ ሪዳክሽን (ኤሌክትሮን መቀበል) በካቶድ ላይ ይካሄዳል።",
+        "explanationOm": "Seelii gaalvaanikii keessatti anniisaan keemikaalaa gara anniisaa elektirikiitti jijjiirama; oksidashiniin (elektiroonii kennuun) anoodii irratti, ridaakshiniin (elektiroonii fudhachuun) kaatoodii irratti raawwata.",
+        "keyTakeawayEn": "Electrons always flow from the anode to the cathode through the external wire."
+      }
+    ],
+    "glossary": [
+      {
+        "termEn": "Galvanic Cell",
+        "termAm": "ጋልቫኒክ ሴል",
+        "termOm": "Seelii Gaalvaanikii",
+        "definitionEn": "An electrochemical cell that generates electric current from spontaneous redox reactions.",
+        "definitionAm": "ከኬሚካላዊ ግብረመልስ የኤሌክትሪክ ፍሰት የሚያመነጭ ኤሌክትሮኬሚካላዊ ሴል (ባትሪ)።",
+        "definitionOm": "Seelii elektirookeemikaalaa kan walnyaatinsa keemikaalaa irraa elektirikii maddisiisu."
+      }
+    ]
+  }
+]

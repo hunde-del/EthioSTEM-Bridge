@@ -1,0 +1,30 @@
+[
+  {
+    "id": "g11_math_ch1_matrices",
+    "subject": "Math",
+    "grade": 11,
+    "titleEn": "Unit 1: Matrices & Determinants",
+    "titleAm": "ምዕራፍ 1፡ ማትሪክሶች እና ዲተርሚናንቶች",
+    "titleOm": "Boqonnaa 1: Maatiriksii fi Ditarminaantii",
+    "sections": [
+      {
+        "sectionId": "g11_math_s1",
+        "headingEn": "Determinant and Inverse of a 2×2 Matrix",
+        "bodyEn": "For a 2×2 matrix A = [[a, b], [c, d]], its determinant is det(A) = ad - bc. If det(A) ≠ 0, A is invertible.",
+        "explanationAm": "ለ 2×2 ማትሪክስ A = [[a, b], [c, d]] ዲተርሚናንቱ det(A) = ad - bc ነው፤ det(A) ≠ 0 ከሆነ ማትሪክሱ ተገላቢጦሽ (Inverse) አለው።",
+        "explanationOm": "Maatiriksii 2×2 A = [[a, b], [c, d]] tiif ditarminaantiin det(A) = ad - bc ta'a; yoo det(A) ≠ 0 ta'e maatiriksiin faallaa (Inverse) qaba.",
+        "keyTakeawayEn": "A square matrix has an inverse if and only if its determinant is non-zero."
+      }
+    ],
+    "glossary": [
+      {
+        "termEn": "Determinant",
+        "termAm": "ዲተርሚናንት",
+        "termOm": "Ditarminaantii",
+        "definitionEn": "A scalar value computed from a square matrix that indicates whether the matrix is invertible.",
+        "definitionAm": "ከስኩዌር ማትሪክስ የሚሰላ እና ማትሪክሱ ተገላቢጦሽ እንዳለው የሚያሳይ ቁጥር።",
+        "definitionOm": "Gatii iskaalaarii maatiriksii iskuweerii irraa shallagamu kan maatiriksiin faallaa qabaachuu isaa agarsiisu."
+      }
+    ]
+  }
+]

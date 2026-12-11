@@ -1,0 +1,30 @@
+[
+  {
+    "id": "g10_math_ch1",
+    "subject": "Mathematics",
+    "grade": 10,
+    "titleEn": "Unit 1: Polynomials & Quadratic Equations",
+    "titleAm": "ምዕራፍ 1፦ ፖሊኖሚያሎች እና ኳድራቲክ እኩልታዎች",
+    "titleOm": "Boqonnaa 1: Polinoomiyaalii fi Himoota Kuaadraatiikii",
+    "sections": [
+      {
+        "sectionId": "g10_m1_s1",
+        "headingEn": "1.1 Solving Quadratic Equations",
+        "bodyEn": "A quadratic equation takes the standard form ax² + bx + c = 0. Roots can be found using the quadratic formula: x = (-b ± √(b² - 4ac)) / 2a.",
+        "explanationAm": "ኳድራቲክ እኩልታ በ ax² + bx + c = 0 መልክ ይጻፋል ። መፍትሔው በኳድራቲክ ፎርሙላ x = (-b ± √(b² - 4ac)) / 2a ይፈለጋል ።",
+        "explanationOm": "Himi kuaadraatiikii bifa ax² + bx + c = 0 tiin barreeffama. Furmaanni foormulaa kuaadraatiikiitiin argama.",
+        "keyTakeawayEn": "The discriminant (b² - 4ac) determines the number and type of roots."
+      }
+    ],
+    "glossary": [
+      {
+        "termEn": "Quadratic Formula",
+        "termAm": "የኳድራቲክ ፎርሙላ",
+        "termOm": "Foormulaa Kuaadraatiikii",
+        "definitionEn": "Formula x = (-b ± √(b² - 4ac)) / 2a used to find roots.",
+        "definitionAm": "የኳድራቲክ እኩልታዎችን መፍትሔ መፈለጊያ ቀመር ።",
+        "definitionOm": "Foormulaa hiika himoota kuaadraatiikii argachuuf tajaajilu."
+      }
+    ]
+  }
+]

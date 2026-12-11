@@ -1,0 +1,30 @@
+[
+  {
+    "id": "g10_phys_ch1",
+    "subject": "Physics",
+    "grade": 10,
+    "titleEn": "Unit 1: Work, Energy & Power",
+    "titleAm": "ምዕራፍ 1፦ ሥራ፣ ጉልበት (ኃይል) እና አቅም",
+    "titleOm": "Boqonnaa 1: Hojii, Anniisaa fi Humna",
+    "sections": [
+      {
+        "sectionId": "g10_p1_s1",
+        "headingEn": "1.1 Mechanical Work & Energy Conservation",
+        "bodyEn": "Work is done when a force causes displacement (W = F · d · cosθ). Energy is the capacity to do work. The Law of Conservation of Energy states energy cannot be created or destroyed.",
+        "explanationAm": "ኃይል መፈናቀል ሲያስከትል ሥራ ይሰራል (W = F × d)። ጉልበት ሥራ የመስራት ብቃት ነው ። ጉልበት አይፈጠርም ወይም አይጠፋም ።",
+        "explanationOm": "Hojiin yeroo humni tarkaanfii fidu hojjatama (W = F × d). Anniisaan dandeettii hojii hojjachuuti. Anniisaan hin uumamu hin badus.",
+        "keyTakeawayEn": "Total mechanical energy (Kinetic + Potential) remains constant in closed frictionless systems."
+      }
+    ],
+    "glossary": [
+      {
+        "termEn": "Work",
+        "termAm": "ሥራ",
+        "termOm": "Hojii",
+        "definitionEn": "Product of force and displacement in direction of force (Joules).",
+        "definitionAm": "የኃይል እና የመፈናቀል ብዜት (በጁል ይለካል) ።",
+        "definitionOm": "Baay'ataa humnaa fi tarkaanfii kallattii humnaatiin."
+      }
+    ]
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "g12_bio_ch1_genetics",
+    "subject": "Biology",
+    "grade": 12,
+    "titleEn": "Unit 1: Molecular Genetics & Protein Synthesis",
+    "titleAm": "ምዕራፍ 1፡ ሞለኪውላር ጀነቲክስ እና የፕሮቲን ውህደት",
+    "titleOm": "Boqonnaa 1: Jeneetiksii Molakiyuulaa fi Oomisha Pirootiinii",
+    "sections": [
+      {
+        "sectionId": "g12_bio_s1",
+        "headingEn": "DNA Transcription and Translation",
+        "bodyEn": "Genetic information flows from DNA to messenger RNA (transcription in the nucleus) and is decoded by ribosomes to assemble amino acids into proteins (translation).",
+        "explanationAm": "የዘረመል መረጃ በኒውክሊየስ ውስጥ ከዲኤንኤ ወደ መልእክተኛ አርኤንኤ ይገለበጣል (ትራንስክሪፕሽን)፤ ከዚያም በራይቦዞም አማካኝነት አሚኖ አሲዶች ተገጣጥመው ፕሮቲን ይሰራሉ (ትራንስሌሽን)።",
+        "explanationOm": "Odeeffannoon sanyii niwukilasii keessatti DNA irraa gara mRNAtti garagalfama (transcription); sana booda raayboozoomiidhaan amiinoo asiidonni walitti qabamanii pirootiinii ijaaru (translation).",
+        "keyTakeawayEn": "DNA → mRNA → Protein is the Central Dogma of molecular biology."
+      }
+    ],
+    "glossary": [
+      {
+        "termEn": "Codon",
+        "termAm": "ኮዶን",
+        "termOm": "Koodonii",
+        "definitionEn": "A sequence of three mRNA nucleotides that specifies a particular amino acid or stop signal.",
+        "definitionAm": "አንድ የተወሰነ አሚኖ አሲድ የሚወክል የሶስት አርኤንኤ ኒውክሊዮታይዶች ቅደም ተከተል።",
+        "definitionOm": "Tartiiba niwukiliyootaayidii mRNA sadii kan amiinoo asiidii murtaa'aa tokko bakka bu'u."
+      }
+    ]
+  }
+]

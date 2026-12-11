@@ -1,0 +1,38 @@
+[
+  {
+    "id": "g9_chem_ch1",
+    "subject": "Chemistry",
+    "grade": 9,
+    "titleEn": "Unit 1: Atomic Structure & Periodic Table",
+    "titleAm": "ምዕራፍ 1፦ የአተም ቅርጽ እና የፔሪዮዲክ ሠንጠረዥ",
+    "titleOm": "Boqonnaa 1: Caasaa Atamii fi Gabatee Peerioodiikii",
+    "sections": [
+      {
+        "sectionId": "g9_c1_s1",
+        "headingEn": "1.1 Subatomic Particles: Protons, Neutrons & Electrons",
+        "bodyEn": "Atoms consist of a dense central nucleus containing positively charged protons and neutral neutrons, surrounded by negatively charged electron shells.",
+        "explanationAm": "አተሞች በውስጣቸው ፖዘቲቭ ፕሮቶን እና ኒውትራል ኒውትሮን የያዘ ኒውክለስ አላቸው፤ በውጭ በኩል ደግሞ ነጋቲቭ ኤሌክትሮኖች ይዞራሉ ።",
+        "explanationOm": "Atamoonni gidduu isaaniitti pirootoonii fi niyuutroonii qabu; alaan immoo elekturoonota charge negaatiivii qabanitu irra naanna'a.",
+        "keyTakeawayEn": "Protons determine atomic number and identify the chemical element."
+      }
+    ],
+    "glossary": [
+      {
+        "termEn": "Proton",
+        "termAm": "ፕሮቶን",
+        "termOm": "Pirootoonii",
+        "definitionEn": "Positively charged subatomic particle inside the nucleus.",
+        "definitionAm": "በኒውክለስ ውስጥ የሚገኝ ፖዘቲቭ ቻርጅ ያለው ቅንጣት።",
+        "definitionOm": "Partikilii chaarjii pozaatiivii qabu kan niyukliyaas keessatti argamu."
+      },
+      {
+        "termEn": "Electron",
+        "termAm": "ኤሌክትሮን",
+        "termOm": "Elekturoonii",
+        "definitionEn": "Negatively charged subatomic particle orbiting the nucleus.",
+        "definitionAm": "በኒውክለስ ዙሪያ የሚዞር ነጋቲቭ ቻርጅ ያለው ቅንጣት።",
+        "definitionOm": "Partikilii chaarjii negaatiivii qabu kan niyukliyaas naanna'u."
+      }
+    ]
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "g10_chem_ch1",
+    "subject": "Chemistry",
+    "grade": 10,
+    "titleEn": "Unit 1: Chemical Reactions & Acids-Bases",
+    "titleAm": "ምዕራፍ 1፦ ኬሚካላዊ ግብረ-መልሶች እና አሲድ-ቤዝ",
+    "titleOm": "Boqonnaa 1: Deebii Keemikaalaa fi Asidii-Beezii",
+    "sections": [
+      {
+        "sectionId": "g10_c1_s1",
+        "headingEn": "1.1 Acids, Bases & Neutralization",
+        "bodyEn": "Acids produce hydrogen ions (H⁺) in aqueous solution (pH < 7). Bases produce hydroxide ions (OH⁻) in solution (pH > 7). Neutralization reacts acid + base to form water and salt.",
+        "explanationAm": "አሲዶች በውሃ ውስጥ H⁺ አዮኖችን ያመነጫሉ (pH < 7) ። ቤዞች ደግሞ OH⁻ አዮኖችን ያመነጫሉ (pH > 7) ። የሁለቱ ግብረ-መልስ ውሃ እና ጨው ይፈጥራል ።",
+        "explanationOm": "Asidonni ayoonii H⁺ kennu (pH < 7). Beezonni immoo ayoonii OH⁻ kennu (pH > 7). Waldeebiin isaanii bishaan fi soogidda uuma.",
+        "keyTakeawayEn": "The pH scale measures logarithmic concentration of active H⁺ ions."
+      }
+    ],
+    "glossary": [
+      {
+        "termEn": "pH Scale",
+        "termAm": "የ pH መለኪያ",
+        "termOm": "Safara pH",
+        "definitionEn": "Measure of acidity or alkalinity from 0 (strong acid) to 14 (strong base).",
+        "definitionAm": "የአሲድነት ወይም የቤዝነት መጠን መለኪያ (ከ 0 እስከ 14) ።",
+        "definitionOm": "Safara sadarkaa asidii fi beezii 0 irraa hanga 14tti."
+      }
+    ]
+  }
+]

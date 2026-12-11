@@ -1,0 +1,30 @@
+[
+  {
+    "id": "g11_chem_ch1_equilibrium",
+    "subject": "Chemistry",
+    "grade": 11,
+    "titleEn": "Unit 1: Chemical Equilibrium & Reaction Rates",
+    "titleAm": "ምዕራፍ 1፡ ኬሚካላዊ ሚዛን እና የግብረመልስ ፍጥነት",
+    "titleOm": "Boqonnaa 1: Madaallii Keemikaalaa fi Saffisa Walnyaatinsaa",
+    "sections": [
+      {
+        "sectionId": "g11_chem_s1",
+        "headingEn": "Le Chatelier's Principle",
+        "bodyEn": "When a system at dynamic equilibrium is disturbed by changing concentration, temperature, or pressure, the equilibrium shifts in the direction that opposes the disturbance.",
+        "explanationAm": "በኬሚካላዊ ሚዛን ላይ ያለ ስርዓት በክምችት፣ በሙቀት ወይም በግፊት ለውጥ ሲረበሽ፣ ለውጡን ለመቋቋም አቅጣጫውን ይቀይራል።",
+        "explanationOm": "Sirni madaallii keemikaalaa irra jiru jijjiirama cunqoo, ho'aa ykn dhiibbaa yoo mudate, jijjiirama sana mormuuf kallattii jijjiirrata.",
+        "keyTakeawayEn": "Increasing temperature shifts an endothermic reaction forward."
+      }
+    ],
+    "glossary": [
+      {
+        "termEn": "Catalyst",
+        "termAm": "ካታሊስት (አፋጣኝ)",
+        "termOm": "Kaataaliistii",
+        "definitionEn": "A substance that speeds up a chemical reaction by lowering activation energy without being consumed.",
+        "definitionAm": "ራሱ ሳይለወጥ የኬሚካላዊ ግብረመልስ ፍጥነትን የሚጨምር ንጥረ ነገር።",
+        "definitionOm": "Wantoota ofii isaanii osoo hin dhumiin anniisaa kaka'umsaa hir'isuun saffisa walnyaatinsaa dabalan."
+      }
+    ]
+  }
+]

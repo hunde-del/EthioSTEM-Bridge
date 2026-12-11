@@ -1,0 +1,30 @@
+[
+  {
+    "id": "g12_phys_ch1_thermodynamics",
+    "subject": "Physics",
+    "grade": 12,
+    "titleEn": "Unit 1: Thermodynamics & Heat Engines",
+    "titleAm": "ምዕራፍ 1፡ ቴርሞዳይናሚክስ እና የሙቀት ሞተሮች",
+    "titleOm": "Boqonnaa 1: Teermoodaayinaamiksii fi Mootora Ho'aa",
+    "sections": [
+      {
+        "sectionId": "g12_phys_s1",
+        "headingEn": "First Law of Thermodynamics",
+        "bodyEn": "Energy is conserved in thermal processes: the change in internal energy (ΔU) equals heat added to the system (Q) minus work done by the system (W): ΔU = Q - W.",
+        "explanationAm": "በሙቀት ሂደቶች ውስጥ ኃይል አይጠፋም፤ የውስጥ ኃይል ለውጥ (ΔU) ወደ ስርዓቱ ከገባው ሙቀት (Q) ላይ ስርዓቱ የሰራው ስራ (W) ሲቀነስ ነው፡ ΔU = Q - W።",
+        "explanationOm": "Adeemsa ho'aa keessatti anniisaan hin badu; jijjiiramni anniisaa keessoo (ΔU) ho'a sirnichaatti dabalamerraa (Q) hojii sirnichaan hojjetame (W) hir'isuudha: ΔU = Q - W.",
+        "keyTakeawayEn": "In an adiabatic process (Q = 0), ΔU = -W."
+      }
+    ],
+    "glossary": [
+      {
+        "termEn": "Entropy",
+        "termAm": "ኢንትሮፒ",
+        "termOm": "Intirooppii",
+        "definitionEn": "A measure of thermal disorder or randomness in a closed thermodynamic system.",
+        "definitionAm": "በዝግ የቴርሞዳይናሚክስ ስርዓት ውስጥ ያለ የሙቀት መበታተን ወይም ያለመረጋጋት መለኪያ።",
+        "definitionOm": "Safartuu jeequmsa ykn bittinnaa'ina anniisaa ho'aa sirna cufamaa keessatti."
+      }
+    ]
+  }
+]

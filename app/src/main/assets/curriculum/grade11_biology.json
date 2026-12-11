@@ -1,0 +1,30 @@
+[
+  {
+    "id": "g11_bio_ch1_enzymes",
+    "subject": "Biology",
+    "grade": 11,
+    "titleEn": "Unit 1: Enzymes & Cellular Metabolism",
+    "titleAm": "ምዕራፍ 1፡ ኢንዛይሞች እና የሴል ሜታቦሊዝም",
+    "titleOm": "Boqonnaa 1: Inzaayimootaa fi Meetaaboolizimii Seelii",
+    "sections": [
+      {
+        "sectionId": "g11_bio_s1",
+        "headingEn": "Lock-and-Key & Induced Fit Models",
+        "bodyEn": "Enzymes are biological protein catalysts whose active sites bind specific substrates, lowering activation energy and speeding up biochemical reactions.",
+        "explanationAm": "ኢንዛይሞች ልዩ ንጥረ ነገሮችን (substrates) በመያዝ የኬሚካላዊ ግብረመልሶችን ፍጥነት የሚያፋጥኑ ባዮሎጂካል ፕሮቲኖች ናቸው።",
+        "explanationOm": "Inzaayimonni pirootiinota baayooloojikaalaa bakka hojii isaanii irratti sabistireetii murtaa'aa qabachuun saffisa walnyaatinsaa ariifachiisanidha.",
+        "keyTakeawayEn": "Extreme temperatures or pH denature enzymes by altering their active site shape."
+      }
+    ],
+    "glossary": [
+      {
+        "termEn": "Denaturation",
+        "termAm": "ዲኔቹሬሽን (ቅርጽ መበላሸት)",
+        "termOm": "Badiinsa Caasaa Inzaayimii",
+        "definitionEn": "Structural unfolding of an enzyme caused by excessive heat or extreme pH, causing loss of function.",
+        "definitionAm": "በከፍተኛ ሙቀት ወይም ፒኤች ምክንያት የኢንዛይም ቅርጽ ተበላሽቶ ስራውን ማቆም።",
+        "definitionOm": "Ho'a humnaa olii ykn pH cimaatiin boca inzaayimii diigamuun hojii dhaabuu."
+      }
+    ]
+  }
+]

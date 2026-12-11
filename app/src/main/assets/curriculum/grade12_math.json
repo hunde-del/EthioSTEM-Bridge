@@ -1,0 +1,30 @@
+[
+  {
+    "id": "g12_math_ch1_calculus",
+    "subject": "Math",
+    "grade": 12,
+    "titleEn": "Unit 1: Differential Calculus & Derivatives",
+    "titleAm": "ምዕራፍ 1፡ ዲፈረንሻል ካልኩለስ እና ዴሪቬቲቮች",
+    "titleOm": "Boqonnaa 1: Kaalkulasii Difareenshiyaalii fi Deeriiveetivii",
+    "sections": [
+      {
+        "sectionId": "g12_math_s1",
+        "headingEn": "Power Rule and Instantaneous Rate of Change",
+        "bodyEn": "The derivative f'(x) measures the instantaneous rate of change (slope of the tangent line). By the Power Rule, the derivative of f(x) = xⁿ is f'(x) = n·xⁿ⁻¹.",
+        "explanationAm": "ዴሪቬቲቭ f'(x) የአንድን ፈንክሽን ቅጽበታዊ የለውጥ ፍጥነት ይለካል። በፓወር ሩል መሰረት የ f(x) = xⁿ ዴሪቬቲቭ f'(x) = n·xⁿ⁻¹ ነው።",
+        "explanationOm": "Deeriiveetiviin f'(x) saffisa jijjiirama battalaa faankishinii safara. Akka Seera Paaworiitti, deeriiveetiviin f(x) = xⁿ ta'u f'(x) = n·xⁿ⁻¹ dha.",
+        "keyTakeawayEn": "At a local maximum or minimum, the first derivative f'(x) equals zero."
+      }
+    ],
+    "glossary": [
+      {
+        "termEn": "Derivative",
+        "termAm": "ዴሪቬቲቭ",
+        "termOm": "Deeriiveetivii",
+        "definitionEn": "The limit of the average rate of change of a function as the interval approaches zero.",
+        "definitionAm": "የአንድ ፈንክሽን ቅጽበታዊ የለውጥ መጠን ወይም የታንጀንት መስመር ተዳፋት።",
+        "definitionOm": "Saffisa jijjiirama battalaa faankishinii tokkoo ykn irraangadee sarara taanjeentii."
+      }
+    ]
+  }
+]

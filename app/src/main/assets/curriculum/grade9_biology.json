@@ -1,0 +1,30 @@
+[
+  {
+    "id": "g9_bio_ch1",
+    "subject": "Biology",
+    "grade": 9,
+    "titleEn": "Unit 1: Biology & Cell Biology",
+    "titleAm": "ምዕራፍ 1፦ ባዮሎጂ እና የሴል ጥናት",
+    "titleOm": "Boqonnaa 1: Baayoloojii fi Seellii",
+    "sections": [
+      {
+        "sectionId": "g9_b1_s1",
+        "headingEn": "1.1 Cell Structure & Organelles",
+        "bodyEn": "The cell is the basic structural and functional unit of life. Organelles like Mitochondria generate ATP energy, while Nucleus stores DNA genetic material.",
+        "explanationAm": "ሴል የሕይወት መሠረታዊ የቅርጽ እና የተግባር መለኪያ ነው ። ሚቶኮንድሪያ የሴሏ የኃይል ማመንጫ ሲሆን ኒውክለስ ደግሞ DNA ይይዛል ።",
+        "explanationOm": "Seelliin bu'uura lubbuuti. Maayitokondiriyaat anniisaa oomisha, niyukliyaasiin immoo DNA kuusa.",
+        "keyTakeawayEn": "Cells perform all metabolic functions required to sustain living organisms."
+      }
+    ],
+    "glossary": [
+      {
+        "termEn": "Mitochondria",
+        "termAm": "ሚቶኮንድሪያ",
+        "termOm": "Maayitokondiriyaa",
+        "definitionEn": "Organelle that generates ATP energy via respiration.",
+        "definitionAm": "በሴሉላር ሬስፒሬሽን ATP ኃይል የሚያመነጭ የሴል አካል ።",
+        "definitionOm": "Qaama seellii kan anniisaa ATP oomishu."
+      }
+    ]
+  }
+]

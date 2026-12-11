@@ -1,0 +1,30 @@
+[
+  {
+    "id": "g10_bio_ch1",
+    "subject": "Biology",
+    "grade": 10,
+    "titleEn": "Unit 1: Genetics & DNA Inheritance",
+    "titleAm": "ምዕራፍ 1፦ ጄኔቲክስ እና የዘረመል ውርስ",
+    "titleOm": "Boqonnaa 1: Jeeneetiksii fi Dhaala DNA",
+    "sections": [
+      {
+        "sectionId": "g10_b1_s1",
+        "headingEn": "1.1 DNA Structure & Mendelian Genetics",
+        "bodyEn": "DNA is a double-helix nucleic acid containing genetic instructions for living organisms. Traits are inherited through dominant and recessive alleles according to Mendel's Laws.",
+        "explanationAm": "DNA ድብል ሄሊክስ ቅርጽ ያለው ሞለኪውል ሲሆን የዘረመል መመሪያዎችን ይይዛል ። ባህርያት በዶሚናንት እና ሪሴሲቭ አሌሎች በኩል ይወረሳሉ ።",
+        "explanationOm": "DNA'n molakiyuulii caasaa dhaalaati. Amaloonni aleela doomiinaantii fi riiseesiiviitiin dhalootatti dabartu.",
+        "keyTakeawayEn": "Genotypes determine phenotypic physical traits in offspring."
+      }
+    ],
+    "glossary": [
+      {
+        "termEn": "DNA",
+        "termAm": "ዲኤንኤ (DNA)",
+        "termOm": "DNA",
+        "definitionEn": "Deoxyribonucleic acid molecule storing genetic instructions.",
+        "definitionAm": "የዘረመል መረጃዎችን የሚያከማች ሞለኪውል ።",
+        "definitionOm": "Molakiyuulii odeeffannoo dhaalaa kuusu."
+      }
+    ]
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "g11_phys_ch1_projectile",
+    "subject": "Physics",
+    "grade": 11,
+    "titleEn": "Unit 1: Projectile & Circular Motion",
+    "titleAm": "ምዕራፍ 1፡ የፕሮጀክታይል እና የክብ እንቅስቃሴ",
+    "titleOm": "Boqonnaa 1: Sochii Pirojektaayilii fi Geengoo",
+    "sections": [
+      {
+        "sectionId": "g11_phys_s1",
+        "headingEn": "Two-Dimensional Projectile Motion",
+        "bodyEn": "A projectile moves simultaneously along horizontal (constant velocity vx = v₀cosθ) and vertical (constant downward acceleration g = 9.8 m/s²) axes, tracing a parabolic trajectory.",
+        "explanationAm": "ፕሮጀክታይል በአንድ ጊዜ በአግድም (ቋሚ ፍጥነት vx = v₀cosθ) እና በቁልቁል (የመሬት ስበት g = 9.8 m/s²) አቅጣጫዎች በመጓዝ ፓራቦላዊ መስመር ይሰራል።",
+        "explanationOm": "Pirojektaayiliin yeroo tokkotti dalga (saffisa dhaabbataa vx = v₀cosθ) fi ol-ka'iinsaan (guula lafaa g = 9.8 m/s²) socho'uun daandii paaraaboolaa uuma.",
+        "keyTakeawayEn": "Horizontal and vertical motions of a projectile are completely independent."
+      }
+    ],
+    "glossary": [
+      {
+        "termEn": "Centripetal Acceleration",
+        "termAm": "ሴንትሪፔታል አክስለሬሽን",
+        "termOm": "Guula Gara Wiirtuu",
+        "definitionEn": "The inward acceleration ac = v²/r directed toward the center of a circular path.",
+        "definitionAm": "በክብ መስመር ለሚንቀሳቀስ አካል ወደ መሃል የሚስብ አክስለሬሽን (ac = v²/r)።",
+        "definitionOm": "Guula gara wiirtuu geengootti xiyyeeffatu kan qaama daandii geengoo irra socho'u irratti uumamu (ac = v²/r)."
+      }
+    ]
+  }
+]
