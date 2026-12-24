@@ -8,24 +8,20 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.FileUpload
-import androidx.compose.material.icons.filled.School
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.Translate
+import androidx.compose.material.icons.filled.Quiz
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -39,10 +35,12 @@ import com.ethiostem.bridge.data.OfflineStemRepository
 import com.ethiostem.bridge.data.StemChapter
 import com.ethiostem.bridge.data.db.BookmarkModel
 import com.ethiostem.bridge.data.db.EthioStemDbHelper
+import com.ethiostem.bridge.ui.theme.*
 import com.ethiostem.bridge.util.CurriculumPackHelper
 import kotlinx.coroutines.launch
 
 enum class MotherTongue(val label: String) {
+    ENGLISH("English"),
     AMHARIC("አማርኛ"),
     AFAAN_OROMO("Afaan Oromo")
 }
@@ -70,7 +68,7 @@ fun BilingualReaderScreen(modifier: Modifier = Modifier) {
 
     val savedBookmarks by dbHelper.bookmarksFlow.collectAsState(initial = emptyList())
 
-    // Back button handling inside the nested reader pages
+    // Back handler for nested reader screens
     BackHandler(enabled = navState !is ReaderNavState.GradeHub) {
         navState = when (val state = navState) {
             is ReaderNavState.ReaderDetail -> ReaderNavState.ChapterList(state.grade, state.subject)
@@ -100,8 +98,10 @@ fun BilingualReaderScreen(modifier: Modifier = Modifier) {
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
+        containerColor = WarmIvoryBackground,
         topBar = {
             TopAppBar(
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = WarmIvoryBackground),
                 title = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         if (navState !is ReaderNavState.GradeHub) {
@@ -113,11 +113,11 @@ fun BilingualReaderScreen(modifier: Modifier = Modifier) {
                                     else -> ReaderNavState.GradeHub
                                 }
                             }) {
-                                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = DarkPlumText)
                             }
                         } else {
-                            Icon(Icons.AutoMirrored.Filled.MenuBook, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                            Spacer(modifier = Modifier.width(6.dp))
+                            Icon(Icons.AutoMirrored.Filled.MenuBook, contentDescription = null, tint = VioletPrimary)
+                            Spacer(modifier = Modifier.width(8.dp))
                         }
 
                         val titleText = when (val state = navState) {
@@ -126,7 +126,7 @@ fun BilingualReaderScreen(modifier: Modifier = Modifier) {
                             is ReaderNavState.ChapterList -> "Grade ${state.grade} ${state.subject}"
                             is ReaderNavState.ReaderDetail -> "Unit Lesson View"
                         }
-                        Text(titleText, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                        Text(titleText, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = DarkPlumText)
                     }
                 },
                 actions = {
@@ -134,21 +134,12 @@ fun BilingualReaderScreen(modifier: Modifier = Modifier) {
                         Icon(
                             imageVector = Icons.Default.Bookmark,
                             contentDescription = "Saved Bookmarks",
-                            tint = if (savedBookmarks.isNotEmpty()) MaterialTheme.colorScheme.primary else LocalContentColor.current
+                            tint = if (savedBookmarks.isNotEmpty()) VioletPrimary else MutedPlumGray
                         )
                     }
                     IconButton(onClick = { packPickerLauncher.launch(arrayOf("application/json", "*/*")) }) {
-                        Icon(Icons.Default.FileUpload, contentDescription = "Import Subject Pack")
+                        Icon(Icons.Default.FileUpload, contentDescription = "Import Subject Pack", tint = DarkPlumText)
                     }
-                    FilterChip(
-                        selected = true,
-                        onClick = {
-                            selectedLang = if (selectedLang == MotherTongue.AMHARIC) MotherTongue.AFAAN_OROMO else MotherTongue.AMHARIC
-                        },
-                        label = { Text(selectedLang.label) },
-                        leadingIcon = { Icon(Icons.Default.Translate, contentDescription = "Switch Language", modifier = Modifier.size(16.dp)) },
-                        modifier = Modifier.padding(end = 8.dp)
-                    )
                 }
             )
         }
@@ -198,7 +189,8 @@ fun BilingualReaderScreen(modifier: Modifier = Modifier) {
                             val isBookmarked = savedBookmarks.any { it.chapterId == chapter.id }
                             ReaderDetailPage(
                                 chapter = chapter,
-                                lang = selectedLang,
+                                selectedLang = selectedLang,
+                                onLangSelected = { selectedLang = it },
                                 isBookmarked = isBookmarked,
                                 onToggleBookmark = {
                                     scope.launch {
@@ -218,8 +210,7 @@ fun BilingualReaderScreen(modifier: Modifier = Modifier) {
                                         }
                                     }
                                 },
-                                onStartQuiz = { showQuizDialog = true },
-                                onSharePack = { CurriculumPackHelper.shareChapterPack(context, listOf(chapter)) }
+                                onStartQuiz = { showQuizDialog = true }
                             )
 
                             // Quiz Dialog
@@ -244,6 +235,7 @@ fun BilingualReaderScreen(modifier: Modifier = Modifier) {
         Dialog(onDismissRequest = { showBookmarksDialog = false }) {
             Surface(
                 shape = RoundedCornerShape(20.dp),
+                color = StandardCardWhite,
                 modifier = Modifier.fillMaxWidth(0.92f).padding(16.dp)
             ) {
                 Column(
@@ -256,24 +248,25 @@ fun BilingualReaderScreen(modifier: Modifier = Modifier) {
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Default.Bookmark, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                            Icon(Icons.Default.Bookmark, contentDescription = null, tint = VioletPrimary)
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Saved Bookmarks", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                            Text("Saved Bookmarks", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = DarkPlumText)
                         }
                         IconButton(onClick = { showBookmarksDialog = false }) {
-                            Icon(Icons.Default.Close, contentDescription = "Close")
+                            Icon(Icons.Default.Close, contentDescription = "Close", tint = DarkPlumText)
                         }
                     }
-                    HorizontalDivider()
+                    HorizontalDivider(color = SubtleBorder)
                     if (savedBookmarks.isEmpty()) {
                         Text(
-                            text = "No saved bookmarks yet. Tap the bookmark icon on any chapter to save it here for quick access!",
+                            text = "No saved bookmarks yet. Tap the bookmark icon on any chapter to save it here!",
                             style = MaterialTheme.typography.bodyMedium,
+                            color = MutedPlumGray,
                             modifier = Modifier.padding(vertical = 12.dp)
                         )
                     } else {
                         savedBookmarks.forEach { bmk ->
-                            OutlinedCard(
+                            Surface(
                                 onClick = {
                                     val targetChapter = allChapters.find { it.id == bmk.chapterId }
                                     if (targetChapter != null) {
@@ -281,6 +274,7 @@ fun BilingualReaderScreen(modifier: Modifier = Modifier) {
                                     }
                                     showBookmarksDialog = false
                                 },
+                                color = WarmIvoryBackground,
                                 shape = RoundedCornerShape(12.dp),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
@@ -293,12 +287,14 @@ fun BilingualReaderScreen(modifier: Modifier = Modifier) {
                                         Text(
                                             text = "Grade ${bmk.grade} ${bmk.subject}",
                                             style = MaterialTheme.typography.labelSmall,
-                                            color = MaterialTheme.colorScheme.primary
+                                            color = VioletPrimary,
+                                            fontWeight = FontWeight.Bold
                                         )
                                         Text(
                                             text = bmk.titleEn,
                                             style = MaterialTheme.typography.bodyMedium,
-                                            fontWeight = FontWeight.Bold
+                                            fontWeight = FontWeight.Bold,
+                                            color = DarkPlumText
                                         )
                                     }
                                     IconButton(
@@ -306,7 +302,7 @@ fun BilingualReaderScreen(modifier: Modifier = Modifier) {
                                             scope.launch { dbHelper.deleteBookmark(bmk.chapterId) }
                                         }
                                     ) {
-                                        Icon(Icons.Default.Close, contentDescription = "Delete Bookmark")
+                                        Icon(Icons.Default.Close, contentDescription = "Delete Bookmark", tint = MutedPlumGray)
                                     }
                                 }
                             }
@@ -322,8 +318,8 @@ fun BilingualReaderScreen(modifier: Modifier = Modifier) {
 @Composable
 private fun GradeHubPage(onSelectGrade: (Int) -> Unit) {
     val grades = listOf(
-        Pair(9, "Secondary School • Grade 9 Core Courses"),
-        Pair(10, "Secondary School • Grade 10 Core Courses"),
+        Pair(9, "Secondary School • Grade 9 Core STEM"),
+        Pair(10, "Secondary School • Grade 10 Core STEM"),
         Pair(11, "Preparatory School • Grade 11 Advanced"),
         Pair(12, "National Exam Prep • Grade 12 Advanced")
     )
@@ -331,61 +327,88 @@ private fun GradeHubPage(onSelectGrade: (Int) -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp),
+            .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         Text(
             text = "Select Your Academic Grade Level:",
             style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Bold,
+            color = DarkPlumText
         )
 
         grades.forEach { (gradeNum, description) ->
-            ElevatedCard(
+            val isHighlighted = gradeNum == 9
+            Surface(
                 onClick = { onSelectGrade(gradeNum) },
+                color = if (isHighlighted) LavenderSelected else StandardCardWhite,
                 shape = RoundedCornerShape(18.dp),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .border(
+                        width = if (isHighlighted) 2.dp else 1.dp,
+                        color = if (isHighlighted) VioletPrimary else SubtleBorder,
+                        shape = RoundedCornerShape(18.dp)
+                    )
             ) {
                 Row(
                     modifier = Modifier
-                        .padding(20.dp)
+                        .padding(18.dp)
                         .fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Surface(
-                            color = MaterialTheme.colorScheme.primaryContainer,
+                            color = if (isHighlighted) VioletPrimary else WarmIvoryBackground,
                             shape = RoundedCornerShape(14.dp),
-                            modifier = Modifier.size(54.dp)
+                            modifier = Modifier.size(52.dp)
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Text(
                                     text = "$gradeNum",
                                     style = MaterialTheme.typography.titleLarge,
                                     fontWeight = FontWeight.ExtraBold,
-                                    color = MaterialTheme.colorScheme.primary
+                                    color = if (isHighlighted) Color.White else VioletPrimary
                                 )
                             }
                         }
                         Spacer(modifier = Modifier.width(14.dp))
                         Column {
-                            Text(
-                                text = "Grade $gradeNum",
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold
-                            )
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(
+                                    text = "Grade $gradeNum",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = DarkPlumText
+                                )
+                                if (isHighlighted) {
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                    Surface(
+                                        color = VioletPrimary,
+                                        shape = RoundedCornerShape(6.dp)
+                                    ) {
+                                        Text(
+                                            text = "Active Course",
+                                            style = MaterialTheme.typography.labelSmall,
+                                            fontWeight = FontWeight.Bold,
+                                            color = Color.White,
+                                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                        )
+                                    }
+                                }
+                            }
                             Text(
                                 text = description,
                                 style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                color = MutedPlumGray
                             )
                         }
                     }
                     Icon(
                         imageVector = Icons.Default.ChevronRight,
                         contentDescription = "Select Grade",
-                        tint = MaterialTheme.colorScheme.primary
+                        tint = VioletPrimary
                     )
                 }
             }
@@ -401,27 +424,27 @@ private fun SubjectHubPage(
     onSelectSubject: (String) -> Unit
 ) {
     val subjects = listOf(
-        Triple("Physics", "⚛️", Color(0xFF1565C0)),
-        Triple("Chemistry", "🧪", Color(0xFFC62828)),
-        Triple("Biology", "🧬", Color(0xFF2E7D32)),
-        Triple("Mathematics", "📐", Color(0xFFE65100))
+        Triple("Physics", "⚛️", VioletPrimary),
+        Triple("Chemistry", "🧪", PeachText),
+        Triple("Biology", "🧬", MintText),
+        Triple("Mathematics", "📐", DarkPlumText)
     )
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp),
+            .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         Surface(
-            color = MaterialTheme.colorScheme.primaryContainer,
+            color = LavenderSelected,
             shape = RoundedCornerShape(12.dp)
         ) {
             Text(
                 text = "GRADE $grade STEM COURSES",
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                color = VioletPrimary,
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
             )
         }
@@ -429,22 +452,31 @@ private fun SubjectHubPage(
         Text(
             text = "Select a Subject Course:",
             style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Bold,
+            color = DarkPlumText
         )
 
         subjects.forEach { (subjectName, emoji, themeColor) ->
             val count = allChapters.count {
                 it.grade == grade && it.subject.equals(subjectName, ignoreCase = true)
             }
+            val isPhysicsHighlighted = subjectName == "Physics"
 
-            ElevatedCard(
+            Surface(
                 onClick = { onSelectSubject(subjectName) },
+                color = if (isPhysicsHighlighted) LavenderSelected else StandardCardWhite,
                 shape = RoundedCornerShape(18.dp),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .border(
+                        width = if (isPhysicsHighlighted) 2.dp else 1.dp,
+                        color = if (isPhysicsHighlighted) VioletPrimary else SubtleBorder,
+                        shape = RoundedCornerShape(18.dp)
+                    )
             ) {
                 Row(
                     modifier = Modifier
-                        .padding(20.dp)
+                        .padding(18.dp)
                         .fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
@@ -456,7 +488,8 @@ private fun SubjectHubPage(
                             Text(
                                 text = subjectName,
                                 style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold
+                                fontWeight = FontWeight.Bold,
+                                color = DarkPlumText
                             )
                             Text(
                                 text = "$count Unit Chapters Available",
@@ -488,49 +521,81 @@ private fun ChapterListPage(
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = 16.dp),
+            .padding(horizontal = 20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
-        contentPadding = PaddingValues(top = 8.dp, bottom = 24.dp)
+        contentPadding = PaddingValues(top = 12.dp, bottom = 24.dp)
     ) {
         item {
             Text(
                 text = "Grade $grade $subject • Unit Chapters:",
                 style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                color = DarkPlumText
             )
         }
 
         if (chapters.isEmpty()) {
             item {
-                Card(
+                Surface(
+                    color = StandardCardWhite,
                     shape = RoundedCornerShape(16.dp),
-                    modifier = Modifier.fillMaxWidth().padding(top = 16.dp)
+                    modifier = Modifier.fillMaxWidth().border(1.dp, SubtleBorder, RoundedCornerShape(16.dp))
                 ) {
                     Column(modifier = Modifier.padding(20.dp)) {
-                        Text("No pre-packaged chapters for Grade $grade $subject yet.", fontWeight = FontWeight.Bold)
+                        Text("No pre-packaged chapters for Grade $grade $subject yet.", fontWeight = FontWeight.Bold, color = DarkPlumText)
                         Spacer(modifier = Modifier.height(6.dp))
-                        Text("Use the 'Import Subject Pack' button at the top to add JSON chapter packs for this course!", style = MaterialTheme.typography.bodySmall)
+                        Text("Use the 'Import Subject Pack' button at top right to add JSON chapter packs!", style = MaterialTheme.typography.bodySmall, color = MutedPlumGray)
                     }
                 }
             }
         } else {
             items(chapters) { chapter ->
-                ElevatedCard(
+                val isCurrentElectricityHighlighted = chapter.id.contains("current_electricity") || chapter.titleEn.contains("Current Electricity", ignoreCase = true)
+                Surface(
                     onClick = { onSelectChapter(chapter.id) },
+                    color = if (isCurrentElectricityHighlighted) LavenderSelected else StandardCardWhite,
                     shape = RoundedCornerShape(16.dp),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .border(
+                            width = if (isCurrentElectricityHighlighted) 2.dp else 1.dp,
+                            color = if (isCurrentElectricityHighlighted) VioletPrimary else SubtleBorder,
+                            shape = RoundedCornerShape(16.dp)
+                        )
                 ) {
                     Column(modifier = Modifier.padding(18.dp)) {
-                        Text(
-                            text = chapter.titleEn,
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold
-                        )
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = chapter.titleEn,
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = DarkPlumText,
+                                modifier = Modifier.weight(1f)
+                            )
+                            if (isCurrentElectricityHighlighted) {
+                                Surface(
+                                    color = VioletPrimary,
+                                    shape = RoundedCornerShape(6.dp)
+                                ) {
+                                    Text(
+                                        text = "Current Unit",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = FontWeight.Bold,
+                                        color = Color.White,
+                                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                    )
+                                }
+                            }
+                        }
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
                             text = "${chapter.titleAm} • ${chapter.titleOm}",
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.primary
+                            color = VioletPrimary
                         )
                         Spacer(modifier = Modifier.height(10.dp))
                         Row(
@@ -541,13 +606,13 @@ private fun ChapterListPage(
                             Text(
                                 text = "📖 ${chapter.sections.size} Sections • 📌 ${chapter.glossary.size} Terms",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                color = MutedPlumGray
                             )
                             Text(
                                 text = "Start Lesson →",
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.primary
+                                color = VioletPrimary
                             )
                         }
                     }
@@ -561,44 +626,85 @@ private fun ChapterListPage(
 @Composable
 private fun ReaderDetailPage(
     chapter: StemChapter,
-    lang: MotherTongue,
+    selectedLang: MotherTongue,
+    onLangSelected: (MotherTongue) -> Unit,
     isBookmarked: Boolean,
     onToggleBookmark: () -> Unit,
-    onStartQuiz: () -> Unit,
-    onSharePack: () -> Unit
+    onStartQuiz: () -> Unit
 ) {
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-        contentPadding = PaddingValues(top = 8.dp, bottom = 24.dp)
+            .padding(horizontal = 20.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+        contentPadding = PaddingValues(top = 12.dp, bottom = 32.dp)
     ) {
+        // 1. Chapter Header Card (with progress line & bookmark)
         item {
             ChapterHeaderCard(
                 chapter = chapter,
-                lang = lang,
+                progress = 0.70f,
                 isBookmarked = isBookmarked,
-                onToggleBookmark = onToggleBookmark,
-                onStartQuiz = onStartQuiz
+                onToggleBookmark = onToggleBookmark
             )
         }
 
-        items(chapter.sections) { section ->
-            BilingualSectionCard(section = section, lang = lang)
+        // 2. Segmented Language Selector (English, Amharic, Afaan Oromo)
+        item {
+            SegmentedLanguageSelector(
+                selectedLang = selectedLang,
+                onLangSelected = onLangSelected
+            )
         }
 
+        // 3. Deep-plum Formula Band
+        item {
+            PlumFormulaBand()
+        }
+
+        // 4. English Excerpt Card + Lavender Explanation Card
+        items(chapter.sections) { section ->
+            BilingualSectionCard(
+                section = section,
+                selectedLang = selectedLang
+            )
+        }
+
+        // 5. Worked Example (Peach surface #F9E6D9, #884226 text)
+        item {
+            PeachWorkedExampleCard()
+        }
+
+        // 6. Key Scientific Terms / Glossary
         item {
             Text(
                 text = "Key Scientific Terms",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(top = 8.dp)
+                color = DarkPlumText,
+                modifier = Modifier.padding(top = 6.dp)
             )
         }
 
         items(chapter.glossary) { term ->
-            GlossaryCard(term = term, lang = lang)
+            GlossaryCard(term = term, selectedLang = selectedLang)
+        }
+
+        // 7. Bottom "Start self-check" Button
+        item {
+            Spacer(modifier = Modifier.height(8.dp))
+            Button(
+                onClick = onStartQuiz,
+                colors = ButtonDefaults.buttonColors(containerColor = VioletPrimary, contentColor = Color.White),
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(52.dp)
+            ) {
+                Icon(Icons.Default.Quiz, contentDescription = null)
+                Spacer(modifier = Modifier.width(8.dp))
+                Text("Start self-check", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            }
         }
     }
 }

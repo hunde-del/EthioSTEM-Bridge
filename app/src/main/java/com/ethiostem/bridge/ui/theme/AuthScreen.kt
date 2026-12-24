@@ -2,6 +2,7 @@ package com.ethiostem.bridge.ui
 
 import android.widget.Toast
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -12,7 +13,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
@@ -28,6 +28,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
+import com.ethiostem.bridge.ui.theme.*
 import com.ethiostem.bridge.util.PasswordStrength
 import com.ethiostem.bridge.util.SecurityHelper
 import com.ethiostem.bridge.util.UserProfile
@@ -57,7 +58,6 @@ fun AuthScreen(
 
     val passwordStrength = remember(password) { SecurityHelper.evaluatePasswordStrength(password) }
     val (isLocked, lockoutSec) = remember(password) { SecurityHelper.isAccountLocked(context) }
-    val isDeviceRooted = remember { SecurityHelper.isDeviceRooted() }
 
     fun handleAuth() {
         val (locked, secRemaining) = SecurityHelper.isAccountLocked(context)
@@ -66,17 +66,15 @@ fun AuthScreen(
             return
         }
 
-        // Strict Email Format Validation
         if (!SecurityHelper.isValidEmail(email)) {
-            Toast.makeText(context, "Invalid Email! Must be a valid email format (e.g., student@ethiostem.edu.et)", Toast.LENGTH_LONG).show()
+            Toast.makeText(context, "Invalid Email! Must be a valid email address.", Toast.LENGTH_LONG).show()
             return
         }
 
-        // Financial/Payment Grade Password Validation
         if (passwordStrength == PasswordStrength.WEAK) {
             Toast.makeText(
                 context,
-                "Weak Password! Must be at least 8 characters long and contain numbers/symbols for financial-grade security.",
+                "Weak Password! Must be at least 8 characters with numbers or symbols.",
                 Toast.LENGTH_LONG
             ).show()
             return
@@ -84,11 +82,10 @@ fun AuthScreen(
 
         if (authMode == AuthMode.REGISTER) {
             if (!SecurityHelper.isValidFullName(fullName)) {
-                Toast.makeText(context, "Invalid Full Name! Please enter both First Name and Last Name.", Toast.LENGTH_LONG).show()
+                Toast.makeText(context, "Please enter both First Name and Last Name.", Toast.LENGTH_LONG).show()
                 return
             }
 
-            // Register New Account Checking Existence
             val result = UserSessionManager.registerUser(
                 context = context,
                 profile = UserProfile(
@@ -102,21 +99,20 @@ fun AuthScreen(
 
             when (result) {
                 UserSessionManager.AuthResult.Success -> {
-                    Toast.makeText(context, "Account created & encrypted successfully for $fullName!", Toast.LENGTH_LONG).show()
+                    Toast.makeText(context, "Account created successfully for $fullName!", Toast.LENGTH_LONG).show()
                     onAuthSuccess()
                 }
                 UserSessionManager.AuthResult.EmailAlreadyExists -> {
-                    Toast.makeText(context, "An account with this email already exists! Please Sign In instead.", Toast.LENGTH_LONG).show()
+                    Toast.makeText(context, "An account with this email already exists! Please Sign In.", Toast.LENGTH_LONG).show()
                 }
                 else -> {}
             }
         } else {
-            // Verify Sign In Checking If Account Exists & Password Matches
             val result = UserSessionManager.signInUser(context, email, password)
 
             when (result) {
                 UserSessionManager.AuthResult.Success -> {
-                    Toast.makeText(context, "Welcome back! Login verified.", Toast.LENGTH_LONG).show()
+                    Toast.makeText(context, "Welcome back!", Toast.LENGTH_LONG).show()
                     onAuthSuccess()
                 }
                 UserSessionManager.AuthResult.AccountNotFound -> {
@@ -135,76 +131,91 @@ fun AuthScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(16.dp)
+            .background(WarmIvoryBackground)
+            .padding(20.dp)
             .verticalScroll(rememberScrollState()),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(8.dp))
 
-        // Security Header Emblem
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier
-                .size(72.dp)
-                .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.primaryContainer)
+        // 1. Deep Plum Welcome Panel Card
+        Card(
+            colors = CardDefaults.cardColors(containerColor = DeepPlumHero),
+            shape = RoundedCornerShape(22.dp),
+            modifier = Modifier.fillMaxWidth()
         ) {
-            Icon(
-                imageVector = Icons.Default.Shield,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(40.dp)
-            )
-        }
-
-        Text(
-            text = if (authMode == AuthMode.SIGN_IN) "EthioSTEM Secure Sign In" else "Create EthioSTEM Account",
-            style = MaterialTheme.typography.headlineSmall,
-            fontWeight = FontWeight.Bold
-        )
-
-        // Payment Security Badge
-        Surface(
-            color = MaterialTheme.colorScheme.secondaryContainer,
-            shape = RoundedCornerShape(10.dp)
-        ) {
-            Row(
-                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                verticalAlignment = Alignment.CenterVertically
+            Column(
+                modifier = Modifier.padding(20.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Icon(
-                    imageVector = Icons.Default.Security,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(16.dp)
-                )
-                Spacer(modifier = Modifier.width(6.dp))
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .size(64.dp)
+                        .clip(CircleShape)
+                        .background(LavenderSelected)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Shield,
+                        contentDescription = null,
+                        tint = VioletPrimary,
+                        modifier = Modifier.size(36.dp)
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(12.dp))
+
                 Text(
-                    text = "🔒 Payment-Grade SHA-256 Encrypted Security",
-                    style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.Bold
+                    text = "EthioSTEM Bridge",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White
+                )
+
+                Spacer(modifier = Modifier.height(4.dp))
+
+                Text(
+                    text = "National STEM Curriculum & Offline Bilingual Assistant",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color.White.copy(alpha = 0.85f)
                 )
             }
         }
 
-        if (isDeviceRooted) {
-            Surface(
-                color = Color(0xFFFFEBEE),
-                shape = RoundedCornerShape(10.dp)
-            ) {
-                Text(
-                    text = "⚠️ Security Warning: Device root/su detected. Payment integration may require unrooted environment.",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = Color(0xFFC62828),
-                    modifier = Modifier.padding(10.dp)
+        // 2. Account Mode Switch (Sign In vs Register)
+        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+            SegmentedButton(
+                selected = authMode == AuthMode.SIGN_IN,
+                onClick = { authMode = AuthMode.SIGN_IN },
+                shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
+                colors = SegmentedButtonDefaults.colors(
+                    activeContainerColor = LavenderSelected,
+                    activeContentColor = VioletPrimary,
+                    inactiveContainerColor = StandardCardWhite,
+                    inactiveContentColor = MutedPlumGray
                 )
+            ) {
+                Text("Sign In", fontWeight = FontWeight.Bold)
+            }
+            SegmentedButton(
+                selected = authMode == AuthMode.REGISTER,
+                onClick = { authMode = AuthMode.REGISTER },
+                shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
+                colors = SegmentedButtonDefaults.colors(
+                    activeContainerColor = LavenderSelected,
+                    activeContentColor = VioletPrimary,
+                    inactiveContainerColor = StandardCardWhite,
+                    inactiveContentColor = MutedPlumGray
+                )
+            ) {
+                Text("Register Account", fontWeight = FontWeight.Bold)
             }
         }
 
         if (isLocked) {
             Surface(
-                color = Color(0xFFFFEBEE),
+                color = PeachSurface,
                 shape = RoundedCornerShape(12.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -213,37 +224,22 @@ fun AuthScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "⛔ Account Temporarily Locked: Please wait $lockoutSec seconds before retrying.",
+                        text = "⛔ Account Temporarily Locked: Please wait $lockoutSec seconds.",
                         style = MaterialTheme.typography.bodySmall,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFFC62828)
+                        color = PeachText
                     )
                 }
             }
         }
 
-        // Auth Mode Selector
-        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-            SegmentedButton(
-                selected = authMode == AuthMode.SIGN_IN,
-                onClick = { authMode = AuthMode.SIGN_IN },
-                shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2)
-            ) {
-                Text("Sign In", fontWeight = FontWeight.SemiBold)
-            }
-            SegmentedButton(
-                selected = authMode == AuthMode.REGISTER,
-                onClick = { authMode = AuthMode.REGISTER },
-                shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2)
-            ) {
-                Text("Register", fontWeight = FontWeight.SemiBold)
-            }
-        }
-
-        // Form Card
-        ElevatedCard(
+        // 3. Form Input Card
+        Surface(
+            color = StandardCardWhite,
             shape = RoundedCornerShape(20.dp),
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier
+                .fillMaxWidth()
+                .border(1.dp, SubtleBorder, RoundedCornerShape(20.dp))
         ) {
             Column(
                 modifier = Modifier.padding(20.dp),
@@ -254,12 +250,13 @@ fun AuthScreen(
                         value = fullName,
                         onValueChange = { fullName = it },
                         label = { Text("Full Name (First & Last Name)") },
-                        leadingIcon = { Icon(Icons.Default.Person, contentDescription = null) },
+                        leadingIcon = { Icon(Icons.Default.Person, contentDescription = null, tint = VioletPrimary) },
                         shape = RoundedCornerShape(12.dp),
+                        colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = VioletPrimary, unfocusedBorderColor = SubtleBorder),
                         modifier = Modifier.fillMaxWidth()
                     )
 
-                    Text("Select Academic Grade Level:", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                    Text("Academic Grade Level:", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = DarkPlumText)
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         modifier = Modifier.fillMaxWidth()
@@ -268,51 +265,61 @@ fun AuthScreen(
                             FilterChip(
                                 selected = selectedGrade == g,
                                 onClick = { selectedGrade = g },
-                                label = { Text("Grade $g") },
+                                label = { Text("Grade $g", style = MaterialTheme.typography.labelSmall) },
+                                colors = FilterChipDefaults.filterChipColors(
+                                    selectedContainerColor = VioletPrimary,
+                                    selectedLabelColor = Color.White,
+                                    containerColor = WarmIvoryBackground,
+                                    labelColor = DarkPlumText
+                                ),
                                 modifier = Modifier.weight(1f)
                             )
                         }
                     }
                 }
 
-                // Email Input
+                // Email Address
                 OutlinedTextField(
                     value = email,
                     onValueChange = { email = it },
                     label = { Text("Email Address (ኢሜይል)") },
                     placeholder = { Text("student@ethiostem.edu.et") },
-                    leadingIcon = { Icon(Icons.Default.Email, contentDescription = null) },
+                    leadingIcon = { Icon(Icons.Default.Email, contentDescription = null, tint = VioletPrimary) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                     shape = RoundedCornerShape(12.dp),
+                    colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = VioletPrimary, unfocusedBorderColor = SubtleBorder),
                     modifier = Modifier.fillMaxWidth()
                 )
 
-                // Password Input
+                // Password with Visibility Toggle Control
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     OutlinedTextField(
                         value = password,
                         onValueChange = { password = it },
                         label = { Text("Password (የይለፍ ቃል)") },
-                        leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null) },
+                        leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null, tint = VioletPrimary) },
                         trailingIcon = {
                             IconButton(onClick = { isPasswordVisible = !isPasswordVisible }) {
                                 Icon(
                                     imageVector = if (isPasswordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
-                                    contentDescription = "Toggle Password"
+                                    contentDescription = "Toggle Password Visibility",
+                                    tint = MutedPlumGray
                                 )
                             }
                         },
                         visualTransformation = if (isPasswordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                         shape = RoundedCornerShape(12.dp),
+                        colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = VioletPrimary, unfocusedBorderColor = SubtleBorder),
                         modifier = Modifier.fillMaxWidth()
                     )
 
+                    // Password Strength Meter
                     if (password.isNotEmpty()) {
                         val strengthColor = when (passwordStrength) {
-                            PasswordStrength.WEAK -> Color(0xFFC62828)
+                            PasswordStrength.WEAK -> PeachText
                             PasswordStrength.MEDIUM -> Color(0xFFF57F17)
-                            PasswordStrength.STRONG -> Color(0xFF2E7D32)
+                            PasswordStrength.STRONG -> MintText
                         }
 
                         Text(
@@ -325,22 +332,30 @@ fun AuthScreen(
                         LinearProgressIndicator(
                             progress = { passwordStrength.score / 3f },
                             color = strengthColor,
-                            modifier = Modifier.fillMaxWidth().height(4.dp).padding(horizontal = 4.dp)
+                            trackColor = SubtleBorder,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(4.dp)
+                                .clip(RoundedCornerShape(2.dp))
+                                .padding(horizontal = 4.dp)
                         )
                     }
                 }
 
                 Spacer(modifier = Modifier.height(6.dp))
 
-                // Submit Button
+                // Violet Primary Action Button
                 Button(
                     onClick = { handleAuth() },
                     enabled = !isLocked,
+                    colors = ButtonDefaults.buttonColors(containerColor = VioletPrimary, contentColor = Color.White),
                     shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier.fillMaxWidth().height(50.dp)
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(50.dp)
                 ) {
                     Text(
-                        text = if (authMode == AuthMode.SIGN_IN) "Sign In to Account" else "Create Secure Account",
+                        text = if (authMode == AuthMode.SIGN_IN) "Sign In to Account" else "Create EthioSTEM Account",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
@@ -348,14 +363,23 @@ fun AuthScreen(
             }
         }
 
-        TextButton(onClick = {
-            authMode = if (authMode == AuthMode.SIGN_IN) AuthMode.REGISTER else AuthMode.SIGN_IN
-        }) {
-            Text(
-                text = if (authMode == AuthMode.SIGN_IN) "Don't have an account? Register here" else "Already have an account? Sign In",
-                style = MaterialTheme.typography.bodySmall,
-                fontWeight = FontWeight.SemiBold
-            )
+        // 4. Mint Privacy Note Card
+        Surface(
+            color = MintSurface,
+            shape = RoundedCornerShape(14.dp),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Row(
+                modifier = Modifier.padding(14.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "🔒 Privacy Protected: Your personal progress and account credentials are saved offline securely on your device.",
+                    style = MaterialTheme.typography.bodySmall,
+                    fontWeight = FontWeight.Medium,
+                    color = MintText
+                )
+            }
         }
     }
 }

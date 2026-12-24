@@ -2,28 +2,21 @@ package com.ethiostem.bridge.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Light Theme — Science Teal, Slate & Warm Ethiopian Gold
-val ScienceTealLight = Color(0xFF006874)
-val ScienceTealContainerLight = Color(0xFF97F0FF)
-val OnScienceTealContainerLight = Color(0xFF001F24)
+// EthioSTEM Bridge Figma Visual System Palette
+val WarmIvoryBackground = Color(0xFFFAF7F2)
+val DarkPlumText = Color(0xFF261B30)
+val MutedPlumGray = Color(0xFF635969)
+val DeepPlumHero = Color(0xFF38264A)
+val VioletPrimary = Color(0xFF593D78)
+val LavenderSelected = Color(0xFFEDE3F7)
+val CoralHighlight = Color(0xFFFFAE8A)
 
-val LabSlateLight = Color(0xFF4A6267)
-val LabSlateContainerLight = Color(0xFFCDE7EC)
-val OnLabSlateContainerLight = Color(0xFF051F23)
+// Specialized Feature / Subject Surface Colors
+val MintSurface = Color(0xFFE0F1E9)
+val MintText = Color(0xFF245D48)
 
-val EthioGoldLight = Color(0xFF785A00)
-val EthioGoldContainerLight = Color(0xFFFFDF9B)
-val OnEthioGoldContainerLight = Color(0xFF251A00)
+val PeachSurface = Color(0xFFF9E6D9)
+val PeachText = Color(0xFF884226)
 
-// Dark Theme — Luminous Cyan-Teal & Soft Gold
-val ScienceTealDark = Color(0xFF4FD8EB)
-val ScienceTealContainerDark = Color(0xFF004F58)
-val OnScienceTealContainerDark = Color(0xFF97F0FF)
-
-val LabSlateDark = Color(0xFFB1CBD0)
-val LabSlateContainerDark = Color(0xFF334B4F)
-val OnLabSlateContainerDark = Color(0xFFCDE7EC)
-
-val EthioGoldDark = Color(0xFFF3BF3D)
-val EthioGoldContainerDark = Color(0xFF5B4300)
-val OnEthioGoldContainerDark = Color(0xFFFFDF9B)
+val StandardCardWhite = Color(0xFFFFFFFF)
+val SubtleBorder = Color(0xFFE8E0E8)
