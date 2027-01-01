@@ -1,24 +1,23 @@
 package com.ethiostem.bridge.ui
 
 import android.widget.Toast
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ExitToApp
-import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.CloudDone
-import androidx.compose.material.icons.filled.CloudSync
-import androidx.compose.material.icons.filled.FileUpload
-import androidx.compose.material.icons.filled.Language
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.automirrored.rounded.ExitToApp
+import androidx.compose.material.icons.rounded.Bookmark
+import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.rounded.CloudDone
+import androidx.compose.material.icons.rounded.CloudSync
+import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.Quiz
+import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.TrendingUp
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -36,7 +35,6 @@ import com.ethiostem.bridge.ui.theme.*
 import com.ethiostem.bridge.util.CurriculumPackHelper
 import com.ethiostem.bridge.util.UserProfile
 import com.ethiostem.bridge.util.UserSessionManager
-import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -45,33 +43,17 @@ fun ProfileScreen(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
     val dbHelper = remember { EthioStemDbHelper.getInstance(context) }
 
     var currentUser by remember { mutableStateOf<UserProfile?>(UserSessionManager.getCurrentUser(context)) }
     val savedBookmarks by dbHelper.bookmarksFlow.collectAsState(initial = emptyList())
     var pastQuizResults by remember { mutableStateOf(emptyList<QuizResultModel>()) }
-    val allChapters = remember { OfflineStemRepository.getChapters() }
+    var showSignOutDialog by remember { mutableStateOf(false) }
+    val allChapters = remember { OfflineStemRepository.loadFromAssets(context) }
 
+    // Fixed: fetches ALL quiz results instead of filtering on empty chapterId
     LaunchedEffect(currentUser) {
-        pastQuizResults = dbHelper.getQuizResultsForChapter("")
-    }
-
-    val packPickerLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.OpenDocument()
-    ) { uri ->
-        if (uri != null) {
-            scope.launch {
-                CurriculumPackHelper.importJsonPackFromUri(context, uri)
-                    .onSuccess {
-                        OfflineStemRepository.reloadAll(context)
-                        Toast.makeText(context, "Curriculum pack imported!", Toast.LENGTH_LONG).show()
-                    }
-                    .onFailure {
-                        Toast.makeText(context, "Import error: ${it.localizedMessage}", Toast.LENGTH_LONG).show()
-                    }
-            }
-        }
+        pastQuizResults = dbHelper.getAllQuizResults()
     }
 
     val totalQuizzes = pastQuizResults.size
@@ -86,6 +68,14 @@ fun ProfileScreen(
         )
     } else {
         val user = currentUser!!
+        val initials = remember(user.name) {
+            user.name.trim()
+                .split(Regex("\\s+"))
+                .filter { it.isNotBlank() }
+                .take(2)
+                .joinToString("") { it.first().uppercaseChar().toString() }
+                .ifBlank { "ES" }
+        }
 
         Scaffold(
             modifier = modifier.fillMaxSize(),
@@ -95,21 +85,16 @@ fun ProfileScreen(
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = WarmIvoryBackground),
                     title = {
                         Text(
-                            text = "Profile & Offline Sync",
+                            text = "Profile",
                             style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.ExtraBold,
                             color = DarkPlumText
                         )
                     },
                     actions = {
-                        IconButton(onClick = {
-                            UserSessionManager.logout(context)
-                            currentUser = null
-                            onSignOut()
-                            Toast.makeText(context, "Signed out successfully", Toast.LENGTH_SHORT).show()
-                        }) {
+                        IconButton(onClick = { showSignOutDialog = true }) {
                             Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ExitToApp,
+                                imageVector = Icons.AutoMirrored.Rounded.ExitToApp,
                                 contentDescription = "Sign Out",
                                 tint = PeachText
                             )
@@ -122,34 +107,30 @@ fun ProfileScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
-                    .padding(horizontal = 20.dp)
-                    .verticalScroll(rememberScrollState()),
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 20.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(2.dp))
 
-                // 1. Deep-Plum Account Banner Card
-                Card(
-                    colors = CardDefaults.cardColors(containerColor = DeepPlumHero),
-                    shape = RoundedCornerShape(22.dp),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
+                // 1. Account Hero Banner with Initials Avatar
+                HeroGradientCard(cornerRadius = 22.dp, contentPadding = PaddingValues(22.dp)) {
                     Column(
-                        modifier = Modifier.padding(20.dp),
+                        modifier = Modifier.fillMaxWidth(),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Box(
                             contentAlignment = Alignment.Center,
                             modifier = Modifier
-                                .size(72.dp)
+                                .size(76.dp)
                                 .clip(CircleShape)
                                 .background(LavenderSelected)
                         ) {
-                            Icon(
-                                imageVector = Icons.Default.Person,
-                                contentDescription = null,
-                                tint = VioletPrimary,
-                                modifier = Modifier.size(40.dp)
+                            Text(
+                                text = initials,
+                                style = MaterialTheme.typography.headlineMedium,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = VioletPrimary
                             )
                         }
 
@@ -158,107 +139,66 @@ fun ProfileScreen(
                         Text(
                             text = user.name,
                             style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.ExtraBold,
                             color = Color.White
                         )
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
                             text = user.email,
                             style = MaterialTheme.typography.bodySmall,
-                            color = Color.White.copy(alpha = 0.85f)
+                            color = Color.White.copy(alpha = 0.82f)
                         )
-                        Spacer(modifier = Modifier.height(8.dp))
-                        Surface(
-                            color = CoralHighlight.copy(alpha = 0.2f),
-                            shape = RoundedCornerShape(8.dp)
-                        ) {
-                            Text(
-                                text = "Grade ${user.grade} • ${user.region}, Ethiopia",
-                                style = MaterialTheme.typography.labelSmall,
-                                fontWeight = FontWeight.Bold,
-                                color = CoralHighlight,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                            )
-                        }
+                        Spacer(modifier = Modifier.height(10.dp))
+                        StatusPill(
+                            text = "Grade ${user.grade} • ${user.region}",
+                            containerColor = CoralHighlight.copy(alpha = 0.2f),
+                            contentColor = CoralHighlight
+                        )
                     }
                 }
 
-                // 2. Two Progress Cards
-                Text(
-                    text = "Learning Progress",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = DarkPlumText
-                )
+                // 2. Learning Stats Row (3 compact tiles backed by real DB queries!)
+                SectionHeader(title = "Learning Progress")
 
                 Row(
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    // Card 1: Quiz Performance
-                    Surface(
-                        color = LavenderSelected,
-                        shape = RoundedCornerShape(18.dp),
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(100.dp)
-                            .border(1.dp, VioletPrimary.copy(alpha = 0.3f), RoundedCornerShape(18.dp))
-                    ) {
-                        Column(
-                            modifier = Modifier.padding(14.dp).fillMaxSize(),
-                            verticalArrangement = Arrangement.Center
-                        ) {
-                            Text(
-                                text = if (totalQuizzes > 0) "$averageScore%" else "—",
-                                style = MaterialTheme.typography.headlineMedium,
-                                fontWeight = FontWeight.ExtraBold,
-                                color = VioletPrimary
-                            )
-                            Text(
-                                text = "$totalQuizzes Quizzes Completed",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = DarkPlumText,
-                                fontWeight = FontWeight.SemiBold
-                            )
-                        }
-                    }
-
-                    // Card 2: Bookmarks & Offline Units
-                    Surface(
-                        color = PeachSurface,
-                        shape = RoundedCornerShape(18.dp),
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(100.dp)
-                            .border(1.dp, PeachText.copy(alpha = 0.3f), RoundedCornerShape(18.dp))
-                    ) {
-                        Column(
-                            modifier = Modifier.padding(14.dp).fillMaxSize(),
-                            verticalArrangement = Arrangement.Center
-                        ) {
-                            Text(
-                                text = "${savedBookmarks.size}",
-                                style = MaterialTheme.typography.headlineMedium,
-                                fontWeight = FontWeight.ExtraBold,
-                                color = PeachText
-                            )
-                            Text(
-                                text = "Saved Bookmarks",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = PeachText,
-                                fontWeight = FontWeight.SemiBold
-                            )
-                        }
-                    }
+                    StatTile(
+                        value = "$totalQuizzes",
+                        label = "Quizzes",
+                        icon = Icons.Rounded.Quiz,
+                        accent = VioletPrimary,
+                        surface = LavenderSelected,
+                        border = LavenderBorder,
+                        modifier = Modifier.weight(1f)
+                    )
+                    StatTile(
+                        value = if (totalQuizzes > 0) "$averageScore%" else "—",
+                        label = "Avg Score",
+                        icon = Icons.Rounded.TrendingUp,
+                        accent = MintText,
+                        surface = MintSurface,
+                        border = MintBorder,
+                        modifier = Modifier.weight(1f)
+                    )
+                    StatTile(
+                        value = "${savedBookmarks.size}",
+                        label = "Saved",
+                        icon = Icons.Rounded.Bookmark,
+                        accent = PeachText,
+                        surface = PeachSurface,
+                        border = PeachBorder,
+                        modifier = Modifier.weight(1f)
+                    )
                 }
 
-                // 3. Mint Sync-Status Card
+                // 3. Offline Storage Status Card
                 Surface(
                     color = MintSurface,
                     shape = RoundedCornerShape(18.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .border(1.dp, MintText.copy(alpha = 0.3f), RoundedCornerShape(18.dp))
+                    border = BorderStroke(1.dp, MintBorder),
+                    modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(modifier = Modifier.padding(18.dp)) {
                         Row(
@@ -267,37 +207,26 @@ fun ProfileScreen(
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(
-                                    imageVector = Icons.Default.CloudDone,
-                                    contentDescription = null,
-                                    tint = MintText
-                                )
+                                Icon(Icons.Rounded.CloudDone, contentDescription = null, tint = MintText)
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
-                                    text = "Offline-First Sync Active",
+                                    text = "Offline Storage Active",
                                     style = MaterialTheme.typography.titleSmall,
                                     fontWeight = FontWeight.Bold,
                                     color = MintText
                                 )
                             }
-                            Surface(
-                                color = MintText,
-                                shape = RoundedCornerShape(6.dp)
-                            ) {
-                                Text(
-                                    text = "Synced",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = FontWeight.Bold,
-                                    color = Color.White,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
-                                )
-                            }
+                            StatusPill(
+                                text = "Local",
+                                containerColor = MintText,
+                                contentColor = Color.White
+                            )
                         }
 
                         Spacer(modifier = Modifier.height(8.dp))
 
                         Text(
-                            text = "Logged in as ${user.email}. Your course bookmarks and quiz progress are saved locally and backed up.",
+                            text = "Your bookmarks, ${allChapters.size} installed units, and quiz results are stored locally on this device.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MintText
                         )
@@ -306,68 +235,137 @@ fun ProfileScreen(
 
                         Button(
                             onClick = {
-                                Toast.makeText(context, "All progress backed up for ${user.email}!", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(
+                                    context,
+                                    "Local snapshot refreshed. Cloud sync coming soon!",
+                                    Toast.LENGTH_SHORT
+                                ).show()
                             },
                             colors = ButtonDefaults.buttonColors(containerColor = MintText, contentColor = Color.White),
                             shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.fillMaxWidth().height(46.dp)
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(46.dp)
                         ) {
-                            Icon(Icons.Default.CloudSync, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Icon(Icons.Rounded.CloudSync, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Backup & Sync Account Data", fontWeight = FontWeight.Bold)
+                            Text("Verify Local Backup", fontWeight = FontWeight.Bold)
                         }
                     }
                 }
 
-                // 4. Action Rows (Import, Share, Languages)
-                Text(
-                    text = "Account Settings",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = DarkPlumText
-                )
+                // 4. Settings List
+                SectionHeader(title = "Library & Preferences")
 
-                Surface(
-                    color = StandardCardWhite,
-                    shape = RoundedCornerShape(18.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .border(1.dp, SubtleBorder, RoundedCornerShape(18.dp))
-                ) {
+                ElevatedPlumCard(cornerRadius = 18.dp, elevation = 2.dp) {
                     Column {
                         ActionRowItem(
-                            title = "Import Subject Pack",
-                            subtitle = "Add JSON curriculum units offline",
-                            icon = Icons.Default.FileUpload,
-                            onClick = { packPickerLauncher.launch(arrayOf("application/json", "*/*")) }
-                        )
-
-                        HorizontalDivider(color = SubtleBorder, modifier = Modifier.padding(horizontal = 16.dp))
-
-                        ActionRowItem(
                             title = "Share Curriculum Pack",
-                            subtitle = "Export installed subjects via Bluetooth / Nearby",
-                            icon = Icons.Default.Share,
-                            onClick = {
-                                CurriculumPackHelper.shareChapterPack(context, allChapters)
-                            }
+                            subtitle = "Export ${allChapters.size} official units via Bluetooth / Nearby",
+                            icon = Icons.Rounded.Share,
+                            onClick = { CurriculumPackHelper.shareChapterPack(context, allChapters) }
                         )
 
                         HorizontalDivider(color = SubtleBorder, modifier = Modifier.padding(horizontal = 16.dp))
 
                         ActionRowItem(
-                            title = "Language Preferences",
+                            title = "Bilingual Languages",
                             subtitle = "English • አማርኛ • Afaan Oromo",
-                            icon = Icons.Default.Language,
+                            icon = Icons.Rounded.Language,
                             onClick = {
-                                Toast.makeText(context, "Switch language from top right of Reader screen!", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(
+                                    context,
+                                    "Switch study language inside any lesson in the Reader tab.",
+                                    Toast.LENGTH_SHORT
+                                ).show()
                             }
                         )
                     }
                 }
 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(22.dp))
             }
+        }
+
+        // Sign-out confirmation dialog to avoid accidental logout
+        if (showSignOutDialog) {
+            AlertDialog(
+                onDismissRequest = { showSignOutDialog = false },
+                containerColor = StandardCardWhite,
+                title = {
+                    Text(
+                        text = "Sign out?",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = DarkPlumText
+                    )
+                },
+                text = {
+                    Text(
+                        text = "Your offline curriculum, bookmarks, and quiz history will remain safely saved on this device.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MutedPlumGray
+                    )
+                },
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            showSignOutDialog = false
+                            UserSessionManager.logout(context)
+                            currentUser = null
+                            onSignOut()
+                        },
+                        colors = ButtonDefaults.buttonColors(containerColor = PeachText, contentColor = Color.White),
+                        shape = RoundedCornerShape(10.dp)
+                    ) {
+                        Text("Sign Out", fontWeight = FontWeight.Bold)
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { showSignOutDialog = false }) {
+                        Text("Cancel", color = MutedPlumGray, fontWeight = FontWeight.SemiBold)
+                    }
+                }
+            )
+        }
+    }
+}
+
+@Composable
+private fun StatTile(
+    value: String,
+    label: String,
+    icon: ImageVector,
+    accent: Color,
+    surface: Color,
+    border: Color,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        color = surface,
+        shape = RoundedCornerShape(16.dp),
+        border = BorderStroke(1.dp, border),
+        modifier = modifier
+    ) {
+        Column(
+            modifier = Modifier.padding(vertical = 14.dp, horizontal = 10.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Icon(imageVector = icon, contentDescription = null, tint = accent, modifier = Modifier.size(18.dp))
+            Text(
+                text = value,
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.ExtraBold,
+                color = accent
+            )
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelSmall,
+                fontWeight = FontWeight.Bold,
+                color = DarkPlumText,
+                maxLines = 1
+            )
         }
     }
 }
@@ -389,16 +387,18 @@ private fun ActionRowItem(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
-                Surface(
-                    color = LavenderSelected,
-                    shape = RoundedCornerShape(10.dp),
-                    modifier = Modifier.size(40.dp)
-                ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        Icon(imageVector = icon, contentDescription = null, tint = VioletPrimary, modifier = Modifier.size(20.dp))
-                    }
-                }
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.weight(1f)
+            ) {
+                IconBadge(
+                    icon = icon,
+                    tint = VioletPrimary,
+                    backgroundColor = LavenderSelected,
+                    size = 42.dp,
+                    iconSize = 20.dp,
+                    cornerRadius = 12.dp
+                )
                 Spacer(modifier = Modifier.width(14.dp))
                 Column {
                     Text(
@@ -415,7 +415,7 @@ private fun ActionRowItem(
                 }
             }
             Icon(
-                imageVector = Icons.Default.ChevronRight,
+                imageVector = Icons.Rounded.ChevronRight,
                 contentDescription = null,
                 tint = MutedPlumGray
             )

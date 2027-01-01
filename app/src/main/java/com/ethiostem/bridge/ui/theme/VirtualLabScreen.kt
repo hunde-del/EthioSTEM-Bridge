@@ -2,31 +2,35 @@ package com.ethiostem.bridge.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.Science
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Biotech
+import androidx.compose.material.icons.rounded.Bolt
+import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.rounded.Science
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.ethiostem.bridge.ui.theme.*
 
-sealed class LabNavState {
-    object LabHub : LabNavState()
-    data class LabDetail(val labId: String, val title: String) : LabNavState()
+sealed class LabNavState(val depth: Int) {
+    object LabHub : LabNavState(0)
+    data class LabDetail(val labId: String, val title: String) : LabNavState(1)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -34,7 +38,6 @@ sealed class LabNavState {
 fun VirtualLabScreen(modifier: Modifier = Modifier) {
     var navState by remember { mutableStateOf<LabNavState>(LabNavState.LabHub) }
 
-    // System back button handling
     BackHandler(enabled = navState !is LabNavState.LabHub) {
         navState = LabNavState.LabHub
     }
@@ -45,66 +48,80 @@ fun VirtualLabScreen(modifier: Modifier = Modifier) {
         topBar = {
             TopAppBar(
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = WarmIvoryBackground),
-                title = {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        if (navState !is LabNavState.LabHub) {
-                            IconButton(onClick = { navState = LabNavState.LabHub }) {
-                                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back to Labs", tint = DarkPlumText)
-                            }
-                        } else {
+                navigationIcon = {
+                    if (navState !is LabNavState.LabHub) {
+                        IconButton(onClick = { navState = LabNavState.LabHub }) {
                             Icon(
-                                imageVector = Icons.Default.Science,
-                                contentDescription = null,
-                                tint = VioletPrimary
+                                imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                                contentDescription = "Back to Labs",
+                                tint = DarkPlumText
                             )
-                            Spacer(modifier = Modifier.width(8.dp))
                         }
-
-                        val titleText = when (val state = navState) {
-                            is LabNavState.LabHub -> "Virtual STEM Labs"
-                            is LabNavState.LabDetail -> state.title
+                    }
+                },
+                title = {
+                    val titleText = when (val state = navState) {
+                        is LabNavState.LabHub -> "Virtual Labs"
+                        is LabNavState.LabDetail -> state.title
+                    }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        if (navState is LabNavState.LabHub) {
+                            IconBadge(
+                                icon = Icons.Rounded.Science,
+                                tint = MintText,
+                                backgroundColor = MintSurface,
+                                size = 34.dp,
+                                iconSize = 18.dp,
+                                cornerRadius = 10.dp
+                            )
+                            Spacer(modifier = Modifier.width(10.dp))
                         }
                         Text(
                             text = titleText,
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = DarkPlumText
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = DarkPlumText,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                     }
                 }
             )
         }
     ) { innerPadding ->
-        Box(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+        ) {
             AnimatedContent(
                 targetState = navState,
-                transitionSpec = { fadeIn() togetherWith fadeOut() },
+                transitionSpec = {
+                    val forward = targetState.depth >= initialState.depth
+                    val enter = slideInHorizontally(tween(260)) { if (forward) it / 4 else -it / 4 } + fadeIn(tween(220))
+                    val exit = slideOutHorizontally(tween(220)) { if (forward) -it / 5 else it / 5 } + fadeOut(tween(160))
+                    enter togetherWith exit
+                },
                 label = "lab_page_transition"
             ) { state ->
                 when (state) {
-                    // LEVEL 1: LAB CATEGORIES HUB PAGE
-                    is LabNavState.LabHub -> {
-                        LabCategoryHubPage(
-                            onSelectLab = { labId, title ->
-                                navState = LabNavState.LabDetail(labId, title)
-                            }
-                        )
-                    }
+                    is LabNavState.LabHub -> LabCategoryHubPage(
+                        onSelectLab = { labId, title ->
+                            navState = LabNavState.LabDetail(labId, title)
+                        }
+                    )
 
-                    // LEVEL 2: SPECIFIC INTERACTIVE LAB SIMULATION
-                    is LabNavState.LabDetail -> {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .padding(horizontal = 20.dp)
-                                .verticalScroll(rememberScrollState())
-                        ) {
-                            Spacer(modifier = Modifier.height(12.dp))
-                            when (state.labId) {
-                                "physics_ohm" -> PhysicsCircuitLabCard(modifier = Modifier.padding(bottom = 32.dp))
-                                "chemistry_ph" -> ChemistryPhLabCard(modifier = Modifier.padding(bottom = 32.dp))
-                                else -> BiologyCellExplorerLabCard(modifier = Modifier.padding(bottom = 32.dp))
-                            }
+                    is LabNavState.LabDetail -> Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .verticalScroll(rememberScrollState())
+                            .padding(horizontal = 20.dp)
+                    ) {
+                        Spacer(modifier = Modifier.height(6.dp))
+                        when (state.labId) {
+                            "physics_ohm" -> PhysicsCircuitLabCard(modifier = Modifier.padding(bottom = 28.dp))
+                            "chemistry_ph" -> ChemistryPhLabCard(modifier = Modifier.padding(bottom = 28.dp))
+                            else -> BiologyCellExplorerLabCard(modifier = Modifier.padding(bottom = 28.dp))
                         }
                     }
                 }
@@ -113,183 +130,147 @@ fun VirtualLabScreen(modifier: Modifier = Modifier) {
     }
 }
 
-// ================= LEVEL 1: LAB CATEGORY HUB PAGE =================
 @Composable
 private fun LabCategoryHubPage(
-    onSelectLab: (String, String) -> Unit
+    onSelectLab: (labId: String, title: String) -> Unit
 ) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 20.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        // Deep-plum intro panel
-        Card(
-            colors = CardDefaults.cardColors(containerColor = DeepPlumHero),
-            shape = RoundedCornerShape(22.dp),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Column(modifier = Modifier.padding(20.dp)) {
-                Surface(
-                    color = CoralHighlight.copy(alpha = 0.2f),
-                    shape = RoundedCornerShape(8.dp)
-                ) {
-                    Text(
-                        text = "INTERACTIVE SIMULATIONS",
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = CoralHighlight,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                    )
-                }
-                Spacer(modifier = Modifier.height(10.dp))
+        Spacer(modifier = Modifier.height(4.dp))
+
+        HeroGradientCard(cornerRadius = 22.dp, contentPadding = PaddingValues(20.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                StatusPill(
+                    text = "OFFLINE SIMULATIONS",
+                    containerColor = CoralHighlight.copy(alpha = 0.2f),
+                    contentColor = CoralHighlight
+                )
+                Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "Virtual Science Labs",
+                    text = "Hands-on science in your pocket",
                     style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.ExtraBold,
                     color = Color.White
                 )
-                Spacer(modifier = Modifier.height(6.dp))
                 Text(
-                    text = "Perform physics, chemistry, and biology experiments offline with real-time mathematical calculations.",
+                    text = "Adjust variables, observe live reactions, and read explanations in English, አማርኛ, and Afaan Oromo.",
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color.White.copy(alpha = 0.85f)
+                    color = Color.White.copy(alpha = 0.84f)
                 )
             }
         }
 
-        Text(
-            text = "Select an Experiment:",
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
-            color = DarkPlumText
+        SectionHeader(title = "Choose an Experiment")
+
+        LabHubCard(
+            subject = "PHYSICS",
+            title = "Ohm's Law Circuit",
+            description = "Build intuition for V = I × R with live electron flow, resistor load, and bulb brightness.",
+            icon = Icons.Rounded.Bolt,
+            surface = LavenderSelected,
+            border = LavenderBorder,
+            accent = VioletPrimary,
+            badgeText = "Interactive schematic",
+            onClick = { onSelectLab("physics_ohm", "Ohm's Law Lab") }
         )
 
-        // 1. Physics Tinted Card (Ohm's Law)
-        Surface(
-            onClick = { onSelectLab("physics_ohm", "Ohm's Law Circuit Lab") },
-            color = LavenderSelected,
-            shape = RoundedCornerShape(18.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .border(1.dp, VioletPrimary.copy(alpha = 0.3f), RoundedCornerShape(18.dp))
-        ) {
-            Row(
-                modifier = Modifier
-                    .padding(20.dp)
-                    .fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
-                    Text(text = "⚡", style = MaterialTheme.typography.headlineMedium)
-                    Spacer(modifier = Modifier.width(16.dp))
-                    Column {
-                        Text(
-                            text = "Ohm's Law",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = DarkPlumText
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = "Circuit schematic, calculated current, voltage & resistance sliders.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = VioletPrimary
-                        )
-                    }
-                }
-                Icon(
-                    imageVector = Icons.Default.ChevronRight,
-                    contentDescription = "Open Lab",
-                    tint = VioletPrimary
-                )
-            }
-        }
+        LabHubCard(
+            subject = "CHEMISTRY",
+            title = "Acid–Base pH Scale",
+            description = "Test common solutions on a 0–14 indicator beaker with bubbling reactions and ion balance.",
+            icon = Icons.Rounded.Science,
+            surface = PeachSurface,
+            border = PeachBorder,
+            accent = PeachText,
+            badgeText = "0–14 pH indicator",
+            onClick = { onSelectLab("chemistry_ph", "pH Scale Lab") }
+        )
 
-        // 2. Chemistry Tinted Card (Acid-Base pH Scale)
-        Surface(
-            onClick = { onSelectLab("chemistry_ph", "Acid-Base pH Scale Lab") },
-            color = PeachSurface,
-            shape = RoundedCornerShape(18.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .border(1.dp, PeachText.copy(alpha = 0.3f), RoundedCornerShape(18.dp))
-        ) {
-            Row(
-                modifier = Modifier
-                    .padding(20.dp)
-                    .fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
-                    Text(text = "🧪", style = MaterialTheme.typography.headlineMedium)
-                    Spacer(modifier = Modifier.width(16.dp))
-                    Column {
-                        Text(
-                            text = "Acid–base pH",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = PeachText
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = "0–14 pH scale, liquid sample beaker, slider & sample presets.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = PeachText
-                        )
-                    }
-                }
-                Icon(
-                    imageVector = Icons.Default.ChevronRight,
-                    contentDescription = "Open Lab",
-                    tint = PeachText
-                )
-            }
-        }
+        LabHubCard(
+            subject = "BIOLOGY",
+            title = "Cell Organelles Explorer",
+            description = "Switch between plant and animal cells and inspect every organelle with everyday analogies.",
+            icon = Icons.Rounded.Biotech,
+            surface = MintSurface,
+            border = MintBorder,
+            accent = MintText,
+            badgeText = "Plant & animal",
+            onClick = { onSelectLab("biology_cell", "Cell Explorer") }
+        )
 
-        // 3. Biology Tinted Card (Cell Explorer)
-        Surface(
-            onClick = { onSelectLab("biology_cell", "Cell Organelles Explorer") },
-            color = MintSurface,
-            shape = RoundedCornerShape(18.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .border(1.dp, MintText.copy(alpha = 0.3f), RoundedCornerShape(18.dp))
+        Spacer(modifier = Modifier.height(18.dp))
+    }
+}
+
+@Composable
+private fun LabHubCard(
+    subject: String,
+    title: String,
+    description: String,
+    icon: ImageVector,
+    surface: Color,
+    border: Color,
+    accent: Color,
+    badgeText: String,
+    onClick: () -> Unit
+) {
+    InteractiveCard(
+        onClick = onClick,
+        containerColor = surface,
+        borderColor = border,
+        cornerRadius = 20.dp,
+        contentPadding = PaddingValues(18.dp),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Row(
-                modifier = Modifier
-                    .padding(20.dp)
-                    .fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
+                verticalAlignment = Alignment.Top,
+                modifier = Modifier.weight(1f)
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
-                    Text(text = "🧬", style = MaterialTheme.typography.headlineMedium)
-                    Spacer(modifier = Modifier.width(16.dp))
-                    Column {
-                        Text(
-                            text = "Cell explorer",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = MintText
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = "Animal & plant cell selector, interactive organelle diagram & explanations.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MintText
-                        )
-                    }
-                }
-                Icon(
-                    imageVector = Icons.Default.ChevronRight,
-                    contentDescription = "Open Lab",
-                    tint = MintText
+                IconBadge(
+                    icon = icon,
+                    tint = accent,
+                    backgroundColor = Color.White,
+                    size = 50.dp,
+                    iconSize = 26.dp,
+                    cornerRadius = 15.dp
                 )
+                Spacer(modifier = Modifier.width(14.dp))
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    StatusPill(
+                        text = "$subject • ${badgeText.uppercase()}",
+                        containerColor = Color.White.copy(alpha = 0.72f),
+                        contentColor = accent
+                    )
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = DarkPlumText
+                    )
+                    Text(
+                        text = description,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = DarkPlumText.copy(alpha = 0.8f)
+                    )
+                }
             }
+            Spacer(modifier = Modifier.width(6.dp))
+            Icon(
+                imageVector = Icons.Rounded.ChevronRight,
+                contentDescription = "Open lab",
+                tint = accent
+            )
         }
     }
 }

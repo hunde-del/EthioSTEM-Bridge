@@ -1,9 +1,12 @@
 package com.ethiostem.bridge.ui.theme
 
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 
 private val EthioSTEMColorScheme = lightColorScheme(
     primary = VioletPrimary,
@@ -13,7 +16,7 @@ private val EthioSTEMColorScheme = lightColorScheme(
     secondary = LavenderSelected,
     onSecondary = DarkPlumText,
     secondaryContainer = LavenderSelected,
-    onSecondaryContainer = DarkPlumText,
+    onSecondaryContainer = VioletPrimary,
     tertiary = CoralHighlight,
     onTertiary = DarkPlumText,
     tertiaryContainer = PeachSurface,
@@ -22,10 +25,22 @@ private val EthioSTEMColorScheme = lightColorScheme(
     onBackground = DarkPlumText,
     surface = StandardCardWhite,
     onSurface = DarkPlumText,
-    surfaceVariant = WarmIvoryBackground,
+    surfaceVariant = WarmIvoryElevated,
     onSurfaceVariant = MutedPlumGray,
     outline = SubtleBorder,
-    outlineVariant = SubtleBorder
+    outlineVariant = SubtleBorder,
+    error = ErrorText,
+    onError = Color.White,
+    errorContainer = ErrorSurface,
+    onErrorContainer = ErrorText
+)
+
+private val EthioSTEMShapes = Shapes(
+    extraSmall = RoundedCornerShape(6.dp),
+    small = RoundedCornerShape(10.dp),
+    medium = RoundedCornerShape(16.dp),
+    large = RoundedCornerShape(22.dp),
+    extraLarge = RoundedCornerShape(28.dp)
 )
 
 @Composable
@@ -37,6 +52,7 @@ fun EthioSTEMBridgeTheme(
     MaterialTheme(
         colorScheme = EthioSTEMColorScheme,
         typography = Typography,
+        shapes = EthioSTEMShapes,
         content = content
     )
 }

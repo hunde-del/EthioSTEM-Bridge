@@ -1,21 +1,33 @@
 package com.ethiostem.bridge.ui
 
-import android.widget.Toast
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Email
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Shield
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.rounded.ArrowDropDown
+import androidx.compose.material.icons.rounded.Email
+import androidx.compose.material.icons.rounded.ErrorOutline
+import androidx.compose.material.icons.rounded.LocationOn
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.Person
+import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material.icons.rounded.VerifiedUser
+import androidx.compose.material.icons.rounded.Visibility
+import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -23,21 +35,31 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.ethiostem.bridge.ui.theme.*
 import com.ethiostem.bridge.util.PasswordStrength
 import com.ethiostem.bridge.util.SecurityHelper
 import com.ethiostem.bridge.util.UserProfile
 import com.ethiostem.bridge.util.UserSessionManager
+import kotlinx.coroutines.delay
 
 enum class AuthMode {
     SIGN_IN,
     REGISTER
 }
+
+private val EthiopianRegions = listOf(
+    "Addis Ababa", "Oromia", "Amhara", "Tigray", "Sidama",
+    "SNNPR", "Somali", "Afar", "Benishangul-Gumuz", "Gambela",
+    "Harari", "Dire Dawa"
+)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -46,6 +68,7 @@ fun AuthScreen(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    val focusManager = LocalFocusManager.current
     var authMode by remember { mutableStateOf(AuthMode.SIGN_IN) }
 
     var email by remember { mutableStateOf("") }
@@ -55,73 +78,88 @@ fun AuthScreen(
     var fullName by remember { mutableStateOf("") }
     var selectedGrade by remember { mutableIntStateOf(10) }
     var region by remember { mutableStateOf("Addis Ababa") }
+    var regionMenuExpanded by remember { mutableStateOf(false) }
+
+    var inlineError by remember { mutableStateOf<String?>(null) }
+    var lockState by remember { mutableStateOf(SecurityHelper.isAccountLocked(context)) }
+    val (isLocked, lockoutSec) = lockState
+
+    // Live countdown when locked out
+    LaunchedEffect(isLocked) {
+        while (lockState.first) {
+            delay(1000L)
+            lockState = SecurityHelper.isAccountLocked(context)
+        }
+    }
 
     val passwordStrength = remember(password) { SecurityHelper.evaluatePasswordStrength(password) }
-    val (isLocked, lockoutSec) = remember(password) { SecurityHelper.isAccountLocked(context) }
+    val strengthColor by animateColorAsState(
+        targetValue = when (passwordStrength) {
+            PasswordStrength.WEAK -> ErrorText
+            PasswordStrength.MEDIUM -> AmberText
+            PasswordStrength.STRONG -> MintText
+        },
+        animationSpec = tween(250),
+        label = "pw_strength_color"
+    )
 
     fun handleAuth() {
-        val (locked, secRemaining) = SecurityHelper.isAccountLocked(context)
-        if (locked) {
-            Toast.makeText(context, "Account temporarily locked for security. Please wait $secRemaining seconds.", Toast.LENGTH_LONG).show()
+        focusManager.clearFocus()
+        inlineError = null
+
+        val currentLock = SecurityHelper.isAccountLocked(context)
+        lockState = currentLock
+        if (currentLock.first) {
+            inlineError = "Account temporarily locked for security. Please wait ${currentLock.second}s."
             return
         }
 
         if (!SecurityHelper.isValidEmail(email)) {
-            Toast.makeText(context, "Invalid Email! Must be a valid email address.", Toast.LENGTH_LONG).show()
+            inlineError = "Please enter a valid email address (e.g., student@school.edu.et)."
             return
         }
 
         if (passwordStrength == PasswordStrength.WEAK) {
-            Toast.makeText(
-                context,
-                "Weak Password! Must be at least 8 characters with numbers or symbols.",
-                Toast.LENGTH_LONG
-            ).show()
+            inlineError = "Use at least 8 characters including letters, numbers, or symbols."
             return
         }
 
         if (authMode == AuthMode.REGISTER) {
             if (!SecurityHelper.isValidFullName(fullName)) {
-                Toast.makeText(context, "Please enter both First Name and Last Name.", Toast.LENGTH_LONG).show()
+                inlineError = "Please enter both your first and last name."
                 return
             }
 
-            val result = UserSessionManager.registerUser(
-                context = context,
-                profile = UserProfile(
-                    email = email.trim(),
-                    name = fullName.trim(),
-                    grade = selectedGrade,
-                    region = region
-                ),
-                rawPassword = password
-            )
-
-            when (result) {
-                UserSessionManager.AuthResult.Success -> {
-                    Toast.makeText(context, "Account created successfully for $fullName!", Toast.LENGTH_LONG).show()
-                    onAuthSuccess()
-                }
+            when (
+                UserSessionManager.registerUser(
+                    context = context,
+                    profile = UserProfile(
+                        email = email.trim(),
+                        name = fullName.trim(),
+                        grade = selectedGrade,
+                        region = region
+                    ),
+                    rawPassword = password
+                )
+            ) {
+                UserSessionManager.AuthResult.Success -> onAuthSuccess()
                 UserSessionManager.AuthResult.EmailAlreadyExists -> {
-                    Toast.makeText(context, "An account with this email already exists! Please Sign In.", Toast.LENGTH_LONG).show()
+                    inlineError = "An account with this email already exists. Switch to Sign In."
                 }
                 else -> {}
             }
         } else {
-            val result = UserSessionManager.signInUser(context, email, password)
-
-            when (result) {
-                UserSessionManager.AuthResult.Success -> {
-                    Toast.makeText(context, "Welcome back!", Toast.LENGTH_LONG).show()
-                    onAuthSuccess()
-                }
+            when (UserSessionManager.signInUser(context, email, password)) {
+                UserSessionManager.AuthResult.Success -> onAuthSuccess()
                 UserSessionManager.AuthResult.AccountNotFound -> {
                     SecurityHelper.recordFailedAttempt(context)
-                    Toast.makeText(context, "No account found with this email. Please Register first!", Toast.LENGTH_LONG).show()
+                    lockState = SecurityHelper.isAccountLocked(context)
+                    inlineError = "No account found for this email. Switch to Register to create one."
                 }
                 UserSessionManager.AuthResult.InvalidPassword -> {
                     val (_, failureMsg) = SecurityHelper.recordFailedAttempt(context)
-                    Toast.makeText(context, failureMsg, Toast.LENGTH_LONG).show()
+                    lockState = SecurityHelper.isAccountLocked(context)
+                    inlineError = failureMsg
                 }
                 else -> {}
             }
@@ -132,254 +170,387 @@ fun AuthScreen(
         modifier = modifier
             .fillMaxSize()
             .background(WarmIvoryBackground)
-            .padding(20.dp)
-            .verticalScroll(rememberScrollState()),
+            .imePadding()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 20.dp, vertical = 18.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Spacer(modifier = Modifier.height(8.dp))
-
-        // 1. Deep Plum Welcome Panel Card
-        Card(
-            colors = CardDefaults.cardColors(containerColor = DeepPlumHero),
-            shape = RoundedCornerShape(22.dp),
-            modifier = Modifier.fillMaxWidth()
-        ) {
+        // 1. Deep Plum Gradient Welcome Hero
+        HeroGradientCard(contentPadding = PaddingValues(horizontal = 22.dp, vertical = 24.dp)) {
             Column(
-                modifier = Modifier.padding(20.dp),
+                modifier = Modifier.fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Box(
                     contentAlignment = Alignment.Center,
-                    modifier = Modifier
-                        .size(64.dp)
-                        .clip(CircleShape)
-                        .background(LavenderSelected)
+                    modifier = Modifier.size(72.dp)
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.Shield,
-                        contentDescription = null,
-                        tint = VioletPrimary,
-                        modifier = Modifier.size(36.dp)
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(12.dp))
-
-                Text(
-                    text = "EthioSTEM Bridge",
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.White
-                )
-
-                Spacer(modifier = Modifier.height(4.dp))
-
-                Text(
-                    text = "National STEM Curriculum & Offline Bilingual Assistant",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = Color.White.copy(alpha = 0.85f)
-                )
-            }
-        }
-
-        // 2. Account Mode Switch (Sign In vs Register)
-        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-            SegmentedButton(
-                selected = authMode == AuthMode.SIGN_IN,
-                onClick = { authMode = AuthMode.SIGN_IN },
-                shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
-                colors = SegmentedButtonDefaults.colors(
-                    activeContainerColor = LavenderSelected,
-                    activeContentColor = VioletPrimary,
-                    inactiveContainerColor = StandardCardWhite,
-                    inactiveContentColor = MutedPlumGray
-                )
-            ) {
-                Text("Sign In", fontWeight = FontWeight.Bold)
-            }
-            SegmentedButton(
-                selected = authMode == AuthMode.REGISTER,
-                onClick = { authMode = AuthMode.REGISTER },
-                shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
-                colors = SegmentedButtonDefaults.colors(
-                    activeContainerColor = LavenderSelected,
-                    activeContentColor = VioletPrimary,
-                    inactiveContainerColor = StandardCardWhite,
-                    inactiveContentColor = MutedPlumGray
-                )
-            ) {
-                Text("Register Account", fontWeight = FontWeight.Bold)
-            }
-        }
-
-        if (isLocked) {
-            Surface(
-                color = PeachSurface,
-                shape = RoundedCornerShape(12.dp),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Row(
-                    modifier = Modifier.padding(14.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = "⛔ Account Temporarily Locked: Please wait $lockoutSec seconds.",
-                        style = MaterialTheme.typography.bodySmall,
-                        fontWeight = FontWeight.Bold,
-                        color = PeachText
-                    )
-                }
-            }
-        }
-
-        // 3. Form Input Card
-        Surface(
-            color = StandardCardWhite,
-            shape = RoundedCornerShape(20.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .border(1.dp, SubtleBorder, RoundedCornerShape(20.dp))
-        ) {
-            Column(
-                modifier = Modifier.padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp)
-            ) {
-                if (authMode == AuthMode.REGISTER) {
-                    OutlinedTextField(
-                        value = fullName,
-                        onValueChange = { fullName = it },
-                        label = { Text("Full Name (First & Last Name)") },
-                        leadingIcon = { Icon(Icons.Default.Person, contentDescription = null, tint = VioletPrimary) },
-                        shape = RoundedCornerShape(12.dp),
-                        colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = VioletPrimary, unfocusedBorderColor = SubtleBorder),
-                        modifier = Modifier.fillMaxWidth()
-                    )
-
-                    Text("Academic Grade Level:", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = DarkPlumText)
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        modifier = Modifier.fillMaxWidth()
+                    AtomIllustration(modifier = Modifier.size(72.dp))
+                    Surface(
+                        color = LavenderSelected,
+                        shape = CircleShape,
+                        modifier = Modifier.size(44.dp)
                     ) {
-                        listOf(9, 10, 11, 12).forEach { g ->
-                            FilterChip(
-                                selected = selectedGrade == g,
-                                onClick = { selectedGrade = g },
-                                label = { Text("Grade $g", style = MaterialTheme.typography.labelSmall) },
-                                colors = FilterChipDefaults.filterChipColors(
-                                    selectedContainerColor = VioletPrimary,
-                                    selectedLabelColor = Color.White,
-                                    containerColor = WarmIvoryBackground,
-                                    labelColor = DarkPlumText
-                                ),
-                                modifier = Modifier.weight(1f)
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(
+                                imageVector = Icons.Rounded.Shield,
+                                contentDescription = null,
+                                tint = VioletPrimary,
+                                modifier = Modifier.size(24.dp)
                             )
                         }
                     }
                 }
 
-                // Email Address
+                Spacer(modifier = Modifier.height(14.dp))
+
+                Text(
+                    text = "EthioSTEM Bridge",
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = Color.White
+                )
+
+                Spacer(modifier = Modifier.height(6.dp))
+
+                Text(
+                    text = "Grade 9–12 National STEM Curriculum\nwith Offline Bilingual Explanations",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color.White.copy(alpha = 0.84f),
+                    textAlign = TextAlign.Center
+                )
+            }
+        }
+
+        // 2. Mode Switch Pill Bar
+        Surface(
+            color = WarmIvoryElevated,
+            shape = RoundedCornerShape(14.dp),
+            border = BorderStroke(1.dp, SubtleBorder),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                listOf(AuthMode.SIGN_IN to "Sign In", AuthMode.REGISTER to "Create Account").forEach { (mode, label) ->
+                    val selected = authMode == mode
+                    val bgColor by animateColorAsState(
+                        targetValue = if (selected) StandardCardWhite else Color.Transparent,
+                        animationSpec = tween(200),
+                        label = "auth_tab_bg"
+                    )
+                    Surface(
+                        onClick = {
+                            authMode = mode
+                            inlineError = null
+                        },
+                        color = bgColor,
+                        shape = RoundedCornerShape(10.dp),
+                        shadowElevation = if (selected) 2.dp else 0.dp,
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(42.dp)
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Text(
+                                text = label,
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                color = if (selected) VioletPrimary else MutedPlumGray,
+                                maxLines = 1
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        // 3. Inline Lockout or Validation Feedback Banner
+        InlineBanner(
+            visible = isLocked,
+            message = "Security lockout active. Please wait $lockoutSec second(s) before trying again.",
+            icon = Icons.Rounded.ErrorOutline,
+            containerColor = ErrorSurface,
+            contentColor = ErrorText
+        )
+
+        InlineBanner(
+            visible = !isLocked && inlineError != null,
+            message = inlineError.orEmpty(),
+            icon = Icons.Rounded.ErrorOutline,
+            containerColor = PeachSurface,
+            contentColor = PeachText
+        )
+
+        // 4. Form Card
+        ElevatedPlumCard(cornerRadius = 22.dp, elevation = 3.dp) {
+            Column(
+                modifier = Modifier
+                    .padding(20.dp)
+                    .animateContentSize(animationSpec = tween(240)),
+                verticalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                AnimatedVisibility(
+                    visible = authMode == AuthMode.REGISTER,
+                    enter = fadeIn(tween(220)) + expandVertically(tween(220)),
+                    exit = fadeOut(tween(150)) + shrinkVertically(tween(150))
+                ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                        OutlinedTextField(
+                            value = fullName,
+                            onValueChange = {
+                                fullName = it
+                                inlineError = null
+                            },
+                            label = { Text("Full Name (First & Last)") },
+                            placeholder = { Text("e.g., Abebe Kebede") },
+                            leadingIcon = { Icon(Icons.Rounded.Person, contentDescription = null, tint = VioletPrimary) },
+                            singleLine = true,
+                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
+                            shape = RoundedCornerShape(14.dp),
+                            colors = OutlinedTextFieldDefaults.colors(
+                                focusedBorderColor = VioletPrimary,
+                                unfocusedBorderColor = SubtleBorder,
+                                focusedContainerColor = WarmIvoryBackground.copy(alpha = 0.5f),
+                                unfocusedContainerColor = WarmIvoryBackground.copy(alpha = 0.35f)
+                            ),
+                            modifier = Modifier.fillMaxWidth()
+                        )
+
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(
+                                text = "Academic Grade Level",
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = DarkPlumText
+                            )
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                listOf(9, 10, 11, 12).forEach { g ->
+                                    val selected = selectedGrade == g
+                                    Surface(
+                                        onClick = { selectedGrade = g },
+                                        color = if (selected) VioletPrimary else WarmIvoryBackground,
+                                        shape = RoundedCornerShape(12.dp),
+                                        border = BorderStroke(
+                                            1.dp,
+                                            if (selected) VioletPrimary else SubtleBorder
+                                        ),
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .height(42.dp)
+                                    ) {
+                                        Box(contentAlignment = Alignment.Center) {
+                                            Text(
+                                                text = "G$g",
+                                                style = MaterialTheme.typography.labelLarge,
+                                                fontWeight = FontWeight.Bold,
+                                                color = if (selected) Color.White else DarkPlumText,
+                                                maxLines = 1
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        // Region Picker Dropdown
+                        ExposedDropdownMenuBox(
+                            expanded = regionMenuExpanded,
+                            onExpandedChange = { regionMenuExpanded = !regionMenuExpanded }
+                        ) {
+                            OutlinedTextField(
+                                value = region,
+                                onValueChange = {},
+                                readOnly = true,
+                                label = { Text("Region") },
+                                leadingIcon = { Icon(Icons.Rounded.LocationOn, contentDescription = null, tint = VioletPrimary) },
+                                trailingIcon = { Icon(Icons.Rounded.ArrowDropDown, contentDescription = null, tint = MutedPlumGray) },
+                                shape = RoundedCornerShape(14.dp),
+                                colors = OutlinedTextFieldDefaults.colors(
+                                    focusedBorderColor = VioletPrimary,
+                                    unfocusedBorderColor = SubtleBorder,
+                                    focusedContainerColor = WarmIvoryBackground.copy(alpha = 0.5f),
+                                    unfocusedContainerColor = WarmIvoryBackground.copy(alpha = 0.35f)
+                                ),
+                                modifier = Modifier
+                                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
+                                    .fillMaxWidth()
+                            )
+                            ExposedDropdownMenu(
+                                expanded = regionMenuExpanded,
+                                onDismissRequest = { regionMenuExpanded = false }
+                            ) {
+                                EthiopianRegions.forEach { reg ->
+                                    DropdownMenuItem(
+                                        text = { Text(reg, color = DarkPlumText) },
+                                        onClick = {
+                                            region = reg
+                                            regionMenuExpanded = false
+                                        }
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+
                 OutlinedTextField(
                     value = email,
-                    onValueChange = { email = it },
+                    onValueChange = {
+                        email = it
+                        inlineError = null
+                    },
                     label = { Text("Email Address (ኢሜይል)") },
                     placeholder = { Text("student@ethiostem.edu.et") },
-                    leadingIcon = { Icon(Icons.Default.Email, contentDescription = null, tint = VioletPrimary) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
-                    shape = RoundedCornerShape(12.dp),
-                    colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = VioletPrimary, unfocusedBorderColor = SubtleBorder),
+                    leadingIcon = { Icon(Icons.Rounded.Email, contentDescription = null, tint = VioletPrimary) },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Email,
+                        imeAction = ImeAction.Next
+                    ),
+                    shape = RoundedCornerShape(14.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = VioletPrimary,
+                        unfocusedBorderColor = SubtleBorder,
+                        focusedContainerColor = WarmIvoryBackground.copy(alpha = 0.5f),
+                        unfocusedContainerColor = WarmIvoryBackground.copy(alpha = 0.35f)
+                    ),
                     modifier = Modifier.fillMaxWidth()
                 )
 
-                // Password with Visibility Toggle Control
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     OutlinedTextField(
                         value = password,
-                        onValueChange = { password = it },
+                        onValueChange = {
+                            password = it
+                            inlineError = null
+                        },
                         label = { Text("Password (የይለፍ ቃል)") },
-                        leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null, tint = VioletPrimary) },
+                        leadingIcon = { Icon(Icons.Rounded.Lock, contentDescription = null, tint = VioletPrimary) },
                         trailingIcon = {
                             IconButton(onClick = { isPasswordVisible = !isPasswordVisible }) {
                                 Icon(
-                                    imageVector = if (isPasswordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
-                                    contentDescription = "Toggle Password Visibility",
+                                    imageVector = if (isPasswordVisible) Icons.Rounded.Visibility else Icons.Rounded.VisibilityOff,
+                                    contentDescription = "Toggle password visibility",
                                     tint = MutedPlumGray
                                 )
                             }
                         },
+                        singleLine = true,
                         visualTransformation = if (isPasswordVisible) VisualTransformation.None else PasswordVisualTransformation(),
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                        shape = RoundedCornerShape(12.dp),
-                        colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = VioletPrimary, unfocusedBorderColor = SubtleBorder),
+                        keyboardOptions = KeyboardOptions(
+                            keyboardType = KeyboardType.Password,
+                            imeAction = ImeAction.Done
+                        ),
+                        keyboardActions = KeyboardActions(onDone = { handleAuth() }),
+                        shape = RoundedCornerShape(14.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = VioletPrimary,
+                            unfocusedBorderColor = SubtleBorder,
+                            focusedContainerColor = WarmIvoryBackground.copy(alpha = 0.5f),
+                            unfocusedContainerColor = WarmIvoryBackground.copy(alpha = 0.35f)
+                        ),
                         modifier = Modifier.fillMaxWidth()
                     )
 
-                    // Password Strength Meter
-                    if (password.isNotEmpty()) {
-                        val strengthColor = when (passwordStrength) {
-                            PasswordStrength.WEAK -> PeachText
-                            PasswordStrength.MEDIUM -> Color(0xFFF57F17)
-                            PasswordStrength.STRONG -> MintText
+                    AnimatedVisibility(visible = password.isNotEmpty()) {
+                        Column(
+                            modifier = Modifier.padding(horizontal = 4.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = "Password strength",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MutedPlumGray
+                                )
+                                Text(
+                                    text = when (passwordStrength) {
+                                        PasswordStrength.WEAK -> "Weak"
+                                        PasswordStrength.MEDIUM -> "Medium"
+                                        PasswordStrength.STRONG -> "Strong"
+                                    },
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = strengthColor
+                                )
+                            }
+                            SmoothProgressBar(
+                                progress = passwordStrength.score / 3f,
+                                color = strengthColor,
+                                trackColor = SubtleBorder,
+                                height = 5.dp,
+                                modifier = Modifier.fillMaxWidth()
+                            )
                         }
-
-                        Text(
-                            text = "Security Strength: ${passwordStrength.label}",
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = strengthColor,
-                            modifier = Modifier.padding(start = 4.dp, top = 2.dp)
-                        )
-                        LinearProgressIndicator(
-                            progress = { passwordStrength.score / 3f },
-                            color = strengthColor,
-                            trackColor = SubtleBorder,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(4.dp)
-                                .clip(RoundedCornerShape(2.dp))
-                                .padding(horizontal = 4.dp)
-                        )
                     }
                 }
 
-                Spacer(modifier = Modifier.height(6.dp))
+                Spacer(modifier = Modifier.height(2.dp))
 
-                // Violet Primary Action Button
                 Button(
                     onClick = { handleAuth() },
                     enabled = !isLocked,
-                    colors = ButtonDefaults.buttonColors(containerColor = VioletPrimary, contentColor = Color.White),
-                    shape = RoundedCornerShape(12.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = VioletPrimary,
+                        contentColor = Color.White,
+                        disabledContainerColor = SubtleBorder,
+                        disabledContentColor = MutedPlumGray
+                    ),
+                    shape = RoundedCornerShape(14.dp),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(50.dp)
+                        .height(52.dp)
                 ) {
                     Text(
-                        text = if (authMode == AuthMode.SIGN_IN) "Sign In to Account" else "Create EthioSTEM Account",
-                        style = MaterialTheme.typography.titleMedium,
+                        text = if (authMode == AuthMode.SIGN_IN) "Sign In" else "Create Account",
+                        style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold
                     )
                 }
             }
         }
 
-        // 4. Mint Privacy Note Card
+        // 5. Mint Privacy Note Card
         Surface(
             color = MintSurface,
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(16.dp),
+            border = BorderStroke(1.dp, MintBorder),
             modifier = Modifier.fillMaxWidth()
         ) {
             Row(
-                modifier = Modifier.padding(14.dp),
-                verticalAlignment = Alignment.CenterVertically
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
+                IconBadge(
+                    icon = Icons.Rounded.VerifiedUser,
+                    tint = MintText,
+                    backgroundColor = Color.White.copy(alpha = 0.7f),
+                    size = 36.dp,
+                    iconSize = 20.dp,
+                    cornerRadius = 10.dp
+                )
                 Text(
-                    text = "🔒 Privacy Protected: Your personal progress and account credentials are saved offline securely on your device.",
+                    text = "Saved offline on your device. Your progress and bookmarks stay private with zero internet required.",
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = FontWeight.Medium,
                     color = MintText
                 )
             }
         }
+
+        Spacer(modifier = Modifier.height(8.dp))
     }
 }

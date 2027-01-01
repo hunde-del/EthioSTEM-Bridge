@@ -1,7 +1,6 @@
 package com.ethiostem.bridge.data
 
 import android.content.Context
-import com.ethiostem.bridge.util.CurriculumPackHelper
 import com.google.gson.Gson
 import com.google.gson.JsonParser
 import com.google.gson.reflect.TypeToken
@@ -17,10 +16,13 @@ object OfflineStemRepository {
         return reloadAll(context)
     }
 
+    /**
+     * Loads only curated, developer-bundled curriculum packs from app assets (assets/curriculum/).
+     * External user-uploaded JSON packs are intentionally disabled to preserve content integrity.
+     */
     fun reloadAll(context: Context): List<StemChapter> {
         val mergedMap = LinkedHashMap<String, StemChapter>()
 
-        // 1. Auto-load all subject/grade JSON files from assets/curriculum/
         val assetFiles = context.assets.list("curriculum").orEmpty()
             .filter { it.endsWith(".json", ignoreCase = true) }
             .sorted()
@@ -28,11 +30,6 @@ object OfflineStemRepository {
         for (fileName in assetFiles) {
             val raw = context.assets.open("curriculum/$fileName").bufferedReader().use { it.readText() }
             parseFlexibleJson(raw).forEach { mergedMap[it.id] = it }
-        }
-
-        // 2. Merge any external JSON packs imported by the user
-        CurriculumPackHelper.getImportedPackFiles(context).forEach { packFile ->
-            parseFlexibleJson(packFile.readText()).forEach { mergedMap[it.id] = it }
         }
 
         cachedChapters = mergedMap.values.toList()

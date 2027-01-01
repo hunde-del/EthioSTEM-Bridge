@@ -134,9 +134,9 @@ object OfflineStemAiEngine {
         val keyExtractedWords = queryTokens.take(6).joinToString(", ")
         return AiExplanationResponse(
             titleEn = "Scanned Text Analyzed (${query.split(" ").size} words)",
-            answerEn = "Key words detected: [$keyExtractedWords].\nThis topic isn't in your local Grade 9 pack yet—add its chapter to stem_curriculum.json or enable the Neural AI pack to explain unseen topics.",
-            answerAm = "ከተነበበው ጽሑፍ የተለዩ ቁልፍ ቃላት፦ [$keyExtractedWords]።\nይህ ርዕስ ገና በተጫነው የ9ኛ ክፍል መረጃ ውስጥ የለም፤ ተጨማሪ ምዕራፎችን ወደ stem_curriculum.json በመጨመር ማስፋት ይችላሉ።",
-            answerOm = "Jechoota ijoo barreeffama irraa argaman: [$keyExtractedWords].\nMata-dureen kun ammaaf kuusaa Kutaa 9ffaa keessa hin jiru; boqonnaawwan dabalataa gara stem_curriculum.json dabaluu dandeessa.",
+            answerEn = "Key words detected: [$keyExtractedWords].\nThis topic isn't in the installed official curriculum yet—check back in a future update or enable the on-device Neural AI tutor for extra explanations.",
+            answerAm = "ከተነበበው ጽሑፍ የተለዩ ቁልፍ ቃላት፦ [$keyExtractedWords]።\nይህ ርዕስ ገና በተጫነው ኦፊሴላዊ መረጃ ውስጥ የለም፤ በቀጣይ ማሻሻያ ይካተታል ወይም የNeural AI አጋዥን ይጠቀሙ።",
+            answerOm = "Jechoota ijoo barreeffama irraa argaman: [$keyExtractedWords].\nMata-dureen kun ammaaf kuusaa barnootaa ofiisiyalaa keessa hin jiru; fooyya'iinsa itti aanu keessatti ni dabalama.",
             relatedSubject = "Scanned Text Summary"
         )
     }

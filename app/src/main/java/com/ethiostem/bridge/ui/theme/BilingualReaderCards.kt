@@ -1,23 +1,28 @@
 package com.ethiostem.bridge.ui
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.BookmarkBorder
-import androidx.compose.material.icons.filled.Calculate
-import androidx.compose.material.icons.filled.Functions
-import androidx.compose.material.icons.filled.Lightbulb
-import androidx.compose.material.icons.filled.Quiz
+import androidx.compose.material.icons.rounded.Bookmark
+import androidx.compose.material.icons.rounded.BookmarkBorder
+import androidx.compose.material.icons.rounded.Calculate
+import androidx.compose.material.icons.rounded.Functions
+import androidx.compose.material.icons.rounded.Lightbulb
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.ethiostem.bridge.data.BilingualSection
 import com.ethiostem.bridge.data.GlossaryTerm
@@ -27,50 +32,44 @@ import com.ethiostem.bridge.ui.theme.*
 @Composable
 fun ChapterHeaderCard(
     chapter: StemChapter,
-    progress: Float = 0.70f,
     isBookmarked: Boolean,
     onToggleBookmark: () -> Unit
 ) {
-    Surface(
-        color = StandardCardWhite,
-        shape = RoundedCornerShape(20.dp),
-        modifier = Modifier
-            .fillMaxWidth()
-            .border(1.dp, SubtleBorder, RoundedCornerShape(20.dp))
-    ) {
+    val style = subjectStyleFor(chapter.subject)
+
+    ElevatedPlumCard(cornerRadius = 22.dp, elevation = 3.dp) {
         Column(modifier = Modifier.padding(20.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Surface(
-                    color = LavenderSelected,
-                    shape = RoundedCornerShape(8.dp)
-                ) {
-                    Text(
-                        text = "GRADE ${chapter.grade} • ${chapter.subject.uppercase()}",
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = VioletPrimary,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                StatusPill(
+                    text = "GRADE ${chapter.grade} • ${chapter.subject.uppercase()}",
+                    containerColor = style.surface,
+                    contentColor = style.accent,
+                    leadingIcon = style.icon
+                )
+                FilledTonalIconButton(
+                    onClick = onToggleBookmark,
+                    colors = IconButtonDefaults.filledTonalIconButtonColors(
+                        containerColor = if (isBookmarked) LavenderSelected else WarmIvoryBackground,
+                        contentColor = if (isBookmarked) VioletPrimary else MutedPlumGray
                     )
-                }
-                IconButton(onClick = onToggleBookmark) {
+                ) {
                     Icon(
-                        imageVector = if (isBookmarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
-                        contentDescription = "Bookmark Chapter",
-                        tint = VioletPrimary
+                        imageVector = if (isBookmarked) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
+                        contentDescription = if (isBookmarked) "Remove bookmark" else "Bookmark chapter"
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
             Text(
                 text = chapter.titleEn,
                 style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.ExtraBold,
                 color = DarkPlumText
             )
             Spacer(modifier = Modifier.height(4.dp))
@@ -82,23 +81,19 @@ fun ChapterHeaderCard(
 
             Spacer(modifier = Modifier.height(14.dp))
 
-            // Progress Line
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Text("Chapter Progress", style = MaterialTheme.typography.labelSmall, color = MutedPlumGray)
-                    Text("${(progress * 100).toInt()}%", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = VioletPrimary)
-                }
-                LinearProgressIndicator(
-                    progress = { progress },
-                    color = VioletPrimary,
-                    trackColor = SubtleBorder,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(6.dp)
-                        .clip(RoundedCornerShape(3.dp))
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                StatusPill(
+                    text = "${chapter.sections.size} sections",
+                    containerColor = WarmIvoryBackground,
+                    contentColor = MutedPlumGray
+                )
+                StatusPill(
+                    text = "${chapter.glossary.size} key terms",
+                    containerColor = WarmIvoryBackground,
+                    contentColor = MutedPlumGray
                 )
             }
         }
@@ -111,28 +106,49 @@ fun SegmentedLanguageSelector(
     onLangSelected: (MotherTongue) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    SingleChoiceSegmentedButtonRow(modifier = modifier.fillMaxWidth()) {
-        MotherTongue.entries.forEachIndexed { index, lang ->
-            SegmentedButton(
-                selected = selectedLang == lang,
-                onClick = { onLangSelected(lang) },
-                shape = SegmentedButtonDefaults.itemShape(index = index, count = MotherTongue.entries.size),
-                colors = SegmentedButtonDefaults.colors(
-                    activeContainerColor = LavenderSelected,
-                    activeContentColor = VioletPrimary,
-                    inactiveContainerColor = StandardCardWhite,
-                    inactiveContentColor = MutedPlumGray
+    Surface(
+        color = WarmIvoryElevated,
+        shape = RoundedCornerShape(14.dp),
+        border = BorderStroke(1.dp, SubtleBorder),
+        modifier = modifier.fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(4.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            MotherTongue.entries.forEach { lang ->
+                val selected = selectedLang == lang
+                val bgColor by animateColorAsState(
+                    targetValue = if (selected) StandardCardWhite else Color.Transparent,
+                    animationSpec = tween(200),
+                    label = "lang_pill_bg"
                 )
-            ) {
-                Text(
-                    text = when (lang) {
-                        MotherTongue.ENGLISH -> "English"
-                        MotherTongue.AMHARIC -> "አማርኛ"
-                        MotherTongue.AFAAN_OROMO -> "Afaan Oromo"
-                    },
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = MaterialTheme.typography.labelLarge.fontSize
-                )
+                Surface(
+                    onClick = { onLangSelected(lang) },
+                    color = bgColor,
+                    shape = RoundedCornerShape(10.dp),
+                    shadowElevation = if (selected) 2.dp else 0.dp,
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(40.dp)
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Text(
+                            text = when (lang) {
+                                MotherTongue.ENGLISH -> "English"
+                                MotherTongue.AMHARIC -> "አማርኛ"
+                                MotherTongue.AFAAN_OROMO -> "Afaan Oromo"
+                            },
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                            color = if (selected) VioletPrimary else MutedPlumGray,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
             }
         }
     }
@@ -141,27 +157,27 @@ fun SegmentedLanguageSelector(
 @Composable
 fun PlumFormulaBand(
     formulaTitle: String = "Essential Formula",
-    formulaEquation: String = "V = I × R  (Voltage = Current × Resistance)",
-    formulaDetails: String = "Where V = Potential Difference (Volts), I = Electric Current (Amperes A), R = Resistance (Ohms Ω)",
+    formulaEquation: String = "V = I × R",
+    formulaDetails: String = "Voltage (V) = Electric Current (A) × Resistance (Ω)",
     modifier: Modifier = Modifier
 ) {
-    Card(
-        colors = CardDefaults.cardColors(containerColor = DeepPlumHero),
-        shape = RoundedCornerShape(18.dp),
-        modifier = modifier.fillMaxWidth()
+    HeroGradientCard(
+        modifier = modifier,
+        cornerRadius = 20.dp,
+        contentPadding = PaddingValues(18.dp)
     ) {
-        Column(modifier = Modifier.padding(18.dp)) {
+        Column {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
-                    imageVector = Icons.Default.Functions,
+                    imageVector = Icons.Rounded.Functions,
                     contentDescription = null,
                     tint = CoralHighlight,
-                    modifier = Modifier.size(20.dp)
+                    modifier = Modifier.size(18.dp)
                 )
-                Spacer(modifier = Modifier.width(8.dp))
+                Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = formulaTitle,
-                    style = MaterialTheme.typography.labelLarge,
+                    text = formulaTitle.uppercase(),
+                    style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
                     color = CoralHighlight
                 )
@@ -171,7 +187,7 @@ fun PlumFormulaBand(
 
             Text(
                 text = formulaEquation,
-                style = MaterialTheme.typography.titleMedium,
+                style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.ExtraBold,
                 color = Color.White
             )
@@ -181,7 +197,7 @@ fun PlumFormulaBand(
             Text(
                 text = formulaDetails,
                 style = MaterialTheme.typography.bodySmall,
-                color = Color.White.copy(alpha = 0.85f)
+                color = Color.White.copy(alpha = 0.86f)
             )
         }
     }
@@ -193,30 +209,17 @@ fun BilingualSectionCard(
     selectedLang: MotherTongue
 ) {
     Column(
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
         modifier = Modifier.fillMaxWidth()
     ) {
-        // 1. English Excerpt Card (Always visible alongside)
-        Surface(
-            color = StandardCardWhite,
-            shape = RoundedCornerShape(18.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .border(1.dp, SubtleBorder, RoundedCornerShape(18.dp))
-        ) {
+        // 1. English Excerpt Card
+        ElevatedPlumCard(cornerRadius = 18.dp, elevation = 2.dp) {
             Column(modifier = Modifier.padding(18.dp)) {
-                Surface(
-                    color = WarmIvoryBackground,
-                    shape = RoundedCornerShape(6.dp)
-                ) {
-                    Text(
-                        text = "ENGLISH TEXTBOOK EXCERPT",
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = MutedPlumGray,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                    )
-                }
+                StatusPill(
+                    text = "ENGLISH TEXTBOOK",
+                    containerColor = WarmIvoryBackground,
+                    contentColor = MutedPlumGray
+                )
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
                     text = section.headingEn,
@@ -228,50 +231,55 @@ fun BilingualSectionCard(
                 Text(
                     text = section.bodyEn,
                     style = MaterialTheme.typography.bodyLarge,
-                    lineHeight = MaterialTheme.typography.bodyLarge.fontSize * 1.45f,
                     color = DarkPlumText
                 )
             }
         }
 
-        // 2. Lavender Local Language Explanation Card
+        // 2. Bilingual Local Explanation Card (smooth crossfade when language changes)
         Surface(
             color = LavenderSelected,
             shape = RoundedCornerShape(18.dp),
+            border = BorderStroke(1.dp, LavenderBorder),
             modifier = Modifier.fillMaxWidth()
         ) {
-            Column(modifier = Modifier.padding(18.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        imageVector = Icons.Default.Lightbulb,
-                        contentDescription = null,
-                        tint = VioletPrimary,
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
+            AnimatedContent(
+                targetState = selectedLang,
+                transitionSpec = { fadeIn(tween(200)) togetherWith fadeOut(tween(140)) },
+                label = "lang_explanation_swap"
+            ) { lang ->
+                Column(modifier = Modifier.padding(18.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            imageVector = Icons.Rounded.Lightbulb,
+                            contentDescription = null,
+                            tint = VioletPrimary,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            text = when (lang) {
+                                MotherTongue.AMHARIC -> "አማርኛ ማብራሪያ"
+                                MotherTongue.AFAAN_OROMO -> "Ibsa Afaan Oromoo"
+                                MotherTongue.ENGLISH -> "Key Takeaway"
+                            },
+                            style = MaterialTheme.typography.labelLarge,
+                            color = VioletPrimary,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = when (selectedLang) {
-                            MotherTongue.AMHARIC -> "አማርኛ ማብራሪያ (Amharic Explanation)"
-                            MotherTongue.AFAAN_OROMO -> "Ibsa Afaan Oromootiin (Oromo Explanation)"
-                            MotherTongue.ENGLISH -> "English Key Explanation"
+                        text = when (lang) {
+                            MotherTongue.AMHARIC -> section.explanationAm
+                            MotherTongue.AFAAN_OROMO -> section.explanationOm
+                            MotherTongue.ENGLISH -> section.keyTakeawayEn
                         },
-                        style = MaterialTheme.typography.labelLarge,
-                        color = VioletPrimary,
-                        fontWeight = FontWeight.Bold
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = FontWeight.Medium,
+                        color = DarkPlumText
                     )
                 }
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = when (selectedLang) {
-                        MotherTongue.AMHARIC -> section.explanationAm
-                        MotherTongue.AFAAN_OROMO -> section.explanationOm
-                        MotherTongue.ENGLISH -> section.keyTakeawayEn
-                    },
-                    style = MaterialTheme.typography.bodyLarge,
-                    lineHeight = MaterialTheme.typography.bodyLarge.fontSize * 1.45f,
-                    fontWeight = FontWeight.Medium,
-                    color = DarkPlumText
-                )
             }
         }
     }
@@ -287,21 +295,22 @@ fun PeachWorkedExampleCard(
     Surface(
         color = PeachSurface,
         shape = RoundedCornerShape(18.dp),
+        border = BorderStroke(1.dp, PeachBorder),
         modifier = modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.padding(18.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
-                    imageVector = Icons.Default.Calculate,
+                    imageVector = Icons.Rounded.Calculate,
                     contentDescription = null,
                     tint = PeachText,
-                    modifier = Modifier.size(20.dp)
+                    modifier = Modifier.size(19.dp)
                 )
-                Spacer(modifier = Modifier.width(8.dp))
+                Spacer(modifier = Modifier.width(6.dp))
                 Text(
                     text = "WORKED EXAMPLE",
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.ExtraBold,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
                     color = PeachText
                 )
             }
@@ -315,16 +324,16 @@ fun PeachWorkedExampleCard(
                 color = PeachText
             )
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(10.dp))
 
             Surface(
-                color = Color.White.copy(alpha = 0.6f),
-                shape = RoundedCornerShape(10.dp),
+                color = Color.White.copy(alpha = 0.72f),
+                shape = RoundedCornerShape(12.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Column(modifier = Modifier.padding(12.dp)) {
+                Column(modifier = Modifier.padding(14.dp)) {
                     Text(
-                        text = "Step-by-step Solution:",
+                        text = "Step-by-step solution",
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
                         color = PeachText
@@ -334,13 +343,13 @@ fun PeachWorkedExampleCard(
                         text = solutionEn,
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.Bold,
-                        color = PeachText
+                        color = DarkPlumText
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = explanationAm,
                         style = MaterialTheme.typography.bodySmall,
-                        color = PeachText.copy(alpha = 0.9f)
+                        color = PeachText
                     )
                 }
             }
@@ -350,15 +359,13 @@ fun PeachWorkedExampleCard(
 
 @Composable
 fun GlossaryCard(term: GlossaryTerm, selectedLang: MotherTongue) {
-    Surface(
-        color = StandardCardWhite,
-        shape = RoundedCornerShape(14.dp),
-        modifier = Modifier
-            .fillMaxWidth()
-            .border(1.dp, SubtleBorder, RoundedCornerShape(14.dp))
-    ) {
-        Column(modifier = Modifier.padding(14.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+    ElevatedPlumCard(cornerRadius = 16.dp, elevation = 1.dp) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
                 Text(
                     text = term.termEn,
                     style = MaterialTheme.typography.titleSmall,
@@ -371,12 +378,10 @@ fun GlossaryCard(term: GlossaryTerm, selectedLang: MotherTongue) {
                     MotherTongue.ENGLISH -> ""
                 }
                 if (translation.isNotBlank()) {
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        text = "• $translation",
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = VioletPrimary
+                    StatusPill(
+                        text = translation,
+                        containerColor = LavenderSelected,
+                        contentColor = VioletPrimary
                     )
                 }
             }

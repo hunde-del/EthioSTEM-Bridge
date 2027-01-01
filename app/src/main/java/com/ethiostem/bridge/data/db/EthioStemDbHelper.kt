@@ -162,6 +162,34 @@ class EthioStemDbHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_N
         list
     }
 
+    suspend fun getAllQuizResults(): List<QuizResultModel> = withContext(Dispatchers.IO) {
+        val list = mutableListOf<QuizResultModel>()
+        try {
+            val db = readableDatabase
+            db.rawQuery(
+                "SELECT id, chapterId, subject, score, totalQuestions, percentage, timestamp FROM quiz_results ORDER BY timestamp DESC",
+                null
+            ).use { cursor ->
+                while (cursor.moveToNext()) {
+                    list.add(
+                        QuizResultModel(
+                            id = cursor.getInt(0),
+                            chapterId = cursor.getString(1),
+                            subject = cursor.getString(2),
+                            score = cursor.getInt(3),
+                            totalQuestions = cursor.getInt(4),
+                            percentage = cursor.getInt(5),
+                            timestamp = cursor.getLong(6)
+                        )
+                    )
+                }
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+        list
+    }
+
     companion object {
         private const val DATABASE_NAME = "ethiostem_bridge_db.db"
         private const val DATABASE_VERSION = 1

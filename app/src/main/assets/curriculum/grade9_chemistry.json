@@ -1,37 +1,719 @@
 [
   {
-    "id": "g9_chem_ch1",
+    "id": "g9_chem_u1",
     "subject": "Chemistry",
     "grade": 9,
-    "titleEn": "Unit 1: Atomic Structure & Periodic Table",
-    "titleAm": "ምዕራፍ 1፦ የአተም ቅርጽ እና የፔሪዮዲክ ሠንጠረዥ",
-    "titleOm": "Boqonnaa 1: Caasaa Atamii fi Gabatee Peerioodiikii",
+    "titleEn": "Unit 1: Chemistry and Its Importance",
+    "titleAm": "ምዕራፍ 1፦ ኬሚስትሪ እና አስፈላጊነቱ",
+    "titleOm": "Boqonnaa 1: Keemistirii fi Barbaachisummaa Isaa",
     "sections": [
       {
         "sectionId": "g9_c1_s1",
-        "headingEn": "1.1 Subatomic Particles: Protons, Neutrons & Electrons",
-        "bodyEn": "Atoms consist of a dense central nucleus containing positively charged protons and neutral neutrons, surrounded by negatively charged electron shells.",
-        "explanationAm": "አተሞች በውስጣቸው ፖዘቲቭ ፕሮቶን እና ኒውትራል ኒውትሮን የያዘ ኒውክለስ አላቸው፤ በውጭ በኩል ደግሞ ነጋቲቭ ኤሌክትሮኖች ይዞራሉ ።",
-        "explanationOm": "Atamoonni gidduu isaaniitti pirootoonii fi niyuutroonii qabu; alaan immoo elekturoonota charge negaatiivii qabanitu irra naanna'a.",
-        "keyTakeawayEn": "Protons determine atomic number and identify the chemical element."
+        "headingEn": "1.1 Definition of Chemistry",
+        "bodyEn": "Chemistry is the science that deals with the properties, composition, and structure of substances (elements and compounds), the transformations they undergo, and the energy released or absorbed during these processes.\n\n• Matter is anything that occupies space and has mass (e.g., water, books, air).\n• A substance is a particular kind of matter with uniform properties (e.g., gold, table salt, silver, soap).\n• Property is the characteristic or quality used to distinguish one substance from another (e.g., water has no color, taste, or fixed shape).\n• Composition describes the ingredients or constituents that make up a substance (e.g., table salt is composed of sodium and chlorine).\n• Structure is the arrangement and relationship of parts within a substance.\n• Transformation is a marked change in form, nature, or appearance, always accompanied by energy changes.",
+        "explanationAm": "ኬሚስትሪ የቁሶችን (ንጥረ ነገሮችን እና ውህዶችን) ባህሪያት፣ ስብጥር እና አወቃቀር፣ የሚያካሂዱትን ለውጥ እንዲሁም በለውጡ ጊዜ የሚለቀቀውን ወይም የሚወሰደውን ኃይል የሚያጠና ሳይንስ ነው።\n\n• ቁስ (Matter)፡ ቦታ የሚይዝ እና ክብደት ያለው ማንኛውም ነገር።\n• ንጥረ-ቁስ (Substance)፡ ወጥ የሆነ ባህሪ ያለው የተለየ የቁስ ዓይነት (ለምሳሌ፡ ወርቅ፣ ጨው፣ ውሃ)።\n• ባህሪ (Property)፡ አንድን ቁስ ከሌላው የምንለይበት ልዩ መገለጫ።\n• ስብጥር (Composition)፡ አንድ ነገር ከየትኞቹ ክፍሎች እንደተሰራ (ለምሳሌ፡ የምግብ ጨው ከሶዲየም እና ክሎሪን)።",
+        "explanationOm": "Keemistiriin saayinsii amaloota, qabiyyee fi caasaa wantootaa (elementootaa fi kompaawundootaa), jijjiirama isaan geggeessan, akkasumas anniisaa adeemsa kana keessatti gadi lakkifamu ykn xuuxamu qoratudha.\n\n• Wanta (Matter): Waan iddoo qabatuu fi ulfaatina (mass) qabu hunda.\n• Substance: Gosa wantaa amala wal-fakkaatu qabu (fkn: warqee, soogidda, bishaan).\n• Amala (Property): Mallattoo wanta tokko kan biraa irraa ittiin addaan baafnu.\n• Qabiyyee (Composition): Wantoota wanta tokko uuman (fkn: soogiddi soodiyemii fi kilooriinii irraa uumama).",
+        "keyTakeawayEn": "Chemistry studies the properties, composition, structure, transformations, and energy changes of matter."
+      },
+      {
+        "sectionId": "g9_c1_s2",
+        "headingEn": "1.1.2 Scope and Five Main Branches of Chemistry",
+        "bodyEn": "Modern chemistry is commonly divided into five main disciplines:\n\n1. Physical Chemistry: studies macroscopic and atomic properties, reaction rates, energy transfers, and molecular structure.\n2. Organic Chemistry: studies carbon-containing substances (over twenty million known compounds), forming the basis of living organisms.\n3. Inorganic Chemistry: studies substances not primarily based on carbon, commonly found in rocks, minerals, and energy materials.\n4. Analytical Chemistry: separates, identifies, and quantifies the chemical components in samples of matter.\n5. Biochemistry: studies the chemical processes occurring inside living things, from cellular reactions to disease treatments.\n\nIts scope spans agriculture, medicine, food production, and building construction, preparing citizens for STEM careers while also helping address harmful pollutants (such as CFCs and oxides of nitrogen, carbon, and sulphur).",
+        "explanationAm": "ዘመናዊው ኬሚስትሪ በአምስት ዋና ዋና ዘርፎች ይከፈላል፦\n\n1. ፊዚካል ኬሚስትሪ፡ የኬሚካል ምላሾችን ፍጥነት እና የኃይል ለውጥ ያጠናል።\n2. ኦርጋኒክ ኬሚስትሪ፡ ካርቦን ያላቸውን ውህዶች (በሕያዋን ነገሮች ውስጥ የሚገኙትን ጨምሮ) ያጠናል።\n3. ኢንኦርጋኒክ ኬሚስትሪ፡ በዋናነት በካርቦን ላይ ያልተመሰረቱ (እንደ ማዕድናት እና አለቶች ያሉ) ውህዶችን ያጠናል።\n4. አናሊቲካል ኬሚስትሪ፡ የቁሶችን ስብጥር ይለያል፣ ይመረምራል እና ይለካል።\n5. ባዮኬሚስትሪ፡ በሕያዋን ነገሮች ውስጥ የሚካሄዱ ኬሚካላዊ ሂደቶችን ያጠናል።",
+        "explanationOm": "Keemistiriin ammayyaa dameewwan gurguddoo shanitti qoodama:\n\n1. Physical Chemistry: saffisa wal-nyaatinsaa, jijjiirama anniisaa fi caasaa molakiyuulii qorata.\n2. Organic Chemistry: wantoota kaarboonii qaban (baay'een isaanii lubbu-qabeeyyii keessatti argamu) qorata.\n3. Inorganic Chemistry: wantoota kaarboonii irratti hin hundaa'in kan akka albuudaa fi dhagaa qorata.\n4. Analytical Chemistry: qabiyyee wantootaa addaan baasuu, qorachuu fi safaruu irratti xiyyeeffata.\n5. Biochemistry: adeemsa keemikaalaa lubbu-qabeeyyii keessatti raawwataman qorata.",
+        "keyTakeawayEn": "The five core branches are physical, organic, inorganic, analytical chemistry, and biochemistry."
+      },
+      {
+        "sectionId": "g9_c1_s3",
+        "headingEn": "1.2 Chemistry as the Central Science",
+        "bodyEn": "Science investigates the natural universe by observing, testing, and building models. Because all branches of natural science study matter, chemistry links them together and is called the 'central science'.\n\n• Chemistry + Biology → Biochemistry: explains chemical processes in living matter such as photosynthesis and extracting active compounds from medicinal plants.\n• Chemistry + Geology → Geochemistry: studies the abundance, composition, and distribution of chemical compounds and isotopes inside Earth's crust.\n• Chemistry + Physics → Physical Chemistry & Chemical Physics: connects matter and energy at the atomic and molecular level.\n• Chemistry + Medicine → Medicinal Chemistry: focuses on designing, developing, and synthesizing pharmaceutical drugs.",
+        "explanationAm": "ሁሉም የተፈጥሮ ሳይንስ ዘርፎች ስለ ቁስ (Matter) ስለሚያጠኑ ኬሚስትሪ እንደ 'ማዕከላዊ ሳይንስ' (Central Science) ይቆጠራል።\n\n• ኬሚስትሪ + ባዮሎጂ → ባዮኬሚስትሪ (ለምሳሌ፡ ፎቶሲንቴሲስ እና ከመድኃኒት ዕፅዋት የሚገኙ ውህዶች)።\n• ኬሚስትሪ + ጂኦሎጂ → ጂኦኬሚስትሪ (በመሬት ቅርፊት ውስጥ ያሉ ማዕድናትና አይሶቶፖች)።\n• ኬሚስትሪ + ፊዚክስ → ፊዚካል ኬሚስትሪና ኬሚካል ፊዚክስ።\n• ኬሚስትሪ + ሕክምና → ሜዲሲናል ኬሚስትሪ (የመድኃኒት ግኝትና ምርት)።",
+        "explanationOm": "Dameewwan saayinsii uumamaa hundi waa'ee wantaa waan qorataniif, keemistiriin 'saayinsii giddu-galeessaa' jedhama.\n\n• Keemistirii + Baayoloojii → Baayookeemistirii (fkn: footoosinteesisii fi qoricha biqiloota irraa baasuu).\n• Keemistirii + Jiyooloojii → Jiyookeemistirii (albuudotaa fi kompaawundoota lafa keessaa).\n• Keemistirii + Fiiziksii → Fiizikaal Keemistirii fi Keemikaal Fiiziksii.\n• Keemistirii + Yaalaa → Meedisinaal Keemistirii (qoricha qopheessuu).",
+        "keyTakeawayEn": "Chemistry bridges biology, physics, geology, and medicine through biochemistry, physical chemistry, geochemistry, and medicinal chemistry."
+      },
+      {
+        "sectionId": "g9_c1_s4",
+        "headingEn": "1.3 Role of Chemistry in Production and Society",
+        "bodyEn": "Chemistry underpins essential sectors of daily life:\n\n• Agriculture: chemical fertilizers (urea, ammonium sulphate, calcium superphosphate, sodium nitrate), pesticides (herbicides, insecticides, fungicides), and durable plastic irrigation pipes raise crop yields.\n• Food Production: preservatives extend shelf life, adulterant tests ensure food purity, and processing improves nutrition and flavor.\n• Medicine: life-saving drugs include penicillin and sulphur drugs (dysentery, pneumonia), cisplatin and Taxol (cancer therapy), and AZT (slowing HIV multiplication). Common classes:\n  – Disinfectants: kill microbes on floors/surfaces (e.g., sanitizers).\n  – Analgesics: relieve pain.\n  – Anesthetics: block pain during surgery.\n  – Antibiotics: control bacterial infections.\n  – Antiseptics: prevent bacterial contamination of wounds.\n  – Tranquillizers: reduce tension and anxiety.\n• Building Construction: cement, steel, and glass enable safe buildings, bridges, and dams such as the Grand Ethiopian Renaissance Dam (GERD, 6,450 MW).",
+        "explanationAm": "ኬሚስትሪ በዕለት ተዕለት ሕይወት ውስጥ ከፍተኛ ሚና ይጫወታል፦\n\n• ግብርና፡ ማዳበሪያዎች (ዩሪያ፣ አሞኒየም ሰልፌት)፣ ፀረ-ተባዮች እና የመስኖ ቱቦዎች ምርታማነትን ያሳድጋሉ።\n• ምግብ ምርት፡ ምግብን ለረጅም ጊዜ ለማቆየትና ጥራቱን ለመፈተሽ ይረዳል።\n• ሕክምና፡ ፔኒሲሊን፣ ፀረ-ሕመም (Analgesics)፣ ማደንዘዣ (Anesthetics)፣ አንቲባዮቲክስ፣ አንቲሴፕቲክስ (ለቁስል) እና ዲስኢንፌክታንትስ (ሳኒታይዘርን ጨምሮ)።\n• ግንባታ፡ ሲሚንቶ፣ ብረት እና መስታወት እንደ ታላቁ የኢትዮጵያ ሕዳሴ ግድብ (GERD) ያሉ ግዙፍ ፕሮጀክቶችን ለመገንባት ያገለግላሉ።",
+        "explanationOm": "Keemistiriin jireenya guyyaa guyyaa keessatti gahee guddaa qaba:\n\n• Qonna: Xaa'ooleen (yuuriyaa, amooniyem salfeeetii), qorichoonni ilbiisotaa fi ujumoonni jallisii oomisha guddisu.\n• Oomisha Nyaataa: Nyaata yeroo dheeraa tursiisuu fi qulqullina isaa mirkaneessuuf gargaara.\n• Yaala (Medicine): Qorichoota lubbuu baraaran kan akka Analgesics (dhukkubbii hir'isu), Anesthetics (baqaqsanii yaaluuf), Antibiotics (infeeshiinii ittisu), Antiseptics (madaa eegu), fi Disinfectants (saanitaayizarii).\n• Ijaarsa: Simintoo, sibiila fi daawwitiin manneen, riqichootaa fi hidhawwan akka Hidha Haaromsa Guddicha Itoophiyaa (GERD) ijaaruuf oolu.",
+        "keyTakeawayEn": "Chemistry powers agriculture, food preservation, modern medicine, and durable construction materials like cement and steel."
+      },
+      {
+        "sectionId": "g9_c1_s5",
+        "headingEn": "1.4 Common Chemical Industries in Ethiopia",
+        "bodyEn": "An industry processes raw materials into goods in factories. Chemical industries convert natural resources (minerals, oil, air, water) into three classes of products: (1) basic chemicals (acids, alkalis, salts), (2) intermediate materials for manufacturing (plastics, fibers, pigments), and (3) finished consumer goods (soaps, cosmetics, drugs, paints, fertilizers).\n\nNotable medium- and large-scale chemical enterprises in Ethiopia:\n• Chorra Gas & Chemical Products (Addis Ababa): plastics, aluminum sulphate, sulphuric acid.\n• Ziway Caustic Soda Factory (Ziway): sodium hydroxide.\n• Abijata Soda Ash Factory (Bulbula): trona / soda ash (Na₃H(CO₃)₂·2H₂O).\n• Repi Soap & Detergent PLC (Addis Ababa), Etab (Hawassa), Teamco (Burayu): soaps and detergents.\n• Adami Tulu Pesticide Processing Plant: malathion, endosulfan, diazinon.\n• Nefas Silk Paints & Kadisco Chemical Industry (Addis Ababa): paints, coatings, adhesives.\n• Other major sectors: Cement (Mugher, Derba, Dangote, Mesobo, Dire Dawa), Sugar (Wonji, Metehara, Finchaa), Paper (Wonji), Pharmaceuticals (Addis, Ethiopia, Adigrat), and Tyres (Horizon Addis Tyre).",
+        "explanationAm": "ኢንዱስትሪ ጥሬ ዕቃዎችን በፋብሪካ ወደ ምርት የመቀየር ኢኮኖሚያዊ እንቅስቃሴ ነው። የኬሚካል ምርቶች በሦስት ይከፈላሉ፦ መሠረታዊ ኬሚካሎች (አሲድ፣ ጨው፣ አልካሊ)፣ ለተጨማሪ ምርት የሚውሉ (ፕላስቲክ፣ ቀለም) እና የመጨረሻ ምርቶች (ሳሙና፣ መድኃኒት፣ ኮስሞቲክስ)።\n\nበኢትዮጵያ የሚገኙ ታዋቂ የኬሚካል ፋብሪካዎች፦\n• ቾራ ጋዝ እና ኬሚካል (አ.አ)፡ አሉሚኒየም ሰልፌት፣ ሰልፈሪክ አሲድ።\n• ዝዋይ ካውስቲክ ሶዳ (ዝዋይ)፡ ሶዲየም ሃይድሮክሳይድ።\n• አብጃታ ሶዳ አሽ (ቡልቡላ)፡ ትሮና / ሶዳ አሽ።\n• ረፒ ሳሙናና ዲተርጀንት (አ.አ)፣ ኢታብ (ሐዋሳ)፣ ቲምኮ (ቡራዩ)።\n• አዳሚ ቱሉ ፀረ-ተባይ፣ ንፋስ ስልክ እና ካዲስኮ ቀለም፣ ሙገር/ደርባ/ዳንጎቴ ሲሚንቶ፣ ወንጂ/መተሃራ/ፊንጫ ስኳር።",
+        "explanationOm": "Industiriin hojii dinagdee meeshaalee dheedhii gara oomishaatti warshaa keessatti jijjiirudha. Oomishaaleen keemikaalaa gosa sadii qabu: keemikaalota bu'uuraa (asidii, soogidda), meeshaalee oomisha dabalataaf oolan (pilaastika), fi oomishaalee xumuraa (saamunaa, qoricha, halluu).\n\nWarshaalee keemikaalaa Itoophiyaa keessatti beekamoo:\n• Chorra Gas & Chemical (Finfinnee): pilaastika, aluuminiyem salfeeetii, asidii salfarikii.\n• Ziway Caustic Soda (Baatuu): soodiyem haayidirooksaayidii.\n• Abijata Soda Ash (Bulbula): tiroomaa / soodaa ashii.\n• Repi (Finfinnee), Etab (Hawaasaa), Teamco (Buraayyuu): saamunaa fi ditarjantii.\n• Adami Tulu: qoricha ilbiisotaa; Nefas Silk fi Kadisco: halluu; Mugher/Derba/Dangote: simintoo; Wonji/Metehara/Finchaa: sukkaara.",
+        "keyTakeawayEn": "Ethiopia hosts major chemical enterprises producing caustic soda, soda ash, pesticides, paints, soap, cement, sugar, paper, pharmaceuticals, and tyres."
       }
     ],
     "glossary": [
       {
+        "termEn": "Chemistry",
+        "termAm": "ኬሚስትሪ",
+        "termOm": "Keemistirii",
+        "definitionEn": "The science of the properties, composition, structure, and transformations of substances and their energy changes.",
+        "definitionAm": "የቁሶችን ባህሪያት፣ ስብጥር፣ አወቃቀር፣ ለውጥ እና የኃይል ለውጥ የሚያጠና ሳይንስ።",
+        "definitionOm": "Saayinsii amaloota, qabiyyee, caasaa, jijjiirama fi anniisaa wantootaa qoratu."
+      },
+      {
+        "termEn": "Matter",
+        "termAm": "ቁስ",
+        "termOm": "Wanta",
+        "definitionEn": "Anything physical that occupies space and possesses rest mass.",
+        "definitionAm": "ቦታ የሚይዝ እና ክብደት (Mass) ያለው ማንኛውም አካላዊ ነገር።",
+        "definitionOm": "Waan iddoo qabatuu fi ulfaatina qabu hunda."
+      },
+      {
+        "termEn": "Substance",
+        "termAm": "ንጥረ-ቁስ",
+        "termOm": "Sabistaansii",
+        "definitionEn": "A particular kind of matter with uniform properties throughout.",
+        "definitionAm": "ወጥ የሆነ ባህሪ ያለው የተለየ የቁስ ዓይነት (ለምሳሌ፡ ወርቅ፣ ውሃ)።",
+        "definitionOm": "Gosa wantaa amala wal-fakkaatu qabu."
+      },
+      {
+        "termEn": "Organic Chemistry",
+        "termAm": "ኦርጋኒክ ኬሚስትሪ",
+        "termOm": "Orgaanik Keemistirii",
+        "definitionEn": "The branch of chemistry that studies carbon-containing compounds.",
+        "definitionAm": "ካርቦን የያዙ ውህዶችን የሚያጠና የኬሚስትሪ ዘርፍ።",
+        "definitionOm": "Damee keemistirii kan kompaawundoota kaarboonii qaban qoratu."
+      },
+      {
+        "termEn": "Biochemistry",
+        "termAm": "ባዮኬሚስትሪ",
+        "termOm": "Baayookeemistirii",
+        "definitionEn": "The study of chemical processes occurring in living organisms.",
+        "definitionAm": "በሕያዋን ነገሮች ውስጥ የሚካሄዱ ኬሚካላዊ ሂደቶች ጥናት።",
+        "definitionOm": "Qorannoo adeemsa keemikaalaa lubbu-qabeeyyii keessatti raawwatamu."
+      },
+      {
+        "termEn": "Geochemistry",
+        "termAm": "ጂኦኬሚስትሪ",
+        "termOm": "Jiyookeemistirii",
+        "definitionEn": "The study of chemical compounds and isotopes inside Earth's geologic environments.",
+        "definitionAm": "በመሬት አለቶችና ቅርፊት ውስጥ የሚገኙ ውህዶችና አይሶቶፖች ጥናት።",
+        "definitionOm": "Qorannoo kompaawundootaa fi ayisootooppota qola lafaa keessaa."
+      },
+      {
+        "termEn": "Analgesics",
+        "termAm": "ፀረ-ሕመም መድኃኒቶች",
+        "termOm": "Qoricha Dhukkubbii",
+        "definitionEn": "Drugs used to achieve relief from pain (painkillers).",
+        "definitionAm": "ሕመምን ለማስታገስ የሚያገለግሉ መድኃኒቶች።",
+        "definitionOm": "Qorichoota dhukkubbii hir'isuuf ykn balleessuuf oolan."
+      },
+      {
+        "termEn": "Antibiotics",
+        "termAm": "አንቲባዮቲክስ",
+        "termOm": "Antibayootiksi",
+        "definitionEn": "Medicines used to control bacterial infections and cure diseases.",
+        "definitionAm": "የባክቴሪያ ኢንፌክሽኖችን ለመቆጣጠር እና ለማዳን የሚያገለግሉ መድኃኒቶች።",
+        "definitionOm": "Qorichoota infeeshinii baakteeriyaa to'achuu fi fayyisuuf oolan."
+      },
+      {
+        "termEn": "Antiseptics",
+        "termAm": "አንቲሴፕቲክስ",
+        "termOm": "Antiseptiksi",
+        "definitionEn": "Substances used on skin or wounds to prevent bacterial contamination.",
+        "definitionAm": "ቁስሎች በባክቴሪያ እንዳይበከሉ ለመከላከል የሚያገለግሉ ንጥረ ነገሮች።",
+        "definitionOm": "Wantoota madaan baakteeriyaan akka hin faalamne ittisuuf oolan."
+      },
+      {
+        "termEn": "Disinfectants",
+        "termAm": "ዲስኢንፌክታንትስ",
+        "termOm": "Disinfektanti",
+        "definitionEn": "Chemicals used to kill microbes on non-living surfaces such as floors and drains.",
+        "definitionAm": "በወለል እና በተለያዩ ቁሶች ላይ የሚገኙ ማይክሮቦችን የሚገድሉ ኬሚካሎች።",
+        "definitionOm": "Keemikaalota maayikiroobota fuula lafaa fi meeshaalee irra jiran ajjeesan."
+      }
+    ],
+    "quizzes": [
+      {
+        "questionId": "u1_q1",
+        "questionEn": "Which branch of chemistry focuses on separating, identifying, and quantifying the chemical components of a sample?",
+        "questionAm": "የቁሶችን ስብጥር በመለየት፣ በመመርመር እና በመለካት ላይ የሚያተኩረው የኬሚስትሪ ዘርፍ የቱ ነው?",
+        "questionOm": "Dameen keemistirii qabiyyee wanta tokkoo addaan baasuu, qorachuu fi safaruu irratti xiyyeeffatu kami?",
+        "optionsEn": ["Organic chemistry", "Analytical chemistry", "Inorganic chemistry", "Physical chemistry"],
+        "optionsAm": ["ኦርጋኒክ ኬሚስትሪ", "አናሊቲካል ኬሚስትሪ", "ኢንኦርጋኒክ ኬሚስትሪ", "ፊዚካል ኬሚስትሪ"],
+        "optionsOm": ["Orgaanik keemistirii", "Anaaliitikaal keemistirii", "Inorgaanik keemistirii", "Fiizikaal keemistirii"],
+        "correctOptionIndex": 1,
+        "explanationEn": "Analytical chemistry studies the composition of matter by separating, identifying, and quantifying substances in a sample.",
+        "explanationAm": "አናሊቲካል ኬሚስትሪ የአንድን ናሙና ኬሚካላዊ ስብጥር ለይቶ በመመርመር እና በመለካት ያጠናል።",
+        "explanationOm": "Anaaliitikaal keemistiriin qabiyyee wanta tokkoo addaan baasuun, maqaa dhahuun fi safaruun qorata."
+      },
+      {
+        "questionId": "u1_q2",
+        "questionEn": "Why is chemistry often called the 'central science'?",
+        "questionAm": "ኬሚስትሪ 'ማዕከላዊ ሳይንስ' (Central Science) ተብሎ የሚጠራው ለምንድን ነው?",
+        "questionOm": "Keemistiriin maaliif 'saayinsii giddu-galeessaa' jedhama?",
+        "optionsEn": [
+          "It replaces mathematics and physics",
+          "It overlaps with and connects biology, physics, geology, and medicine",
+          "It only studies rocks and soil",
+          "It is the oldest human language"
+        ],
+        "optionsAm": [
+          "ሒሳብን እና ፊዚክስን ስለሚተካ",
+          "ባዮሎጂን፣ ፊዚክስን፣ ጂኦሎጂን እና ሕክምናን ስለሚያገናኝ",
+          "አለቶችን እና አፈርን ብቻ ስለሚያጠና",
+          "ጥንታዊ የሰው ልጅ ቋንቋ ስለሆነ"
+        ],
+        "optionsOm": [
+          "Herregaa fi fiiziksii waan bakka bu'uuf",
+          "Baayoloojii, fiiziksii, jiyooloojii fi yaala waan walitti hidhuuf",
+          "Dhagaa fi biyyee qofa waan qoratuuf",
+          "Afaan durii waan ta'eef"
+        ],
+        "correctOptionIndex": 1,
+        "explanationEn": "All natural sciences involve matter, so chemistry links them through biochemistry, geochemistry, physical chemistry, and medicinal chemistry.",
+        "explanationAm": "ሁሉም የተፈጥሮ ሳይንሶች ስለ ቁስ ስለሚያጠኑ ኬሚስትሪ ሁሉንም የሚያገናኝ ማዕከላዊ ሳይንስ ነው።",
+        "explanationOm": "Saayinsonni uumamaa hundi waa'ee wantaa waan qorataniif keemistiriin isaan walitti hidha."
+      },
+      {
+        "questionId": "u1_q3",
+        "questionEn": "Which class of drugs is specifically used to relieve pain?",
+        "questionAm": "ሕመምን ለማስታገስ በተለይ የሚያገለግሉት መድኃኒቶች የትኞቹ ናቸው?",
+        "questionOm": "Gosti qorichaa dhukkubbii hir'isuuf oolu kami?",
+        "optionsEn": ["Disinfectants", "Analgesics", "Tranquillizers", "Pesticides"],
+        "optionsAm": ["ዲስኢንፌክታንትስ", "አናልጀሲክስ (Analgesics)", "ትራንኩላይዘርስ", "ፀረ-ተባዮች"],
+        "optionsOm": ["Disinfektanti", "Analgesics", "Tranquillizers", "Qoricha ilbiisotaa"],
+        "correctOptionIndex": 1,
+        "explanationEn": "Analgesics (painkillers) are medications used to achieve relief from pain.",
+        "explanationAm": "አናልጀሲክስ (Analgesics) ሕመምን ለማስታገስ የሚወሰዱ መድኃኒቶች ናቸው።",
+        "explanationOm": "Analgesics qorichoota dhukkubbii qaamaa hir'isuuf gargaaranidha."
+      },
+      {
+        "questionId": "u1_q4",
+        "questionEn": "What is the main product of the Abijata Soda Ash Factory in Bulbula, Ethiopia?",
+        "questionAm": "በቡልቡላ የሚገኘው የአብጃታ ሶዳ አሽ ፋብሪካ ዋና ምርት ምንድን ነው?",
+        "questionOm": "Oomishni guddaan Warshaa Abijata Soda Ash (Bulbula) maali?",
+        "optionsEn": ["Sodium hydroxide", "Trona / soda ash", "Sulphuric acid", "Malathion pesticide"],
+        "optionsAm": ["ሶዲየም ሃይድሮክሳይድ", "ትሮና / ሶዳ አሽ", "ሰልፈሪክ አሲድ", "ማላቲዮን ፀረ-ተባይ"],
+        "optionsOm": ["Soodiyem haayidirooksaayidii", "Tiroonaa / soodaa ashii", "Asidii salfarikii", "Malaatiyoonii"],
+        "correctOptionIndex": 1,
+        "explanationEn": "Abijata Soda Ash Factory produces trona (Na₃H(CO₃)₂·2H₂O), while Ziway Caustic Soda produces sodium hydroxide.",
+        "explanationAm": "አብጃታ ሶዳ አሽ ፋብሪካ ትሮና (ሶዳ አሽ) ያመርታል፤ ዝዋይ ካውስቲክ ሶዳ ደግሞ ሶዲየም ሃይድሮክሳይድ ያመርታል።",
+        "explanationOm": "Warshaan Abijata Soda Ash tiroonaa (soodaa ashii) yoo oomishu, kan Baatuu soodiyem haayidirooksaayidii oomisha."
+      },
+      {
+        "questionId": "u1_q5",
+        "questionEn": "Which discipline studies compounds that are NOT primarily based on carbon, such as minerals and rocks?",
+        "questionAm": "በዋናነት በካርቦን ላይ ያልተመሰረቱ እንደ ማዕድናት እና አለቶች ያሉ ውህዶችን የሚያጠናው ዘርፍ የቱ ነው?",
+        "questionOm": "Dameen kompaawundoota kaarboonii irratti hin hundaa'in kan akka albuudaa qoratu kami?",
+        "optionsEn": ["Biochemistry", "Organic chemistry", "Inorganic chemistry", "Medicinal chemistry"],
+        "optionsAm": ["ባዮኬሚስትሪ", "ኦርጋኒክ ኬሚስትሪ", "ኢንኦርጋኒክ ኬሚስትሪ", "ሜዲሲናል ኬሚስትሪ"],
+        "optionsOm": ["Baayookeemistirii", "Orgaanik keemistirii", "Inorgaanik keemistirii", "Meedisinaal keemistirii"],
+        "correctOptionIndex": 2,
+        "explanationEn": "Inorganic chemistry focuses on non-carbon-based substances commonly found in rocks, minerals, and metals.",
+        "explanationAm": "ኢንኦርጋኒክ ኬሚስትሪ በአለቶችና ማዕድናት ውስጥ የሚገኙ ካርቦን-ያልሆኑ ውህዶችን ያጠናል።",
+        "explanationOm": "Inorgaanik keemistiriin wantoota kaarboonii irratti hin hundaa'in albuudaa fi dhagaa keessatti argaman qorata."
+      }
+    ]
+  },
+  {
+    "id": "g9_chem_u2",
+    "subject": "Chemistry",
+    "grade": 9,
+    "titleEn": "Unit 2: Measurements and Scientific Methods",
+    "titleAm": "ምዕራፍ 2፦ ልኬቶች እና ሳይንሳዊ ዘዴዎች",
+    "titleOm": "Boqonnaa 2: Safaraa fi Maloota Saayinsawaa",
+    "sections": [
+      {
+        "sectionId": "g9_c2_s1",
+        "headingEn": "2.1.1 SI Base Units & Temperature Scales",
+        "bodyEn": "A measurement compares a physical quantity with a fixed standard unit. Saying a distance is '275' is meaningless without its unit (275 km). Since 1960, scientists use the seven SI Base Units:\n\n• Length → meter (m)\n• Mass → kilogram (kg)\n• Time → second (s)\n• Electric current → ampere (A)\n• Temperature → kelvin (K)\n• Amount of substance → mole (mol)\n• Luminous intensity → candela (cd)\n\nTemperature conversions (note SI uses K, not °K):\n• K = °C + 273.15   |   °C = K − 273.15\n• °F = (9/5) × °C + 32   |   °C = (5/9) × (°F − 32)\n\nExample: 100°F = (100 − 32) / 1.8 = 38°C.",
+        "explanationAm": "ልኬት ማለት አንድን ፊዚካዊ መጠን ከተወሰነ መደበኛ መለኪያ (Unit) ጋር ማወዳደር ነው። ቁጥር ያለ መለኪያ ትርጉም የለውም። ሰባቱ መሠረታዊ የSI መለኪያዎች፦ ርዝመት (m)፣ ክብደት (kg)፣ ጊዜ (s)፣ የኤሌክትሪክ ፍሰት (A)፣ ሙቀት (K)፣ የቁስ መጠን (mol) እና የብርሃን ጥንካሬ (cd)።\n\nየሙቀት መቀየሪያ ቀመሮች፦\n• K = °C + 273.15\n• °F = (1.8 × °C) + 32\n• °C = (°F − 32) / 1.8",
+        "explanationOm": "Safarri hammangaa fiizikaalaa ulaagaa dhaabbataa (unit) waliin madaaluudha. Lakkoofsi yuunitii malee hiika hin qabu. Yuunitiiwwan bu'uuraa SI torban: dheerina (m), ulfaatina (kg), yeroo (s), yaa'a elektirikii (A), ho'ina (K), hamma wantaa (mol), fi cimina ifaa (cd).\n\nFoormulaa jijjiirraa ho'inaa:\n• K = °C + 273.15\n• °F = (1.8 × °C) + 32\n• °C = (°F − 32) / 1.8",
+        "keyTakeawayEn": "Every scientific measurement needs both a number and an SI unit; K = °C + 273.15."
+      },
+      {
+        "sectionId": "g9_c2_s2",
+        "headingEn": "2.1.2 Derived Units: Volume & Density",
+        "bodyEn": "Derived units are formed by combining SI base units:\n• Area (m²)  |  Volume (m³)  |  Speed (m/s)  |  Acceleration (m/s²)\n• Force (N = kg·m/s²)  |  Pressure (Pa = kg/(m·s²))  |  Energy (J = kg·m²/s²)\n\nFor lab work, chemists use liters (L) and milliliters (mL): 1 L = 1 dm³ = 1000 cm³ and 1 mL = 1 cm³.\n\nDensity is mass per unit volume: d = m / V (kg/m³ in SI, commonly g/cm³ or g/mL for solids/liquids, and g/L for gases). It is a characteristic intensive property used to identify pure substances.\n\nWorked Example (Chaltu's Liquid): A colorless liquid has volume 35.1 mL and mass 30.5 g.\nd = 30.5 g ÷ 35.1 mL = 0.869 g/mL → matches toluene (0.866 g/mL).",
+        "explanationAm": "የወጡ መለኪያዎች (Derived Units) ከመሠረታዊ የSI መለኪያዎች የሚገኙ ናቸው። ለምሳሌ፦ ስፋት (m²)፣ ይዘት (m³)፣ ፍጥነት (m/s)፣ ኃይል (N)፣ ግፊት (Pa)፣ ኃይል/ኢነርጂ (J)። በቤተ ሙከራ 1 L = 1 dm³ = 1000 mL እና 1 mL = 1 cm³ ነው።\n\nእፍጋት (Density) = ክብደት ÷ ይዘት (d = m / V)። የአንድን ቁስ ንጽህናና ማንነት ለመለየት ይረዳል (ለምሳሌ፡ የውሃ እፍጋት 1.00 g/cm³ ነው)።",
+        "explanationOm": "Yuunitiiwwan ba'an (Derived Units) yuunitiiwwan bu'uuraa walitti fiduun argamu: bal'ina (m²), qabiyyee (m³), ariitii (m/s), humna (N), dhiibbaa (Pa), anniisaa (J). Laaboraatoorii keessatti 1 L = 1 dm³ = 1000 cm³ fi 1 mL = 1 cm³.\n\nCimmata (Density) = ulfaatina ÷ qabiyyee (d = m / V). Qulqullina wantaa addaan baasuuf gargaara (bishaan 1.00 g/cm³ qaba).",
+        "keyTakeawayEn": "Density (d = m / V) is a characteristic property of a substance; 1 mL = 1 cm³."
+      },
+      {
+        "sectionId": "g9_c2_s3",
+        "headingEn": "2.1.3 SI Prefixes (Tera to Pico)",
+        "bodyEn": "Metric/SI prefixes scale base units by powers of ten:\n\n• Tera (T) = 10¹²   |   Giga (G) = 10⁹   |   Mega (M) = 10⁶\n• Kilo (k) = 10³   |   Hecto (h) = 10²   |   Deca (da) = 10¹\n• Deci (d) = 10⁻¹   |   Centi (c) = 10⁻²   |   Milli (m) = 10⁻³\n• Micro (µ) = 10⁻⁶   |   Nano (n) = 10⁻⁹   |   Pico (p) = 10⁻¹²\n\nExamples: 1 kilogram = 1,000 g; 1 Megawatt = 1,000,000 W; 1 Ångstrom (Å) = 1 × 10⁻¹⁰ m = 0.1 nm.",
+        "explanationAm": "የSI ቅጥያዎች (Prefixes) መለኪያዎችን በ10 ኃይል ለማሳደግ ወይም ለማሳነስ ይጠቅማሉ፦\n\n• ትልቅ፡ ቴራ (10¹²)፣ ጊጋ (10⁹)፣ ሜጋ (10⁶)፣ ኪሎ (10³)\n• ትንሽ፡ ዴሲ (10⁻¹)፣ ሴንቲ (10⁻²)፣ ሚሊ (10⁻³)፣ ማይክሮ (10⁻⁶)፣ ናኖ (10⁻⁹)፣ ፒኮ (10⁻¹²)\n\nለምሳሌ፡ 1 km = 1,000 m፤ 1 mg = 0.001 g።",
+        "explanationOm": "Dursitoonni (Prefixes) SI yuunitiiwwan bu'uuraa humna 10 tiin guddisuu ykn xiqqeessuuf oolu:\n\n• Gurguddoo: Tera (10¹²), Giga (10⁹), Mega (10⁶), Kilo (10³)\n• Xixiqqoo: Deci (10⁻¹), Centi (10⁻²), Milli (10⁻³), Micro (10⁻⁶), Nano (10⁻⁹), Pico (10⁻¹²)\n\nFkn: 1 km = 1,000 m; 1 kg = 1,000 g.",
+        "keyTakeawayEn": "Prefixes like kilo (10³), milli (10⁻³), micro (10⁻⁶), and nano (10⁻⁹) scale SI units cleanly."
+      },
+      {
+        "sectionId": "g9_c2_s4",
+        "headingEn": "2.1.4 Uncertainty, Precision & Accuracy",
+        "bodyEn": "Every measurement carries some uncertainty, divided into two types:\n• Systematic uncertainties consistently shift readings too high or too low (e.g., miscalibrated balance, parallax error, reaction time). They can be reduced or eliminated by correcting the cause.\n• Random uncertainties vary unpredictably around the mean and can be reduced—but never eliminated—by repeating measurements.\n\nExpressing uncertainty:\n• Absolute uncertainty: e.g., 23.25 g ± 0.05 g\n• Percent uncertainty = (absolute uncertainty ÷ measurement) × 100 = (0.05 / 23.25) × 100 = 0.2%\n\n• Accuracy is how close a measured value is to the true/accepted value.\n• Precision is how closely repeated measurements agree with one another (reproducibility).",
+        "explanationAm": "ማንኛውም ልኬት ትንሽ እርግጠኛ ያልሆነ መጠን (Uncertainty) አለው። ሁለት ዓይነቶች አሉት፦\n• ስልታዊ ስህተት (Systematic error)፡ ሁልጊዜ ወደ አንድ አቅጣጫ የሚያዛባ (ለምሳሌ፡ ያልተስተካከለ ሚዛን)።\n• ድንገተኛ ስህተት (Random error)፡ ያለ ተገማች ቅደም ተከተል የሚፈጠር፤ ልኬትን በመደጋገም ይቀንሳል።\n\n• ትክክለኛነት (Accuracy)፡ የልኬት ውጤቱ ከእውነተኛው ዋጋ ምን ያህል እንደሚቀርብ።\n• ጥራት/ተመሳሳይነት (Precision)፡ ተደጋጋሚ ልኬቶች እርስ በርሳቸው ምን ያህል እንደሚቀራረቡ።",
+        "explanationOm": "Safarri hundi hamma tokko shakkii (uncertainty) qaba:\n• Dogoggora sirnaa (Systematic): yeroo hunda gara tokkootti jal'isa (fkn: madaalliin sirriitti hin qophoofne).\n• Dogoggora tasaa (Random): akka tasaa uumama; safara irra deebi'uun hir'isuu danda'ama.\n\n• Sirrummaa (Accuracy): bu'aan safaraa gatii dhugaatti hammam akka dhiyaatu.\n• Qulqullina wal-fakkaataa (Precision): bu'aawwan irra deebi'aman hammam akka walitti dhiyaatan.",
+        "keyTakeawayEn": "Accuracy measures closeness to the true value; precision measures agreement among repeated measurements."
+      },
+      {
+        "sectionId": "g9_c2_s5",
+        "headingEn": "2.1.5 Significant Figures & Scientific Notation",
+        "bodyEn": "Significant figures are all certain digits plus the last uncertain (estimated) digit:\n1. All nonzero digits are significant (845 cm → 3).\n2. Zeros between nonzero digits are significant (606 m → 3).\n3. Leading zeros to the left of the first nonzero digit are NOT significant (0.0000349 g → 3).\n4. For numbers > 1, trailing zeros after the decimal point ARE significant (40.062 mL → 5; 3.040 dm → 4). For numbers < 1, only trailing and sandwiched zeros count (0.00420 → 3).\n5. Trailing zeros without a decimal point are ambiguous—use scientific notation (4.00 × 10² has 3 sig figs).\n\nCalculation rules:\n• Addition/Subtraction: match the fewest decimal places (89.332 + 1.1 = 90.4).\n• Multiplication/Division: match the fewest significant figures (2.8 × 4.5039 = 13).\n\nScientific notation writes very large/small values as a × 10ⁿ (1 ≤ a < 10): e.g., 602,000... = 6.02 × 10²³ atoms.",
+        "explanationAm": "ጉልህ አሃዞች (Significant Figures) እርግጠኛ የሆኑትን እና የመጨረሻውን አንድ የተገመተ አሃዝ ያካትታሉ፦\n• ከዜሮ ውጭ ያሉ አሃዞች ሁሉ ጉልህ ናቸው።\n• በቁጥሮች መካከል ያሉ ዜሮዎች ጉልህ ናቸው (2008 → 4)።\n• በግራ በኩል ያሉ ዜሮዎች ጉልህ አይደሉም (0.052 → 2)።\n\nበስሌት ጊዜ፦\n• መደመር/መቀነስ፡ ትንሹን የአስርዮሽ ቦታ (Decimal places) ይከተላል።\n• ማባዛት/ማካፈል፡ ትንሹን የጉልህ አሃዝ ብዛት ይከተላል።\n\nሳይንሳዊ አጻጻፍ (Scientific Notation) በጣም ትልቅ ወይም ትንሽ ቁጥሮችን በቀላሉ ለመጻፍ ይረዳል (ለምሳሌ፡ 6.02 × 10²³)።",
+        "explanationOm": "Lakkoofsonni hiika qaban (Significant figures) dijiitota mirkanaa'oo hunda fi dijiitii tilmaamamaa isa dhumaa qabatu:\n• Dijiitoonni zeeroo hin taane hundi hiika qabu.\n• Zeeroon gidduu jiran hiika qabu (2008 → 4).\n• Zeeroon bitaa irratti jalqaba jiran hiika hin qaban (0.052 → 2).\n\nHerrega keessatti:\n• Ida'uu/hir'isuu: bakka desimaalii isa xiqqaa hordofa.\n• Baay'isuu/qooduu: lakkoofsa sig fig isa xiqqaa hordofa.",
+        "keyTakeawayEn": "Add/subtract by fewest decimal places; multiply/divide by fewest significant figures."
+      },
+      {
+        "sectionId": "g9_c2_s6",
+        "headingEn": "2.2 The Scientific Method, Lab Safety & Reports",
+        "bodyEn": "Chemistry is evidence-based: all scientific claims rest on observation and experimentation. The four core steps of the scientific method are:\n1. Observation & formulating a question\n2. Data collection & forming a hypothesis (testable explanation)\n3. Testing the hypothesis through controlled, repeated experiments\n4. Analysis & conclusion (accept, modify, or reject; repeated confirmation builds a theory)\n\nEssential lab safety rules:\n• Always wear safety goggles, closed shoes, and a lab coat; tie back long hair.\n• Never eat, drink, smoke, or work alone in the lab.\n• Never pipette by mouth—always use a suction bulb.\n• Always pour acid INTO water (never water into acid) to prevent violent spattering.\n• Never point a heated test tube at anyone.\n\nA neat laboratory report includes labeled sample calculations with proper units and significant figures, complete sentences, and titled, labeled graphs.",
+        "explanationAm": "የሳይንሳዊ ዘዴ (Scientific Method) 4 ዋና ደረጃዎች፦ (1) ምልከታና ጥያቄ ማንሳት፣ (2) መረጃ ሰብስቦ ግምታዊ መላምት (Hypothesis) መቅረጽ፣ (3) በሙከራ መፈተሽ፣ (4) መተንተንና መደምደም።\n\nዋና የቤተ ሙከራ ደህንነት ህጎች፦\n• የዓይን መከላከያ መነጽር እና የተዘጋ ጫማ ሁልጊዜ ይልበሱ።\n• በአፍ ፒፔት አያድርጉ (በሱክሽን መሳሪያ ይጠቀሙ)።\n• አሲድን ሁልጊዜ ወደ ውሃ ያፍስሱ (ውሃ ወደ አሲድ በፍጹም አይጨምሩ!)።\n• የሚሞቅ የሙከራ ቱቦ ወደ ሰው አያዙሩ።",
+        "explanationOm": "Tarkaanfiiwwan gurguddoo mala saayinsawaa afran: (1) Daawwannaa fi gaaffii kaasu, (2) Odeeffannoo walitti qabuu fi yaada tilmaamaa (hypothesis) uumuu, (3) Yaaliin mirkaneessuu, (4) Xiinxaluu fi murteessuu.\n\nSeerota nageenyaa laaboraatoorii:\n• Yeroo hunda googilii fi kophee cufaa uffadhu.\n• Piippeetii afaaniin hin xuuxin.\n• Yeroo hunda asidii gara bishaaniitti naqi (bishaan gara asidiitti gonkumaa hin naqin!).\n• Tuuboo yaalii ho'u gara namaatti hin qabin.",
+        "keyTakeawayEn": "Always follow the scientific method, wear eye protection, never pipette by mouth, and pour acid into water."
+      }
+    ],
+    "glossary": [
+      {
+        "termEn": "SI Base Units",
+        "termAm": "መሠረታዊ የSI መለኪያዎች",
+        "termOm": "Yuunitiiwwan Bu'uuraa SI",
+        "definitionEn": "The seven fundamental metric units: m, kg, s, A, K, mol, and cd.",
+        "definitionAm": "ሰባቱ መሠረታዊ ዓለም አቀፍ መለኪያዎች (m, kg, s, A, K, mol, cd)።",
+        "definitionOm": "Yuunitiiwwan bu'uuraa torban: m, kg, s, A, K, mol, fi cd."
+      },
+      {
+        "termEn": "Derived Unit",
+        "termAm": "የወጣ መለኪያ",
+        "termOm": "Yuunitii Ba'e",
+        "definitionEn": "A unit formed by combining SI base units (e.g., m³, m/s, kg/m³, N, Pa, J).",
+        "definitionAm": "ከመሠረታዊ የSI መለኪያዎች ጥምረት የሚገኝ መለኪያ (ለምሳሌ፡ m/s፣ N፣ Pa)።",
+        "definitionOm": "Yuunitii bu'uuraa walitti fiduun kan uumamu (fkn: m/s, N, Pa)."
+      },
+      {
+        "termEn": "Density",
+        "termAm": "እፍጋት",
+        "termOm": "Cimmata",
+        "definitionEn": "Mass per unit volume of a substance (d = m / V).",
+        "definitionAm": "የአንድ ቁስ ክብደት ለይዘቱ ያለው ጥምርታ (d = m / V)።",
+        "definitionOm": "Ulfaatina qabiyyee tokkoon (d = m / V)."
+      },
+      {
+        "termEn": "Accuracy",
+        "termAm": "ትክክለኛነት",
+        "termOm": "Sirrummaa",
+        "definitionEn": "How closely a measured value agrees with the true or accepted value.",
+        "definitionAm": "የተለካው ዋጋ ከእውነተኛው ዋጋ ጋር ምን ያህል እንደሚቀርብ።",
+        "definitionOm": "Bu'aan safaraa gatii dhugaatti hammam akka dhiyaatu."
+      },
+      {
+        "termEn": "Precision",
+        "termAm": "ተመሳሳይነት / ጥራት",
+        "termOm": "Wal-fakkaatina",
+        "definitionEn": "How closely repeated measurements of the same quantity agree with each other.",
+        "definitionAm": "ተደጋጋሚ ልኬቶች እርስ በርሳቸው ምን ያህል እንደሚቀራረቡ።",
+        "definitionOm": "Safaroonni irra deebi'aman hammam akka walitti dhiyaatan."
+      },
+      {
+        "termEn": "Systematic Error",
+        "termAm": "ስልታዊ ስህተት",
+        "termOm": "Dogoggora Sirnaa",
+        "definitionEn": "Uncertainty that consistently shifts all readings too high or too low.",
+        "definitionAm": "ሁልጊዜ ልኬትን ወደ አንድ አቅጣጫ የሚያዛባ ስህተት።",
+        "definitionOm": "Dogoggora yeroo hunda bu'aa gara tokkootti jal'isu."
+      },
+      {
+        "termEn": "Random Error",
+        "termAm": "ድንገተኛ ስህተት",
+        "termOm": "Dogoggora Tasaa",
+        "definitionEn": "Unpredictable variations in repeated measurements; reduced by averaging trials.",
+        "definitionAm": "ያለ ተገማች ቅደም ተከተል የሚከሰት ስህተት፤ በድግግሞሽ ይቀንሳል።",
+        "definitionOm": "Garaagarummaa tilmaamuu hin dandeenye; irra deebi'uun hir'ifama."
+      },
+      {
+        "termEn": "Significant Figures",
+        "termAm": "ጉልህ አሃዞች",
+        "termOm": "Lakkoofsota Hiika Qaban",
+        "definitionEn": "All certain digits in a measurement plus the final uncertain digit.",
+        "definitionAm": "በልኬት ውስጥ እርግጠኛ የሆኑት አሃዞች እና የመጨረሻው የተገመተ አሃዝ።",
+        "definitionOm": "Dijiitota mirkanaa'oo hunda fi isa dhumaa tilmaamamaa."
+      },
+      {
+        "termEn": "Hypothesis",
+        "termAm": "መላምት",
+        "termOm": "Yaada Tilmaamaa",
+        "definitionEn": "A testable proposed explanation formulated from observations and initial data.",
+        "definitionAm": "ከምልከታ ተነስቶ በሙከራ ሊፈተሽ የሚችል ግምታዊ ማብራሪያ።",
+        "definitionOm": "Ibsa tilmaamaa kan yaaliin mirkanaa'uu danda'u."
+      },
+      {
+        "termEn": "Scientific Method",
+        "termAm": "ሳይንሳዊ ዘዴ",
+        "termOm": "Mala Saayinsawaa",
+        "definitionEn": "A systematic approach to inquiry: observe, hypothesize, experiment, and conclude.",
+        "definitionAm": "ምልከታ፣ መላምት፣ ሙከራ እና መደምደሚያን የሚያካትት ስልታዊ የምርምር ዘዴ።",
+        "definitionOm": "Adeemsa qorannoo: daawwannaa, tilmaama, yaalii fi xumura."
+      }
+    ],
+    "quizzes": [
+      {
+        "questionId": "u2_q1",
+        "questionEn": "Which of the following is the SI base unit for temperature?",
+        "questionAm": "ለሙቀት (Temperature) መሠረታዊ የSI መለኪያ የቱ ነው?",
+        "questionOm": "Yuunitiin bu'uuraa SI kan ho'inaa (temperature) kami?",
+        "optionsEn": ["Degree Celsius (°C)", "Degree Fahrenheit (°F)", "Kelvin (K)", "Joule (J)"],
+        "optionsAm": ["ዲግሪ ሴልሺየስ (°C)", "ዲግሪ ፋረንሃይት (°F)", "ኬልቪን (K)", "ጁል (J)"],
+        "optionsOm": ["Digirii Seelshiyes (°C)", "Digirii Faarenhaayit (°F)", "Keelviin (K)", "Juul (J)"],
+        "correctOptionIndex": 2,
+        "explanationEn": "Kelvin (K) is the SI base unit for temperature, written without a degree symbol (K = °C + 273.15).",
+        "explanationAm": "ኬልቪን (K) የሙቀት መሠረታዊ የSI መለኪያ ነው (ያለ ° ምልክት ይጻፋል)።",
+        "explanationOm": "Keelviin (K) yuunitii bu'uuraa SI ho'inaati (K = °C + 273.15)."
+      },
+      {
+        "questionId": "u2_q2",
+        "questionEn": "A sample of nickel has a mass of 7.5425 g and a density of 8.8 g/cm³. What is its volume to the correct number of significant figures?",
+        "questionAm": "7.5425 g ክብደት እና 8.8 g/cm³ እፍጋት ያለው የኒኬል ናሙና ይዘት በትክክለኛ ጉልህ አሃዝ ስንት ነው?",
+        "questionOm": "Saampilii nikeelii ulfaatina 7.5425 g fi cimmata 8.8 g/cm³ qabuuf qabiyyeen isaa sig fig sirriin meeqa?",
+        "optionsEn": ["0.86 cm³", "0.8571 cm³", "1.33 cm³", "9.2 cm³"],
+        "optionsAm": ["0.86 cm³", "0.8571 cm³", "1.33 cm³", "9.2 cm³"],
+        "optionsOm": ["0.86 cm³", "0.8571 cm³", "1.33 cm³", "9.2 cm³"],
+        "correctOptionIndex": 0,
+        "explanationEn": "V = m / d = 7.5425 / 8.8 = 0.8571... Since 8.8 has 2 significant figures, round to 0.86 cm³.",
+        "explanationAm": "V = 7.5425 ÷ 8.8 = 0.8571። 8.8 ሁለት ጉልህ አሃዝ ስላለው ወደ 0.86 cm³ ይጠጋጋል።",
+        "explanationOm": "V = 7.5425 ÷ 8.8 = 0.8571. Sababa 8.8 sig fig 2 qabuuf gara 0.86 cm³ tti siqama."
+      },
+      {
+        "questionId": "u2_q3",
+        "questionEn": "How many significant figures are in the measurement 0.0580 m³?",
+        "questionAm": "በ 0.0580 m³ ልኬት ውስጥ ስንት ጉልህ አሃዞች (Significant Figures) አሉ?",
+        "questionOm": "Safara 0.0580 m³ keessa lakkoofsi hiika qaban (sig fig) meeqatu jira?",
+        "optionsEn": ["2", "3", "4", "5"],
+        "optionsAm": ["2", "3", "4", "5"],
+        "optionsOm": ["2", "3", "4", "5"],
+        "correctOptionIndex": 1,
+        "explanationEn": "Leading zeros (0.0) do not count; 5, 8, and the trailing zero after the decimal count → 3 significant figures.",
+        "explanationAm": "ከፊት ያሉት ዜሮዎች አይቆጠሩም፤ 5፣ 8 እና የመጨረሻው 0 ስለሚቆጠሩ 3 ጉልህ አሃዝ አሉት።",
+        "explanationOm": "Zeeroon jalqabaa hin lakkaa'aman; 5, 8 fi zeeroon dhumaa lakkaa'amuun 3 ta'u."
+      },
+      {
+        "questionId": "u2_q4",
+        "questionEn": "What is the sum of 22.82 + 2.2457 rounded to the proper number of significant figures?",
+        "questionAm": "22.82 + 2.2457 ድምር በትክክለኛ የአስርዮሽ ቦታ ሲጠጋጋ ስንት ይሆናል?",
+        "questionOm": "Ida'amni 22.82 + 2.2457 bakka desimaalii sirriitti yoo siqamu meeqa?",
+        "optionsEn": ["25.0657", "25.066", "25.07", "25.1"],
+        "optionsAm": ["25.0657", "25.066", "25.07", "25.1"],
+        "optionsOm": ["25.0657", "25.066", "25.07", "25.1"],
+        "correctOptionIndex": 2,
+        "explanationEn": "In addition, keep the fewest decimal places: 22.82 has 2 decimal places, so 25.0657 rounds to 25.07.",
+        "explanationAm": "በመደመር ጊዜ ትንሹን የአስርዮሽ ቦታ እንከተላለን፤ 22.82 ሁለት ቦታ ስላለው 25.0657 ወደ 25.07 ይጠጋጋል።",
+        "explanationOm": "Ida'uu keessatti bakka desimaalii xiqqaa hordofna; 25.0657 gara 25.07 tti siqama."
+      },
+      {
+        "questionId": "u2_q5",
+        "questionEn": "Which safety rule is correct when diluting a concentrated acid in the laboratory?",
+        "questionAm": "በቤተ ሙከራ ውስጥ ጠንካራ አሲድን ስናቀላቅል ትክክለኛው የደህንነት ህግ የቱ ነው?",
+        "questionOm": "Laaboraatoorii keessatti asidii cimaa yeroo qal'isan seerri nageenyaa sirriin kami?",
+        "optionsEn": [
+          "Always pour water into acid quickly",
+          "Always pour acid slowly into water",
+          "Use mouth suction with a pipette",
+          "Heat flammable liquids over an open flame"
+        ],
+        "optionsAm": [
+          "ሁልጊዜ ውሃን በፍጥነት ወደ አሲድ ማፍሰስ",
+          "ሁልጊዜ አሲድን ቀስ ብሎ ወደ ውሃ ማፍሰስ",
+          "በአፍ ፒፔት መጠቀም",
+          "ተቀጣጣይ ፈሳሾችን በክፍት እሳት ማሞቅ"
+        ],
+        "optionsOm": [
+          "Bishaan gara asidiitti naquu",
+          "Yeroo hunda asidii suuta gara bishaaniitti naquu",
+          "Piippeetii afaaniin xuuxuu",
+          "Dhangala'oo gubatan ibidda banaa irra ho'isuu"
+        ],
+        "correctOptionIndex": 1,
+        "explanationEn": "Always pour acid into water so the heat generated is absorbed safely by the larger volume of water without spattering.",
+        "explanationAm": "ውሃ ወደ አሲድ መጨመር ድንገተኛ መረጨት ስለሚያስከትል ሁልጊዜ አሲድን ወደ ውሃ መጨመር አለብን።",
+        "explanationOm": "Yeroo hunda asidii gara bishaaniitti naquun faffaca'iinsa cimaa ni ittisa."
+      }
+    ]
+  },
+  {
+    "id": "g9_chem_u3",
+    "subject": "Chemistry",
+    "grade": 9,
+    "titleEn": "Unit 3: Structure of the Atom",
+    "titleAm": "ምዕራፍ 3፦ የአተም አወቃቀር",
+    "titleOm": "Boqonnaa 3: Caasaa Atamii",
+    "sections": [
+      {
+        "sectionId": "g9_c3_s1",
+        "headingEn": "3.1 Historical Development of Atomic Ideas",
+        "bodyEn": "Early Greek philosophers debated what matter is made of:\n• Empedocles (5th century BC) proposed four elements: earth, air, water, and fire. Plato and Aristotle adopted and expanded this idea, which persisted for over 2,000 years.\n• Leucippus and Democritus (460–370 BC) introduced 'atomos' (Greek for 'uncuttable' or indivisible). Their five points held that: (1) all matter consists of indivisible atoms, (2) a void exists between atoms, (3) atoms are solid, (4) homogeneous with no internal structure, and (5) differ in size, shape, and weight.\n\nBecause early Greek thinkers relied on logic without experimentation, their atomic idea was set aside until quantitative chemistry began with Lavoisier and Dalton.",
+        "explanationAm": "ጥንታዊ የግሪክ ፈላስፎች ስለ ቁስ መሠረት ተከራክረዋል፦ ኤምፔዶክለስና አሪስቶትል አራት ንጥረ ነገሮችን (አፈር፣ አየር፣ ውሃ፣ እሳት) ሲሉ፣ ሊዩሲፐስ እና ዴሞክሪተስ 'አተሞስ' (የማይቆረጥ/የማይከፈል) የሚለውን ሃሳብ አቀረቡ። ነገር ግን ሙከራ ስላልነበራቸው ሃሳባቸው ለረጅም ዘመን ተዘንግቶ ቆይቷል።",
+        "explanationOm": "Falaasitoonni Giriikii durii: Empedocles fi Aristotle wanti hundi elementoota afur (biyyee, qilleensa, bishaan, ibidda) irraa uumama jedhan. Leucippus fi Democritus immoo 'atomos' (kan hin qoodamne) jedhan; garuu yaalii malee waan tureef yeroo dheeraaf dagatame.",
+        "keyTakeawayEn": "Democritus named the indivisible particle 'atomos', but Greek ideas lacked experimental testing."
+      },
+      {
+        "sectionId": "g9_c3_s2",
+        "headingEn": "3.2 Fundamental Laws of Chemical Reactions",
+        "bodyEn": "Three experimental laws laid the foundation for modern atomic theory:\n\n1. Law of Conservation of Mass (Lavoisier, 1789): In a closed system, mass is neither created nor destroyed during a chemical reaction. Total mass of reactants = total mass of products.\n\n2. Law of Definite Proportions (Proust, 1799): Every chemical compound always contains its constituent elements in a fixed mass ratio (e.g., water H₂O is always 1:8 H:O by mass; CO₂ is always 3:8 C:O).\n\n3. Law of Multiple Proportions (Dalton): When two elements form more than one compound, the masses of one element combining with a fixed mass of the other are in small whole-number ratios (e.g., oxygen in CO vs. CO₂ per 1.00 g carbon is 1.33 g : 2.66 g = 1 : 2).",
+        "explanationAm": "ሦስት መሠረታዊ የኬሚካል ህጎች፦\n1. የክብደት መጠበቅ ህግ (ላቮዥየር)፡ በዝግ ስርዓት ውስጥ በኬሚካል ምላሽ ጊዜ ክብደት አይፈጠርም፣ አይጠፋምም (ተዋሃጆች = ውጤቶች)።\n2. የቋሚ ጥምርታ ህግ (ፕራውስት)፡ ማንኛውም ውህድ ሁልጊዜ ቋሚ የክብደት ጥምርታ አለው (ለምሳሌ፡ በውሃ H:O = 1:8)።\n3. የብዙ ጥምርታ ህግ (ዳልተን)፡ ሁለት ንጥረ ነገሮች ከአንድ በላይ ውህድ ሲፈጥሩ ጥምርታቸው በትናንሽ ሙሉ ቁጥሮች ይገለጻል (ለምሳሌ፡ CO እና CO₂ → 1:2)።",
+        "explanationOm": "Seerota bu'uuraa sadii:\n1. Seera Eegama Ulfaatinaa (Lavoisier): sirna cufamaa keessatti ulfaatinni hin uumamu hin badus.\n2. Seera Reeshoon Dhaabbataa (Proust): kompaawundiin hundi reeshoo ulfaatinaa dhaabbataa qaba (fkn: bishaan keessatti H:O = 1:8).\n3. Seera Reeshoo Baay'ee (Dalton): elementoonni lama yoo kompaawundii lama uuman reeshoon lakkoofsa guutuu xiqqaa ta'a (fkn: CO fi CO₂ → 1:2).",
+        "keyTakeawayEn": "Conservation of Mass, Definite Proportions, and Multiple Proportions proved matter reacts in fixed whole-number ratios."
+      },
+      {
+        "sectionId": "g9_c3_s3",
+        "headingEn": "3.3 Dalton's vs. Modern Atomic Theory",
+        "bodyEn": "In 1803–1808, John Dalton proposed the first scientific atomic theory:\n• Elements are made of tiny indivisible atoms.\n• Atoms cannot be created or destroyed.\n• All atoms of an element are identical in mass and size.\n• Atoms of different elements differ in mass and size.\n• Atoms combine in small whole numbers to form compounds.\n\nLater discoveries revealed drawbacks (subatomic particles, isotopes like Cl-35/Cl-37, isobars like Ar-40/Ca-40, and large organic molecules like C₁₂H₂₂O₁₁). The Modern Atomic Theory updates Dalton's postulates: atoms are divisible into protons, neutrons, and electrons; atoms of the same element share the same atomic number (Z) though they may differ in mass number (isotopes); and atoms are conserved during ordinary chemical reactions.",
+        "explanationAm": "ጆን ዳልተን (1808) የመጀመሪያውን ሳይንሳዊ የአተም ንድፈ ሃሳብ አቀረበ። ነገር ግን አተም የማይከፈል ነው፣ የአንድ ንጥረ ነገር አተሞች ሁሉ ተመሳሳይ ናቸው የሚሉት ሃሳቦች በኋላ በአይሶቶፖች (Cl-35 እና Cl-37) እና በንዑስ-አተማዊ ቅንጣቶች ግኝት ተሻሽለዋል። ዘመናዊው ንድፈ ሃሳብ የአንድ ንጥረ ነገር አተሞች ተመሳሳይ የአተም ቁጥር (Z) እንዳላቸው ነገር ግን በአይሶቶፕ ምክንያት ክብደታቸው ሊለያይ እንደሚችል ያረጋግጣል።",
+        "explanationOm": "John Dalton (1808) yaadiddama atamii saayinsawaa jalqabaa dhiyeesse. Haa ta'u malee yaadiddamni ammayyaa argannoowwan boodaa (ayisootooppota akka Cl-35/Cl-37, ayisoobaarota akka Ar-40/Ca-40, fi paartikiloota xixiqqoo) irratti hundaa'uun ni fooyya'e: atamoonni elementii tokkoo lakkoofsa atamii (Z) wal-fakkaataa qabu, garuu ulfaatinni adda ta'uu danda'a.",
+        "keyTakeawayEn": "Modern atomic theory refines Dalton by recognizing subatomic particles and isotopes."
+      },
+      {
+        "sectionId": "g9_c3_s4",
+        "headingEn": "3.4.1–3.4.2 Discovery of Proton & Electron",
+        "bodyEn": "• Proton (E. Goldstein, 1886): Using a perforated cathode discharge tube, Goldstein observed positive 'anode rays' (canal rays) moving opposite to cathode rays. With hydrogen gas, these rays had the highest e/m ratio and matched H⁺ ions—named protons by Rutherford.\n• Electron (J.J. Thomson, 1897): Using cathode ray tubes at low pressure and high voltage, Thomson proved cathode rays (1) travel in straight lines (cast shadows), (2) have mass and kinetic energy (spin a paddle wheel), (3) bend toward the positive plate in electric fields and deflect in magnetic fields (negatively charged), and (4) have the same properties regardless of gas or electrode. He measured charge-to-mass ratio e/m = 1.76 × 10⁸ C/g and proposed the 'Plum Pudding' (watermelon) model (1904).\n• Millikan's Oil Drop (1909): Determined electron charge e ≈ 1.60 × 10⁻¹⁹ C, yielding electron mass m = e ÷ (e/m) ≈ 9.11 × 10⁻³¹ kg.",
+        "explanationAm": "• ፕሮቶን (ጎልድስቴይን፣ 1886)፡ በቀዳዳ ካቶድ ቱቦ ውስጥ አዎንታዊ ቻርጅ ያላቸው 'አኖድ ጨረሮች' (Canal rays) መኖራቸውን አገኘ።\n• ኤሌክትሮን (ጄ.ጄ. ቶምሰን፣ 1897)፡ በካቶድ ሬይ ቱቦ አሉታዊ ቻርጅ ያላቸው ኤሌክትሮኖች በቀጥታ መስመር እንደሚጓዙ፣ ክብደት እንዳላቸው (ፓድል ዊል ማሽከርከር) እና ወደ ፖዘቲቭ ፕሌት እንደሚታጠፉ አረጋገጠ፤ የ'ፕላም ፑዲንግ' (ሐብሐብ) ሞዴልን አቀረበ።\n• ሚሊካን (1909)፡ የኤሌክትሮንን ቻርጅ እና ክብደት በዘይት ጠብታ ሙከራ ለካ።",
+        "explanationOm": "• Pirootoonii (Goldstein, 1886): tuuboo kaatoodii qaawwa qabuun xiyya pozaatiivii (anode/canal rays) argate.\n• Elekturoonii (J.J. Thomson, 1897): xiyyi kaatoodii sarara qajeelaan akka deemu, ulfaatina akka qabuu fi gara pilaatii pozaatiiviitti akka jal'atu mirkaneesse; moodeelii 'Plum Pudding' (habhabii) dhiyeesse.\n• Millikan (1909): yaalii cophni zayitaatiin chaarjii fi ulfaatina elekturoonii safare.",
+        "keyTakeawayEn": "Goldstein discovered canal/anode rays (protons), Thomson discovered electrons (1897), and Millikan measured electron charge."
+      },
+      {
+        "sectionId": "g9_c3_s5",
+        "headingEn": "3.4.3–3.4.4 Nucleus, Bohr Model & Neutron",
+        "bodyEn": "• Nucleus (Ernest Rutherford, 1911): Bombarding thin gold foil with α-particles, most passed straight through, a few deflected sharply, and ~1 in 10,000 bounced straight back. This proved atoms are mostly empty space with a tiny, dense, positively charged nucleus at the center (Planetary/Nuclear model).\n• Bohr Model (Niels Bohr, 1913): Fixed Rutherford's collapse issue by proposing electrons revolve in fixed, stable energy levels (stationary orbits: K, L, M, N) where E₁ < E₂ < E₃ < E₄. Electrons do not radiate energy while staying in an orbit.\n• Neutron (James Chadwick, 1932): Bombarded beryllium with α-particles and detected neutral particles with mass similar to protons that were undeflected by electric fields—completing the basic nuclear atom model.",
+        "explanationAm": "• ኒውክለስ (ራዘርፎርድ፣ 1911)፡ በቀጭን ወርቅ ላይ የአልፋ ቅንጣቶችን በመተኮስ አብዛኛው የአተም ክፍል ባዶ ቦታ እንደሆነ እና አዎንታዊ ቻርጁና ክብደቱ በመሃል በሚገኝ ትንሽ 'ኒውክለስ' ውስጥ እንደተከማቸ አረጋገጠ።\n• የቦር ሞዴል (1913)፡ ኤሌክትሮኖች በቋሚ የኃይል እርከኖች (K, L, M, N) እንደሚዞሩ እና በዚያው ምህዋር እስካሉ ኃይል እንደማያጡ ገለጸ።\n• ኒውትሮን (ቻድዊክ፣ 1932)፡ ቤሪሊየምን በአልፋ ቅንጣት በመምታት ቻርጅ የሌለው (ገለልተኛ) ኒውትሮንን አገኘ።",
+        "explanationOm": "• Niyukliyaas (Rutherford, 1911): paartikilii alfaa gara warqee haphiitti erguun, atamoonni baay'een iddoo duwwaa fi gidduutti niyukliyaasii xiqqaa jabaa pozaatiivii qabaachuu mirkaneesse.\n• Moodeelii Bohr (1913): elekturoononni sadarkaa anniisaa dhaabbataa (K, L, M, N) keessa akka naanna'an ibse.\n• Niyuutroonii (Chadwick, 1932): beeriliyeemii paartikilii alfaan rukutuun paartikilii chaarjii hin qabne argate.",
+        "keyTakeawayEn": "Rutherford discovered the nucleus, Bohr quantized electron orbits (K–N), and Chadwick discovered the neutron."
+      },
+      {
+        "sectionId": "g9_c3_s6",
+        "headingEn": "3.5.1–3.5.2 Subatomic Particles, Z & Mass Number A",
+        "bodyEn": "Fundamental particles of an atom:\n• Proton (p⁺): charge +1, mass 1.0073 amu (1.673 × 10⁻²⁷ kg), inside nucleus.\n• Neutron (n⁰): charge 0, mass 1.0087 amu (1.675 × 10⁻²⁷ kg), inside nucleus.\n• Electron (e⁻): charge −1, mass 0.000549 amu (9.11 × 10⁻³¹ kg), outside nucleus.\n\n• Atomic number (Z) = number of protons (= electrons in a neutral atom). Uniquely identifies each element.\n• Mass number (A) = protons + neutrons (total nucleons). Thus Neutrons (N) = A − Z.\n• Nuclear symbol: ᴬ_Z X (e.g., ¹²₆C has 6 protons, 6 electrons, 6 neutrons; ⁴⁰₁₉K has 19 protons, 19 electrons, 21 neutrons).",
+        "explanationAm": "የአተም ሦስት መሠረታዊ ቅንጣቶች፦\n• ፕሮቶን (p⁺)፡ ቻርጅ +1፣ በኒውክለስ ውስጥ።\n• ኒውትሮን (n⁰)፡ ቻርጅ 0፣ በኒውክለስ ውስጥ።\n• ኤሌክትሮን (e⁻)፡ ቻርጅ −1፣ ከኒውክለስ ውጭ (ክብደቱ ከፕሮቶን ~1/2000 ነው)።\n\n• የአተም ቁጥር (Z) = የፕሮቶን ብዛት (ንጥረ ነገሩን ይለያል)።\n• የማስ ቁጥር (A) = ፕሮቶን + ኒውትሮን (ስለዚህ N = A − Z)።",
+        "explanationOm": "Paartikiloota bu'uuraa atamii sadan:\n• Pirootoonii (p⁺): chaarjii +1, niyukliyaas keessa.\n• Niyuutroonii (n⁰): chaarjii 0, niyukliyaas keessa.\n• Elekturoonii (e⁻): chaarjii −1, niyukliyaas ala.\n\n• Lakkoofsa atamii (Z) = lakkoofsa pirootoonii.\n• Lakkoofsa ulfaatinaa (A) = pirootoonii + niyuutroonii (N = A − Z).",
+        "keyTakeawayEn": "Z equals the number of protons; mass number A = Z + N; nuclear symbol is written as ᴬ_Z X."
+      },
+      {
+        "sectionId": "g9_c3_s7",
+        "headingEn": "3.5.3 Isotopes & Average Atomic Mass",
+        "bodyEn": "Isotopes are atoms of the same element (same Z) with different numbers of neutrons (different A). Because proton/electron counts match, isotopes share nearly identical chemical properties.\n• Hydrogen isotopes: protium (¹₁H, 0 n⁰), deuterium (²₁H, 1 n⁰), tritium (³₁H, 2 n⁰).\n• Carbon isotopes: carbon-12 and carbon-13 are stable; carbon-14 is radioactive (a radioisotope).\n\n1 amu is defined as 1/12 the mass of one carbon-12 atom. Average atomic mass is the abundance-weighted mean:\nAverage Atomic Mass = (%₁ × mass₁)/100 + (%₂ × mass₂)/100 + ...\n\nExample (Boron): 20% B-10 (10 amu) + 80% B-11 (11 amu) = (20×10)/100 + (80×11)/100 = 2.0 + 8.8 = 10.8 amu.\nExample (Lithium): 7% Li-6 + 93% Li-7 = 0.42 + 6.51 = 6.93 amu.",
+        "explanationAm": "አይሶቶፖች ተመሳሳይ የፕሮቶን ብዛት (Z) ያላቸው ነገር ግን የተለያየ የኒውትሮን ብዛት (A) ያላቸው የአንድ ንጥረ ነገር አተሞች ናቸው። ለምሳሌ የሃይድሮጅን ሦስት አይሶቶፖች፦ ፕሮቲየም (0 n⁰)፣ ዲዩቴሪየም (1 n⁰) እና ትሪቲየም (2 n⁰)።\n\nአማካይ የአተም ክብደት = [(%₁ × ክብደት₁) ÷ 100] + [(%₂ × ክብደት₂) ÷ 100] + ... (ለምሳሌ፡ ቦሮን = 10.8 amu)።",
+        "explanationOm": "Ayisootoopponni atamoota elementii tokkoo kan lakkoofsa pirootoonii wal-fakkaataa (Z) garuu niyuutroonii adda addaa (A) qabanidha. Fakkeenya haayidiroojinii: protium (0 n⁰), deuterium (1 n⁰), tritium (2 n⁰).\n\nUlfaatina atamii giddu-galeessaa = [(%₁ × ulfaatina₁)/100] + [(%₂ × ulfaatina₂)/100] + ...",
+        "keyTakeawayEn": "Isotopes differ only in neutrons, which is why elements have fractional average atomic masses."
+      },
+      {
+        "sectionId": "g9_c3_s8",
+        "headingEn": "3.5.4–3.5.6 Energy Levels, Electron Configuration & Valence Electrons",
+        "bodyEn": "Electrons fill principal energy levels (shells K, L, M, N for n = 1, 2, 3, 4) starting from the lowest energy level closest to the nucleus (K < L < M < N). Each shell holds at most 2n² electrons:\n• K (n=1): 2   |   L (n=2): 8   |   M (n=3): 18   |   N (n=4): 32\n\nFor the first 20 elements, the outermost (valence) shell holds a maximum of 8 electrons:\n• Silicon (Z=14): 2, 8, 4 → 4 valence electrons.\n• Argon (Z=18): 2, 8, 8 → 8 valence electrons.\n• Calcium (Z=20): 2, 8, 8, 2 → 2 valence electrons.\n\nValence electrons occupy the outermost shell. They are furthest from the nucleus, easiest to remove, and determine an element's chemical reactivity and bonding behavior.",
+        "explanationAm": "ኤሌክትሮኖች ከዝቅተኛው የኃይል እርከን (K) ጀምረው ይሞላሉ። እያንዳንዱ እርከን ቢበዛ 2n² ኤሌክትሮን ይይዛል (K=2፣ L=8፣ M=18፣ N=32)።\n\nምሳሌዎች፦\n• ሲሊከን (Z=14): 2, 8, 4 (4 ቫሌንስ ኤሌክትሮን)\n• አርጎን (Z=18): 2, 8, 8 (8 ቫሌንስ ኤሌክትሮን)\n• ካልሲየም (Z=20): 2, 8, 8, 2 (2 ቫሌንስ ኤሌክትሮን)\n\nቫሌንስ ኤሌክትሮኖች በውጫዊው እርከን የሚገኙ ሲሆኑ የንጥረ ነገሩን ኬሚካላዊ ባህሪ ይወስናሉ።",
+        "explanationOm": "Elekturoononni qola anniisaa isa xiqqaa (K) irraa eegalanii guutamu. Qolli tokko yoo baay'ate 2n² qabata (K=2, L=8, M=18, N=32).\n\nFakkeenya:\n• Siiliiken (Z=14): 2, 8, 4 (elekturoonii vaalensii 4)\n• Argoni (Z=18): 2, 8, 8 (elekturoonii vaalensii 8)\n• Kaalsiyem (Z=20): 2, 8, 8, 2 (elekturoonii vaalensii 2)\n\nElekturoononni vaalensii amala keemikaalaa fi wal-nyaatinsa elementii murteessu.",
+        "keyTakeawayEn": "Shells hold up to 2n² electrons; outermost valence electrons govern how an element reacts chemically."
+      }
+    ],
+    "glossary": [
+      {
+        "termEn": "Atom",
+        "termAm": "አተም",
+        "termOm": "Atamii",
+        "definitionEn": "The smallest particle of an element that takes part in chemical reactions.",
+        "definitionAm": "በኬሚካል ምላሽ ውስጥ የሚሳተፍ የንጥረ ነገር ትንሹ ቅንጣት።",
+        "definitionOm": "Partikilii elementii isa xiqqaa kan wal-nyaatinsa keemikaalaa keessatti hirmaatu."
+      },
+      {
+        "termEn": "Law of Conservation of Mass",
+        "termAm": "የክብደት መጠበቅ ህግ",
+        "termOm": "Seera Eegama Ulfaatinaa",
+        "definitionEn": "Mass is neither created nor destroyed in a closed chemical reaction.",
+        "definitionAm": "በዝግ ስርዓት በሚካሄድ ኬሚካል ምላሽ ክብደት አይፈጠርም ወይም አይጠፋም።",
+        "definitionOm": "Sirna cufamaa keessatti ulfaatinni hin uumamu hin badus."
+      },
+      {
         "termEn": "Proton",
         "termAm": "ፕሮቶን",
         "termOm": "Pirootoonii",
-        "definitionEn": "Positively charged subatomic particle inside the nucleus.",
-        "definitionAm": "በኒውክለስ ውስጥ የሚገኝ ፖዘቲቭ ቻርጅ ያለው ቅንጣት።",
-        "definitionOm": "Partikilii chaarjii pozaatiivii qabu kan niyukliyaas keessatti argamu."
+        "definitionEn": "Positively charged (+1) subatomic particle located inside the nucleus (~1.0073 amu).",
+        "definitionAm": "በኒውክለስ ውስጥ የሚገኝ አዎንታዊ (+1) ቻርጅ ያለው ቅንጣት።",
+        "definitionOm": "Partikilii chaarjii +1 qabu kan niyukliyaas keessatti argamu."
+      },
+      {
+        "termEn": "Neutron",
+        "termAm": "ኒውትሮን",
+        "termOm": "Niyuutroonii",
+        "definitionEn": "Neutral (0 charge) subatomic particle inside the nucleus (~1.0087 amu).",
+        "definitionAm": "በኒውክለስ ውስጥ የሚገኝ ቻርጅ የሌለው (ገለልተኛ) ቅንጣት።",
+        "definitionOm": "Partikilii chaarjii hin qabne kan niyukliyaas keessatti argamu."
       },
       {
         "termEn": "Electron",
         "termAm": "ኤሌክትሮን",
         "termOm": "Elekturoonii",
-        "definitionEn": "Negatively charged subatomic particle orbiting the nucleus.",
-        "definitionAm": "በኒውክለስ ዙሪያ የሚዞር ነጋቲቭ ቻርጅ ያለው ቅንጣት።",
-        "definitionOm": "Partikilii chaarjii negaatiivii qabu kan niyukliyaas naanna'u."
+        "definitionEn": "Negatively charged (−1) particle orbiting outside the nucleus (~1/2000 amu).",
+        "definitionAm": "በኒውክለስ ዙሪያ የሚዞር አሉታዊ (−1) ቻርጅ ያለው በጣም ትንሽ ቅንጣት።",
+        "definitionOm": "Partikilii chaarjii −1 qabu kan niyukliyaas ala naanna'u."
+      },
+      {
+        "termEn": "Nucleus",
+        "termAm": "ኒውክለስ",
+        "termOm": "Niyukliyaasii",
+        "definitionEn": "Tiny, dense, positively charged center of an atom containing protons and neutrons.",
+        "definitionAm": "ፕሮቶኖች እና ኒውትሮኖች የሚገኙበት የአተም ጥቅጥቅ ያለ መሃከለኛ ክፍል።",
+        "definitionOm": "Giddu-galeessa atamii isa xiqqaa jabaa kan pirootoonii fi niyuutroonii qabatu."
+      },
+      {
+        "termEn": "Atomic Number (Z)",
+        "termAm": "የአተም ቁጥር (Z)",
+        "termOm": "Lakkoofsa Atamii (Z)",
+        "definitionEn": "The number of protons in an atom's nucleus; uniquely identifies the element.",
+        "definitionAm": "በአተም ኒውክለስ ውስጥ ያለው የፕሮቶን ብዛት፤ ንጥረ ነገሩን ይለያል።",
+        "definitionOm": "Lakkoofsa pirootoonii niyukliyaas keessaa; elementicha addaan baasa."
+      },
+      {
+        "termEn": "Mass Number (A)",
+        "termAm": "የማስ ቁጥር (A)",
+        "termOm": "Lakkoofsa Ulfaatinaa (A)",
+        "definitionEn": "Total number of protons and neutrons (nucleons) in the nucleus (A = Z + N).",
+        "definitionAm": "በኒውክለስ ውስጥ ያሉ የፕሮቶኖች እና ኒውትሮኖች ድምር (A = Z + N)።",
+        "definitionOm": "Ida'ama pirootoonii fi niyuutroonii niyukliyaas keessaa (A = Z + N)."
+      },
+      {
+        "termEn": "Isotope",
+        "termAm": "አይሶቶፕ",
+        "termOm": "Ayisootooppii",
+        "definitionEn": "Atoms of the same element with equal protons (Z) but different neutrons (A).",
+        "definitionAm": "ተመሳሳይ የፕሮቶን ብዛት ነገር ግን የተለያየ የኒውትሮን ብዛት ያላቸው አተሞች።",
+        "definitionOm": "Atamoota elementii tokkoo kan pirootoonii wal-qixaa fi niyuutroonii garaagaraa qaban."
+      },
+      {
+        "termEn": "Radioisotope",
+        "termAm": "ሬዲዮአይሶቶፕ",
+        "termOm": "Raadiyoo-ayisootooppii",
+        "definitionEn": "An unstable isotope whose nucleus decays and emits radiation (e.g., carbon-14).",
+        "definitionAm": "ያልተረጋጋ ኒውክለስ ያለው እና ጨረር የሚለቅ አይሶቶፕ (ለምሳሌ፡ ካርቦን-14)።",
+        "definitionOm": "Ayisootooppii niyukliyaasii tasgabbaa'aa hin taane qabuu fi raadiyeeshinii baasu."
+      },
+      {
+        "termEn": "Electronic Configuration",
+        "termAm": "የኤሌክትሮን አደራደር",
+        "termOm": "Qindoomina Elekturoonii",
+        "definitionEn": "The systematic distribution of electrons across an atom's main energy shells (K, L, M, N).",
+        "definitionAm": "ኤሌክትሮኖች በአተም የኃይል እርከኖች (K, L, M, N) ላይ የሚደረደሩበት ሥርዓት።",
+        "definitionOm": "Haala elekturoononni qola anniisaa atamii (K, L, M, N) keessa taa'an."
+      },
+      {
+        "termEn": "Valence Electrons",
+        "termAm": "ቫሌንስ ኤሌክትሮኖች",
+        "termOm": "Elekturoonota Vaalensii",
+        "definitionEn": "Electrons occupying the outermost shell of an atom, determining chemical reactivity.",
+        "definitionAm": "በአተም ውጫዊ እርከን ላይ የሚገኙና ኬሚካላዊ ባህሪውን የሚወስኑ ኤሌክትሮኖች።",
+        "definitionOm": "Elekturoonota qola alaa keessatti argaman kan amala keemikaalaa murteessan."
+      }
+    ],
+    "quizzes": [
+      {
+        "questionId": "u3_q1",
+        "questionEn": "Rutherford's gold-foil experiment (about 1 in 10,000 α-particles bouncing back) led to the conclusion that:",
+        "questionAm": "የራዘርፎርድ የወርቅ ፎይል ሙከራ (1/10,000 አልፋ ቅንጣቶች መመለሳቸው) ምንን አረጋገጠ?",
+        "questionOm": "Yaaliin warqee Rutherford (paartikilii alfaa 10,000 keessaa 1 deebi'uu) maal mirkaneesse?",
+        "optionsEn": [
+          "Electrons sit inside a uniform jelly of positive charge",
+          "Positive charge and most mass are concentrated in a tiny central nucleus",
+          "Atoms contain no empty space",
+          "Neutrons orbit outside the nucleus"
+        ],
+        "optionsAm": [
+          "ኤሌክትሮኖች በወጥ ፖዘቲቭ ጄሊ ውስጥ ይገኛሉ",
+          "አዎንታዊ ቻርጁና አብዛኛው ክብደት በመሃል በሚገኝ ትንሽ ኒውክለስ ውስጥ ነው",
+          "አተም ውስጥ ምንም ባዶ ቦታ የለም",
+          "ኒውትሮኖች ከኒውክለስ ውጭ ይዞራሉ"
+        ],
+        "optionsOm": [
+          "Elekturoononni jeelii pozaatiivii keessa jiru",
+          "Chaarjiin pozaatiivii fi ulfaatinni baay'een niyukliyaasii xiqqaa gidduu jiru",
+          "Atamiin iddoo duwwaa hin qabu",
+          "Niyuutroonoonni alaan naanna'u"
+        ],
+        "correctOptionIndex": 1,
+        "explanationEn": "Most α-particles passed straight through (empty space), while rare sharp rebounds revealed a small, dense, positive nucleus.",
+        "explanationAm": "አብዛኞቹ ማለፋቸው ባዶ ቦታ መኖሩን፣ ጥቂቶች መመለሳቸው ደግሞ ትንሽ ጥቅጥቅ ያለ ፖዘቲቭ ኒውክለስ መኖሩን አሳየ።",
+        "explanationOm": "Baay'een darbuun iddoo duwwaa, muraasni deebi'uun immoo niyukliyaasii xiqqaa jabaa pozaatiivii argisiise."
+      },
+      {
+        "questionId": "u3_q2",
+        "questionEn": "Which experiment led to the discovery of protons (canal rays)?",
+        "questionAm": "የፕሮቶን (ካናል ሬይስ) ግኝት እንዲደረግ ያስቻለው ሙከራ የቱ ነው?",
+        "questionOm": "Yaaliin argannoo pirootoonii (canal rays) fide kami?",
+        "optionsEn": ["Oil-drop experiment", "Canal ray (perforated cathode) experiment", "Beryllium α-bombardment", "Gold-foil scattering"],
+        "optionsAm": ["የዘይት ጠብታ ሙከራ", "የካናል ሬይ (ቀዳዳ ካቶድ) ሙከራ", "ቤሪሊየም አልፋ-ግጭት", "የወርቅ ፎይል ሙከራ"],
+        "optionsOm": ["Yaalii copha zayitaa", "Yaalii canal ray (kaatoodii qaawwa qabu)", "Beeriliyeemii alfaan rukutuu", "Yaalii warqee"],
+        "correctOptionIndex": 1,
+        "explanationEn": "Goldstein's perforated-cathode discharge tube revealed positive anode/canal rays, later identified as protons.",
+        "explanationAm": "ጎልድስቴይን በቀዳዳ ካቶድ ቱቦ ያገኛቸው አኖድ/ካናል ጨረሮች ለፕሮቶን ግኝት መሠረት ሆኑ።",
+        "explanationOm": "Yaaliin Goldstein tuuboo kaatoodii qaawwa qabuun xiyya pozaatiivii (pirootoonii) argate."
+      },
+      {
+        "questionId": "u3_q3",
+        "questionEn": "Why do many elements have fractional average atomic masses (like chlorine = 35.5 amu or boron = 10.8 amu)?",
+        "questionAm": "ብዙ ንጥረ ነገሮች ክፍልፋይ አማካይ የአተም ክብደት (ለምሳሌ፡ ቦሮን 10.8 amu) ያላቸው ለምንድን ነው?",
+        "questionOm": "Elementoonni hedduun ulfaatina atamii giddu-galeessaa kukkutaa (fkn: 10.8 amu) maaliif qabu?",
+        "optionsEn": [
+          "The existence of isotopes with different abundances",
+          "The mass of electrons",
+          "Chemical bonding with air",
+          "Variable proton numbers in the same element"
+        ],
+        "optionsAm": [
+          "የተለያየ መጠን ያላቸው አይሶቶፖች መኖር",
+          "የኤሌክትሮኖች ክብደት",
+          "ከአየር ጋር ኬሚካላዊ ትስስር",
+          "የፕሮቶን ቁጥር መለዋወጥ"
+        ],
+        "optionsOm": [
+          "Jiraachuu ayisootooppota baay'ina adda addaa qabanii",
+          "Ulfaatina elekturoonotaa",
+          "Hidhoo keemikaalaa qilleensa waliin",
+          "Jijjiirama lakkoofsa pirootoonii"
+        ],
+        "correctOptionIndex": 0,
+        "explanationEn": "Naturally occurring elements are mixtures of isotopes weighted by their relative abundance.",
+        "explanationAm": "ተፈጥሯዊ ንጥረ ነገሮች የተለያየ መጠን ያላቸው አይሶቶፖች ድብልቅ በመሆናቸው አማካዩ ክፍልፋይ ይሆናል።",
+        "explanationOm": "Elementoonni uumamaan makaa ayisootooppotaa waan ta'aniif giddu-galeessi isaanii kukkutaa ta'a."
+      },
+      {
+        "questionId": "u3_q4",
+        "questionEn": "An element has two isotopes of mass 16 (75%) and mass 18 (25%). What is its average atomic mass?",
+        "questionAm": "አንድ ንጥረ ነገር ሁለት አይሶቶፖች አሉት፦ 16 (75%) እና 18 (25%)። አማካይ የአተም ክብደቱ ስንት ነው?",
+        "questionOm": "Elementiin tokko ayisootooppii lama qaba: 16 (75%) fi 18 (25%). Ulfaatinni giddu-galeessaa meeqa?",
+        "optionsEn": ["16.2 amu", "16.5 amu", "17.0 amu", "17.5 amu"],
+        "optionsAm": ["16.2 amu", "16.5 amu", "17.0 amu", "17.5 amu"],
+        "optionsOm": ["16.2 amu", "16.5 amu", "17.0 amu", "17.5 amu"],
+        "correctOptionIndex": 1,
+        "explanationEn": "(16 × 0.75) + (18 × 0.25) = 12.0 + 4.5 = 16.5 amu.",
+        "explanationAm": "(16 × 0.75) + (18 × 0.25) = 12.0 + 4.5 = 16.5 amu።",
+        "explanationOm": "(16 × 0.75) + (18 × 0.25) = 12.0 + 4.5 = 16.5 amu."
+      },
+      {
+        "questionId": "u3_q5",
+        "questionEn": "What is the correct main-shell electronic configuration of calcium (Z = 20)?",
+        "questionAm": "የካልሲየም (Z = 20) ትክክለኛ የኤሌክትሮን አደራደር (K, L, M, N) የቱ ነው?",
+        "questionOm": "Qindoominni elekturoonii kaalsiyemii (Z = 20) sirriin kami?",
+        "optionsEn": ["2, 8, 10", "2, 8, 8, 2", "2, 10, 8", "2, 8, 6, 4"],
+        "optionsAm": ["2, 8, 10", "2, 8, 8, 2", "2, 10, 8", "2, 8, 6, 4"],
+        "optionsOm": ["2, 8, 10", "2, 8, 8, 2", "2, 10, 8", "2, 8, 6, 4"],
+        "correctOptionIndex": 1,
+        "explanationEn": "Since the valence shell cannot exceed 8 electrons for the first 20 elements, Ca (20 e⁻) arranges as 2, 8, 8, 2.",
+        "explanationAm": "ውጫዊው እርከን ከ8 በላይ ስለማይይዝ ካልሲየም (20) እንደ 2, 8, 8, 2 ይደረደራል።",
+        "explanationOm": "Qolli alaa 8 caaluu waan hin dandeenyeef kaalsiyemiin (20) akka 2, 8, 8, 2 tti qindaa'a."
+      },
+      {
+        "questionId": "u3_q6",
+        "questionEn": "Which scientist discovered the neutron in 1932 by bombarding beryllium with α-particles?",
+        "questionAm": "በ1932 ቤሪሊየምን በአልፋ ቅንጣት በመምታት ኒውትሮንን ያገኘው ሳይንቲስት ማን ነው?",
+        "questionOm": "Saayintistiin bara 1932 beeriliyeemii paartikilii alfaan rukutuun niyuutroonii argate eenyu?",
+        "optionsEn": ["J.J. Thomson", "Niels Bohr", "James Chadwick", "Robert Millikan"],
+        "optionsAm": ["ጄ.ጄ. ቶምሰን", "ኒልስ ቦር", "ጄምስ ቻድዊክ", "ሮበርት ሚሊካን"],
+        "optionsOm": ["J.J. Thomson", "Niels Bohr", "James Chadwick", "Robert Millikan"],
+        "correctOptionIndex": 2,
+        "explanationEn": "James Chadwick detected uncharged (neutral) particles emitted from beryllium bombarded with α-particles and named them neutrons.",
+        "explanationAm": "ጄምስ ቻድዊክ በኤሌክትሪክ መስክ የማይታጠፉ ገለልተኛ ቅንጣቶችን በማግኘት ኒውትሮን ብሎ ሰየማቸው።",
+        "explanationOm": "James Chadwick paartikiloota chaarjii hin qabne argachuun niyuutroonii jedhee moggaase."
       }
     ]
   }

@@ -1,21 +1,28 @@
 package com.ethiostem.bridge.ui
 
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.automirrored.filled.MenuBook
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.CameraAlt
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Science
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.CameraAlt
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Science
+import androidx.compose.material.icons.rounded.School
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -23,306 +30,349 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.ethiostem.bridge.data.OfflineStemRepository
+import com.ethiostem.bridge.data.db.EthioStemDbHelper
 import com.ethiostem.bridge.ui.theme.*
+import com.ethiostem.bridge.util.UserSessionManager
+import kotlin.math.PI
+import kotlin.math.cos
 import kotlin.math.min
+import kotlin.math.sin
 
 @Composable
 fun DashboardScreen(
     onNavigateToTab: (Int) -> Unit,
+    onOpenSubject: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    val dbHelper = remember { EthioStemDbHelper.getInstance(context) }
+    val currentUser = remember { UserSessionManager.getCurrentUser(context) }
     val allChapters = remember { OfflineStemRepository.loadFromAssets(context) }
+    val bookmarks by dbHelper.bookmarksFlow.collectAsState(initial = emptyList())
+
     val totalChapters = allChapters.size
     val totalGlossaryTerms = remember(allChapters) { allChapters.sumOf { it.glossary.size } }
+
+    val subjectCounts = remember(allChapters) {
+        mapOf(
+            "Physics" to allChapters.count { it.subject.equals("Physics", ignoreCase = true) },
+            "Chemistry" to allChapters.count { it.subject.equals("Chemistry", ignoreCase = true) },
+            "Biology" to allChapters.count { it.subject.equals("Biology", ignoreCase = true) },
+            "Mathematics" to allChapters.count { it.subject.equals("Mathematics", ignoreCase = true) }
+        )
+    }
+
+    val continueChapter = remember(allChapters, bookmarks, currentUser) {
+        val bookmarkedId = bookmarks.firstOrNull()?.chapterId
+        allChapters.find { it.id == bookmarkedId }
+            ?: allChapters.firstOrNull { it.grade == (currentUser?.grade ?: 9) }
+            ?: allChapters.firstOrNull()
+    }
+
+    val firstName = currentUser?.name?.substringBefore(" ")?.takeIf { it.isNotBlank() }
 
     Column(
         modifier = modifier
             .fillMaxSize()
             .background(WarmIvoryBackground)
-            .padding(horizontal = 20.dp)
-            .verticalScroll(rememberScrollState()),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 20.dp),
+        verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(6.dp))
 
-        // 1. Header Row: Brand mark + "EthioSTEM Bridge" at left, mint "Offline" chip at right
+        // 1. Header Row
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Surface(
-                    color = VioletPrimary,
-                    shape = RoundedCornerShape(10.dp),
-                    modifier = Modifier.size(38.dp)
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .size(42.dp)
+                        .clip(RoundedCornerShape(13.dp))
+                        .background(
+                            Brush.linearGradient(
+                                listOf(DeepPlumHero, VioletPrimary)
+                            )
+                        )
                 ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        Text("🇪🇹", style = MaterialTheme.typography.titleMedium)
-                    }
+                    Icon(
+                        imageVector = Icons.Rounded.School,
+                        contentDescription = null,
+                        tint = CoralHighlight,
+                        modifier = Modifier.size(22.dp)
+                    )
                 }
-                Spacer(modifier = Modifier.width(10.dp))
+                Spacer(modifier = Modifier.width(12.dp))
                 Column {
                     Text(
-                        text = "EthioSTEM Bridge",
+                        text = if (firstName != null) "Selam, $firstName" else "EthioSTEM Bridge",
                         style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = DarkPlumText
+                        fontWeight = FontWeight.ExtraBold,
+                        color = DarkPlumText,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        text = "National STEM Curriculum",
-                        style = MaterialTheme.typography.labelSmall,
+                        text = if (currentUser != null) "Grade ${currentUser.grade} • National Curriculum" else "National STEM Curriculum",
+                        style = MaterialTheme.typography.labelMedium,
                         color = MutedPlumGray
                     )
                 }
             }
 
-            // Mint "Offline" Chip at right
-            Surface(
-                color = MintSurface,
-                shape = RoundedCornerShape(20.dp)
-            ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(8.dp)
-                            .clip(CircleShape)
-                            .background(MintText)
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(
-                        text = "Offline",
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MintText
-                    )
-                }
-            }
+            StatusPill(
+                text = "Offline",
+                containerColor = MintSurface,
+                contentColor = MintText,
+                borderColor = MintBorder,
+                leadingDot = true
+            )
         }
 
-        // 2. Deep-plum hero card with "Ready to explore STEM?" and Atom illustration
-        Card(
-            colors = CardDefaults.cardColors(containerColor = DeepPlumHero),
-            shape = RoundedCornerShape(22.dp),
-            modifier = Modifier.fillMaxWidth()
-        ) {
+        // 2. Hero Gradient Card with animated Atom Illustration
+        HeroGradientCard(contentPadding = PaddingValues(20.dp)) {
             Row(
-                modifier = Modifier
-                    .padding(20.dp)
-                    .fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Surface(
-                        color = CoralHighlight.copy(alpha = 0.2f),
-                        shape = RoundedCornerShape(8.dp)
-                    ) {
-                        Text(
-                            text = "BILINGUAL LEARNING",
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = CoralHighlight,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                        )
-                    }
-                    Spacer(modifier = Modifier.height(10.dp))
+                    StatusPill(
+                        text = "BILINGUAL LEARNING",
+                        containerColor = CoralHighlight.copy(alpha = 0.2f),
+                        contentColor = CoralHighlight
+                    )
+                    Spacer(modifier = Modifier.height(12.dp))
                     Text(
                         text = "Ready to explore STEM?",
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.ExtraBold,
                         color = Color.White
                     )
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = "Grade 9–12 physics, chemistry, biology & math with instant explanations.",
+                        text = "Master physics, chemistry, biology & math in English, አማርኛ, and Afaan Oromo.",
                         style = MaterialTheme.typography.bodySmall,
-                        color = Color.White.copy(alpha = 0.85f)
+                        color = Color.White.copy(alpha = 0.84f)
                     )
-                    Spacer(modifier = Modifier.height(14.dp))
+                    Spacer(modifier = Modifier.height(16.dp))
                     Button(
                         onClick = { onNavigateToTab(1) },
-                        colors = ButtonDefaults.buttonColors(containerColor = VioletPrimary, contentColor = Color.White),
-                        shape = RoundedCornerShape(12.dp)
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = CoralHighlight,
+                            contentColor = DarkPlumText
+                        ),
+                        shape = RoundedCornerShape(12.dp),
+                        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
+                        modifier = Modifier.height(42.dp)
                     ) {
-                        Text("Start learning", fontWeight = FontWeight.Bold)
+                        Text(
+                            text = "Start learning",
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold
+                        )
                         Spacer(modifier = Modifier.width(6.dp))
-                        Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp)
+                        )
                     }
                 }
-                Spacer(modifier = Modifier.width(12.dp))
-                // Atom illustration on the right
-                AtomIllustration(
-                    modifier = Modifier
-                        .size(90.dp)
+                Spacer(modifier = Modifier.width(10.dp))
+                AtomIllustration(modifier = Modifier.size(96.dp))
+            }
+        }
+
+        // 3. Quick Start Actions
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            SectionHeader(title = "Quick Start")
+
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                QuickStartCard(
+                    title = "Scan page",
+                    subtitle = "OCR & AI",
+                    icon = Icons.Rounded.CameraAlt,
+                    iconTint = VioletPrimary,
+                    badgeBg = LavenderSelected,
+                    modifier = Modifier.weight(1f),
+                    onClick = { onNavigateToTab(3) }
+                )
+                QuickStartCard(
+                    title = "Virtual labs",
+                    subtitle = "3 sims",
+                    icon = Icons.Rounded.Science,
+                    iconTint = MintText,
+                    badgeBg = MintSurface,
+                    modifier = Modifier.weight(1f),
+                    onClick = { onNavigateToTab(2) }
+                )
+                QuickStartCard(
+                    title = "Ask tutor",
+                    subtitle = "Bilingual",
+                    icon = Icons.Rounded.AutoAwesome,
+                    iconTint = PeachText,
+                    badgeBg = PeachSurface,
+                    modifier = Modifier.weight(1f),
+                    onClick = { onNavigateToTab(3) }
                 )
             }
         }
 
-        // 3. Three equal Quick start cards (Scan page, Virtual labs, Ask AI)
-        Text(
-            text = "Quick Start",
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
-            color = DarkPlumText
-        )
+        // 4. Continue Reading Card (uses real bookmark or user-grade chapter)
+        if (continueChapter != null) {
+            val style = subjectStyleFor(continueChapter.subject)
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                SectionHeader(
+                    title = if (bookmarks.any { it.chapterId == continueChapter.id }) "Bookmarked Unit" else "Recommended Next",
+                    actionLabel = "Browse all",
+                    onActionClick = { onNavigateToTab(1) }
+                )
 
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            QuickStartCard(
-                title = "Scan page",
-                icon = Icons.Default.CameraAlt,
-                iconColor = VioletPrimary,
-                modifier = Modifier.weight(1f),
-                onClick = { onNavigateToTab(3) } // AI & Scanner tab
-            )
-
-            QuickStartCard(
-                title = "Virtual labs",
-                icon = Icons.Default.Science,
-                iconColor = MintText,
-                modifier = Modifier.weight(1f),
-                onClick = { onNavigateToTab(2) } // Labs tab
-            )
-
-            QuickStartCard(
-                title = "Ask AI",
-                icon = Icons.Default.AutoAwesome,
-                iconColor = PeachText,
-                modifier = Modifier.weight(1f),
-                onClick = { onNavigateToTab(3) } // AI tab
-            )
-        }
-
-        // 4. Continue reading card
-        Text(
-            text = "Continue Reading",
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
-            color = DarkPlumText
-        )
-
-        Surface(
-            color = StandardCardWhite,
-            shape = RoundedCornerShape(16.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .border(1.dp, SubtleBorder, RoundedCornerShape(16.dp))
-        ) {
-            Row(
-                modifier = Modifier
-                    .padding(16.dp)
-                    .fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
-                    Surface(
-                        color = LavenderSelected,
-                        shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.size(44.dp)
+                InteractiveCard(
+                    onClick = { onOpenSubject(continueChapter.subject) },
+                    cornerRadius = 18.dp,
+                    contentPadding = PaddingValues(16.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Icon(Icons.AutoMirrored.Filled.MenuBook, contentDescription = null, tint = VioletPrimary)
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            IconBadge(
+                                icon = style.icon,
+                                tint = style.accent,
+                                backgroundColor = style.surface,
+                                size = 48.dp,
+                                iconSize = 24.dp,
+                                cornerRadius = 14.dp
+                            )
+                            Spacer(modifier = Modifier.width(14.dp))
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = "Grade ${continueChapter.grade} • ${continueChapter.subject}",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = style.accent,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                Spacer(modifier = Modifier.height(2.dp))
+                                Text(
+                                    text = continueChapter.titleEn,
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = DarkPlumText,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                                Spacer(modifier = Modifier.height(4.dp))
+                                Text(
+                                    text = "${continueChapter.sections.size} lessons • ${continueChapter.glossary.size} key terms",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MutedPlumGray
+                                )
+                            }
+                        }
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier = Modifier
+                                .size(38.dp)
+                                .clip(CircleShape)
+                                .background(LavenderSelected)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.PlayArrow,
+                                contentDescription = "Open lesson",
+                                tint = VioletPrimary,
+                                modifier = Modifier.size(22.dp)
+                            )
                         }
                     }
-                    Spacer(modifier = Modifier.width(12.dp))
-                    Column {
-                        Text(
-                            text = "Grade 9 Physics",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MutedPlumGray
-                        )
-                        Text(
-                            text = "Current Electricity & Ohm's Law",
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = DarkPlumText
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        LinearProgressIndicator(
-                            progress = { 0.65f },
-                            color = VioletPrimary,
-                            trackColor = SubtleBorder,
-                            modifier = Modifier
-                                .width(120.dp)
-                                .height(4.dp)
-                                .clip(RoundedCornerShape(2.dp))
-                        )
-                    }
-                }
-                IconButton(
-                    onClick = { onNavigateToTab(1) },
-                    modifier = Modifier
-                        .clip(CircleShape)
-                        .background(LavenderSelected)
-                ) {
-                    Icon(Icons.Default.PlayArrow, contentDescription = "Resume", tint = VioletPrimary)
                 }
             }
         }
 
-        // 5. Two-by-two subject grid
-        Text(
-            text = "STEM Subjects",
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
-            color = DarkPlumText
-        )
-
-        val subjects = listOf(
-            SubjectGridItem("Physics", "⚛️", "4 Units", VioletPrimary, LavenderSelected),
-            SubjectGridItem("Chemistry", "🧪", "3 Units", PeachText, PeachSurface),
-            SubjectGridItem("Biology", "🧬", "3 Units", MintText, MintSurface),
-            SubjectGridItem("Mathematics", "📐", "2 Units", DarkPlumText, WarmIvoryBackground)
-        )
-
+        // 5. Two-by-two Subject Grid (with live chapter counts!)
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                SubjectCard(item = subjects[0], modifier = Modifier.weight(1f), onClick = { onNavigateToTab(1) })
-                SubjectCard(item = subjects[1], modifier = Modifier.weight(1f), onClick = { onNavigateToTab(1) })
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                SubjectCard(item = subjects[2], modifier = Modifier.weight(1f), onClick = { onNavigateToTab(1) })
-                SubjectCard(item = subjects[3], modifier = Modifier.weight(1f), onClick = { onNavigateToTab(1) })
+            SectionHeader(title = "STEM Subjects")
+
+            val subjects = listOf("Physics", "Chemistry", "Biology", "Mathematics")
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    SubjectCard(
+                        subject = subjects[0],
+                        unitCount = subjectCounts[subjects[0]] ?: 0,
+                        modifier = Modifier.weight(1f),
+                        onClick = { onOpenSubject(subjects[0]) }
+                    )
+                    SubjectCard(
+                        subject = subjects[1],
+                        unitCount = subjectCounts[subjects[1]] ?: 0,
+                        modifier = Modifier.weight(1f),
+                        onClick = { onOpenSubject(subjects[1]) }
+                    )
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    SubjectCard(
+                        subject = subjects[2],
+                        unitCount = subjectCounts[subjects[2]] ?: 0,
+                        modifier = Modifier.weight(1f),
+                        onClick = { onOpenSubject(subjects[2]) }
+                    )
+                    SubjectCard(
+                        subject = subjects[3],
+                        unitCount = subjectCounts[subjects[3]] ?: 0,
+                        modifier = Modifier.weight(1f),
+                        onClick = { onOpenSubject(subjects[3]) }
+                    )
+                }
             }
         }
 
-        // 6. Slim Offline index strip
+        // 6. Offline Library Index Strip
         Surface(
             color = MintSurface,
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(16.dp),
+            border = BorderStroke(1.dp, MintBorder),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(bottom = 24.dp)
+                .padding(bottom = 22.dp)
         ) {
             Row(
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-                verticalAlignment = Alignment.CenterVertically
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 13.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Default.CheckCircle,
+                    imageVector = Icons.Rounded.CheckCircle,
                     contentDescription = null,
                     tint = MintText,
-                    modifier = Modifier.size(20.dp)
+                    modifier = Modifier.size(19.dp)
                 )
-                Spacer(modifier = Modifier.width(10.dp))
                 Text(
-                    text = "Offline Index: $totalChapters Course Units • $totalGlossaryTerms Bilingual Terms",
+                    text = "Offline library ready: $totalChapters units • $totalGlossaryTerms bilingual terms",
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = FontWeight.SemiBold,
                     color = MintText
@@ -335,91 +385,94 @@ fun DashboardScreen(
 @Composable
 private fun QuickStartCard(
     title: String,
+    subtitle: String,
     icon: ImageVector,
-    iconColor: Color,
+    iconTint: Color,
+    badgeBg: Color,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Surface(
+    InteractiveCard(
         onClick = onClick,
-        color = StandardCardWhite,
-        shape = RoundedCornerShape(16.dp),
+        cornerRadius = 18.dp,
+        contentPadding = PaddingValues(vertical = 14.dp, horizontal = 10.dp),
         modifier = modifier
-            .height(90.dp)
-            .border(1.dp, SubtleBorder, RoundedCornerShape(16.dp))
     ) {
         Column(
-            modifier = Modifier
-                .padding(12.dp)
-                .fillMaxSize(),
-            verticalArrangement = Arrangement.SpaceBetween,
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .size(36.dp)
-                    .clip(CircleShape)
-                    .background(iconColor.copy(alpha = 0.12f))
-            ) {
-                Icon(imageVector = icon, contentDescription = null, tint = iconColor, modifier = Modifier.size(20.dp))
-            }
-            Text(
-                text = title,
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.Bold,
-                color = DarkPlumText
+            IconBadge(
+                icon = icon,
+                tint = iconTint,
+                backgroundColor = badgeBg,
+                size = 42.dp,
+                iconSize = 21.dp,
+                cornerRadius = 13.dp
             )
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = DarkPlumText,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MutedPlumGray,
+                    maxLines = 1
+                )
+            }
         }
     }
 }
 
-private data class SubjectGridItem(
-    val name: String,
-    val icon: String,
-    val unitCount: String,
-    val accentColor: Color,
-    val surfaceColor: Color
-)
-
 @Composable
 private fun SubjectCard(
-    item: SubjectGridItem,
+    subject: String,
+    unitCount: Int,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Surface(
+    val style = subjectStyleFor(subject)
+    InteractiveCard(
         onClick = onClick,
-        color = StandardCardWhite,
-        shape = RoundedCornerShape(16.dp),
-        modifier = modifier.border(1.dp, SubtleBorder, RoundedCornerShape(16.dp))
+        cornerRadius = 18.dp,
+        contentPadding = PaddingValues(14.dp),
+        modifier = modifier
     ) {
         Row(
-            modifier = Modifier.padding(14.dp),
+            modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Surface(
-                color = item.surfaceColor,
-                shape = RoundedCornerShape(12.dp),
-                modifier = Modifier.size(44.dp)
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Text(text = item.icon, style = MaterialTheme.typography.titleMedium)
-                }
-            }
+            IconBadge(
+                icon = style.icon,
+                tint = style.accent,
+                backgroundColor = style.surface,
+                size = 44.dp,
+                iconSize = 22.dp,
+                cornerRadius = 13.dp
+            )
             Spacer(modifier = Modifier.width(12.dp))
-            Column {
+            Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = item.name,
+                    text = if (subject == "Mathematics") "Math" else subject,
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
-                    color = DarkPlumText
+                    color = DarkPlumText,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
+                Spacer(modifier = Modifier.height(2.dp))
                 Text(
-                    text = item.unitCount,
+                    text = "$unitCount ${if (unitCount == 1) "Unit" else "Units"}",
                     style = MaterialTheme.typography.labelSmall,
-                    color = item.accentColor,
-                    fontWeight = FontWeight.SemiBold
+                    color = style.accent,
+                    fontWeight = FontWeight.Bold
                 )
             }
         }
@@ -428,48 +481,57 @@ private fun SubjectCard(
 
 @Composable
 fun AtomIllustration(modifier: Modifier = Modifier) {
+    val infiniteTransition = rememberInfiniteTransition(label = "atom_orbit")
+    val orbitAngle by infiniteTransition.animateFloat(
+        initialValue = 0f,
+        targetValue = (2 * PI).toFloat(),
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 7000, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart
+        ),
+        label = "electron_angle"
+    )
+
     Canvas(modifier = modifier) {
         val w = size.width
         val h = size.height
         val center = Offset(w / 2f, h / 2f)
-        val radius = min(w, h) * 0.42f
+        val rx = min(w, h) * 0.44f
+        val ry = rx * 0.36f
 
-        val orbitColor = CoralHighlight.copy(alpha = 0.75f)
-        val electronColor = CoralHighlight
+        val orbitColor = CoralHighlight.copy(alpha = 0.65f)
+        val angles = listOf(0f, 60f, -60f)
 
-        // Center nucleus
-        drawCircle(color = CoralHighlight, radius = 10f, center = center)
-        drawCircle(color = Color.White, radius = 4f, center = center)
-
-        // Orbit 1: Horizontal oval
-        drawOval(
-            color = orbitColor,
-            topLeft = Offset(center.x - radius, center.y - radius * 0.35f),
-            size = Size(radius * 2, radius * 0.7f),
-            style = Stroke(width = 3.5f)
+        // Subtle nucleus halo
+        drawCircle(
+            brush = Brush.radialGradient(
+                colors = listOf(CoralHighlight.copy(alpha = 0.45f), Color.Transparent),
+                center = center,
+                radius = rx * 0.55f
+            ),
+            radius = rx * 0.55f,
+            center = center
         )
-        drawCircle(color = electronColor, radius = 5f, center = Offset(center.x + radius, center.y))
 
-        // Orbit 2: Rotated 60 deg
-        rotate(60f, center) {
-            drawOval(
-                color = orbitColor,
-                topLeft = Offset(center.x - radius, center.y - radius * 0.35f),
-                size = Size(radius * 2, radius * 0.7f),
-                style = Stroke(width = 3.5f)
-            )
-            drawCircle(color = electronColor, radius = 5f, center = Offset(center.x - radius, center.y))
+        // 3 tilted orbital rings + smoothly orbiting electrons
+        angles.forEachIndexed { idx, tiltDeg ->
+            val phase = orbitAngle + (idx * 2.1f)
+            val ex = center.x + rx * cos(phase)
+            val ey = center.y + ry * sin(phase)
+            rotate(tiltDeg, center) {
+                drawOval(
+                    color = orbitColor,
+                    topLeft = Offset(center.x - rx, center.y - ry),
+                    size = Size(rx * 2f, ry * 2f),
+                    style = Stroke(width = 2.6f)
+                )
+                drawCircle(color = CoralGlow.copy(alpha = 0.45f), radius = 8.5f, center = Offset(ex, ey))
+                drawCircle(color = CoralHighlight, radius = 4.5f, center = Offset(ex, ey))
+            }
         }
 
-        // Orbit 3: Rotated -60 deg
-        rotate(-60f, center) {
-            drawOval(
-                color = orbitColor,
-                topLeft = Offset(center.x - radius, center.y - radius * 0.35f),
-                size = Size(radius * 2, radius * 0.7f),
-                style = Stroke(width = 3.5f)
-            )
-            drawCircle(color = electronColor, radius = 5f, center = Offset(center.x, center.y - radius * 0.35f))
-        }
+        // Core nucleus
+        drawCircle(color = CoralHighlight, radius = 8.5f, center = center)
+        drawCircle(color = Color.White, radius = 3.5f, center = center)
     }
 }
