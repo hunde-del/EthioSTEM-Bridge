@@ -3,27 +3,199 @@
     "id": "g9_math_ch1",
     "subject": "Mathematics",
     "grade": 9,
-    "titleEn": "Unit 1: Real Numbers & Linear Equations",
-    "titleAm": "ምዕራፍ 1፦ እውነተኛ ቁጥሮች እና ሊኒየር እኩልታዎች",
-    "titleOm": "Boqonnaa 1: Lakkoofsota Dhugaa fi Himoota Walqixaa",
+    "titleEn": "Unit 1: Further on Sets",
+    "titleAm": "ምዕራፍ 1፦ ስለ ሴቶች ተጨማሪ ጥናት",
+    "titleOm": "Boqonnaa 1: Deepina Tuutotaa (Further on Sets)",
     "sections": [
       {
         "sectionId": "g9_m1_s1",
-        "headingEn": "1.1 Real Number Sets & Properties",
-        "bodyEn": "Real numbers consist of Rational numbers (fractions and decimals) and Irrational numbers (e.g., √2, π) that cannot be expressed as simple ratios of integers.",
-        "explanationAm": "እውነተኛ ቁጥሮች ራሽናል ቁጥሮች (ክፍልፋዮች) እና ኢራሽናል ቁጥሮችን (ለምሳሌ፡ √2፣ π) ያጠቃልላሉ ።",
-        "explanationOm": "Lakkoofsonni dhugaa lakkoofsota raashinaalii fi irraashinaalii (fkn: √2, π) of keessatti qabatu.",
-        "keyTakeawayEn": "Real numbers span all continuous points on the mathematical number line."
+        "headingEn": "1.1 Sets and Elements",
+        "bodyEn": "A Set is a well-defined collection of distinct objects, numbers, or symbols. The objects belonging to a set are called its Elements or Members.\n\nFundamental Set Concepts:\n• Well-Defined Collection: A collection is well-defined if there is a clear rule to determine whether any given object belongs to the set or not.\n  – Example of a well-defined set: \"The collection of all vowels in the English alphabet\" -> V = {a, e, i, o, u}.\n  – Example of NOT a well-defined set: \"The collection of intelligent students in Grade 9\" (subjective, lacks clear criteria).\n• Notation & Membership: Sets are denoted by capital letters (A, B, C), and elements are denoted by lowercase letters (a, b, c).\n  – If x is an element of set A, we write x ∈ A (read as \"x belongs to A\").\n  – If x is NOT an element of set A, we write x ∉ A (read as \"x does not belong to A\").\n• Universal Set (U): The set containing all possible objects under consideration in a given discussion.\n• Empty / Null Set (∅ or {}): A set containing no elements at all. Its cardinality is zero (n(∅) = 0).\n• Cardinality of a Set (|A| or n(A)): The total number of distinct elements contained in a set A.",
+        "explanationAm": "ሴት (Set) ማለት በጥቅል የተገለጹ እና የተለዩ ነገሮች፣ ቁጥሮች ወይም ምልክቶች ስብስብ ነው። በስብስቡ ውስጥ የሚገኙት ነገሮች የሴቱ አባላት (Elements/Members) ይባላሉ።\n\nመሠረታዊ የሴት ጽንሰ-ሀሳቦች፦\n• ግልጽ ስብስብ (Well-defined)፦ አንድ ነገር የሴቱ አባል መሆኑን ወይም አለመሆኑን በግልጽ ለመወሰን የሚያስችል ህግ ሲኖር ነው።\n  – ምሳሌ፦ \"በእንግሊዝኛ ኤቢሲዲ ውስጥ ያሉ ቫወሎች (Vowels) ስብስብ\" -> V = {a, e, i, o, u}።\n  – ግልጽ ያልሆነ ምሳሌ፦ \"የጎበዝ ተማሪዎች ስብስብ\" (ለእያንዳንዱ ሰው ይለያያል)።\n• አባልነት (Membership)፦ x የሴት A አባል ከሆነ x ∈ A ይፃፋል። አባል ካልሆነ x ∉ A ይፃፋል።\n• ዩኒቨርሳል ሴት (Universal Set U)፦ በጥናቱ ውስጥ የሚካተቱ ሁሉንም ነገሮች የያዘ ዋና ስብስብ።\n• ባዶ ሴት (Empty/Null Set ∅)፦ ምንም አባል የሌለው ሴት። የአባላቱ ብዛት ዜሮ ነው (n(∅) = 0)።\n• የሴት አባላት ብዛት (Cardinality n(A))፦ በሴት A ውስጥ የሚገኙ የተለዩ አባላት ብዛት።",
+        "explanationOm": "Miseensa fi Tuuta (Sets and Elements):\n\nTuunci (Set) wal-itti qabama wantoota adda addaa beekamoo ta'aniiti. Wantoonni tuuta keessa jiran Miseensa (Elements) jedhamu.\n\n• Well-defined Set: Tuuta miseensi isaa bifa addaatiin beekamu (fkn: Quubee dubbiftuu {a, e, i, o, u}).\n• Mallattoo: x ∈ A (x'n miseensa A ti), x ∉ A (x'n miseensa A miti).\n• Universal Set (U): Tuuta guddaa wantoota hunda qabatu.\n• Tuuta Duufa (Empty Set ∅): Tuuta miseensa hin qabne (n(∅) = 0).\n• Cardinality n(A): Baay'ina miseensota tuuta A.",
+        "keyTakeawayEn": "A set is a well-defined collection of distinct objects; x ∈ A denotes membership, ∅ denotes the empty set, and n(A) represents cardinality."
+      },
+      {
+        "sectionId": "g9_m1_s2",
+        "headingEn": "1.2 Set Description Methods",
+        "bodyEn": "A set can be specified and represented mathematically using three standard methods:\n\n1. Verbal / Statement Description Method:\nDescribing the set in words by stating the defining property of its elements.\n• Example 1: \"A is the set of positive even integers less than 10.\"\n• Example 2: \"B is the set of prime numbers between 1 and 20.\"\n\n2. Roster / Listing Method:\nListing all the distinct elements of the set explicitly inside curly braces {}, separated by commas.\n• Example 1: A = {2, 4, 6, 8}\n• Example 2: B = {2, 3, 5, 7, 11, 13, 17, 19}\n• Note: Order of elements does not matter ({1, 2} = {2, 1}), and duplicate elements are written only once.\n\n3. Set-Builder Notation (Rule Method):\nSpecifying a variable x representing an arbitrary element, followed by a vertical bar | or colon : meaning \"such that\", and the defining logical property P(x).\n• General Format: {x | P(x)} or {x ∈ S | P(x)}\n• Example 1: A = {x ∈ ℕ | x is even and x < 10}\n• Example 2: C = {x ∈ ℤ | x² - 4 = 0} -> C = {-2, 2}.",
+        "explanationAm": "አንድን ሴት (Set) በሦስት መሠረታዊ መንገዶች መግለጽ ይቻላል፦\n\n1. በቃላት መግለፅ (Verbal/Statement Method)፦ የሴቱን አባላት ባህሪ በቃላት መግለጽ።\n   – ምሳሌ፦ \"A ከ 10 ያነሱ የጥንድ ቁጥሮች ስብስብ ነው።\"\n\n2. በዝርዝር መግለፅ (Roster/Listing Method)፦ አባላቱን በቅንፍ {} ውስጥ በኮማ በመለየት በዝርዝር መፃፍ።\n   – ምሳሌ፦ A = {2, 4, 6, 8}።\n   – ማስታወሻ፦ የአባላት ቅደም ተከተል ቦታ አይቀይርም፤ የተደገመ አባል አንድ ጊዜ ብቻ ይፃፋል።\n\n3. በሴት ግንባታ ፎርሙላ (Set-Builder Notation)፦ በምልክት እና በህግ መግለፅ።\n   – ፎርማት፦ {x | P(x)} (x እንዲህ የሆነ...)።\n   – ምሳሌ፦ A = {x ∈ ℕ | x ጥንድ እና x < 10}።",
+        "explanationOm": "Malleen Tuuta Ibsan (Set Description Methods):\n\n1. Afaaniin Ibsuu (Verbal Method): Amaloota miseensotaa afaaniin ibsuu (fkn: \"A'n tuuta lakkoofsota waqaalii 10 gadii ti\").\n2. Tarreessuun Ibsuu (Roster Method): Miseensota hunda mallattoo {} keessatti tarreessuu (fkn: A = {2, 4, 6, 8}).\n3. Set-Builder Notation: Akkaataa seeraatiን barreessuu ({x ∈ ℕ | x < 10}).",
+        "keyTakeawayEn": "Sets are represented via Verbal Description, Roster/Listing Method {a, b, c}, or Set-Builder Notation {x | P(x)}."
+      },
+      {
+        "sectionId": "g9_m1_s3",
+        "headingEn": "1.3 Subsets, Power Sets, and Set Relationships",
+        "bodyEn": "Set Theory defines key relationships and structural properties between sets:\n\nSubsets & Proper Subsets:\n• Subset (A ⊆ B): Set A is a subset of set B if every element of A is also an element of B.\n  – Formal definition: A ⊆ B ⇔ (∀x, x ∈ A ⇒ x ∈ B).\n  – Note: The empty set is a subset of every set (∅ ⊆ A), and every set is a subset of itself (A ⊆ A).\n• Proper Subset (A ⊂ B): Set A is a proper subset of B if A ⊆ B and A ≠ B (B contains at least one element not in A).\n\nEqual & Equivalent Sets:\n• Equal Sets (A = B): Sets A and B are equal if they contain exactly the same elements (A ⊆ B and B ⊆ A).\n• Equivalent Sets (A ≡ B): Sets A and B are equivalent if they have the same cardinality (same number of elements: n(A) = n(B)).\n\nThe Power Set P(A):\nThe Power Set of a set A, denoted by P(A), is the set of all possible subsets of A.\n• If a finite set A has n elements (n(A) = n), then the power set P(A) contains 2ⁿ elements: n(P(A)) = 2ⁿ.\n• Example: If A = {1, 2}, then P(A) = {∅, {1}, {2}, {1, 2}}, and n(P(A)) = 2² = 4.\n\nFinite vs Infinite Sets:\n• Finite Set: A set whose cardinality is a non-negative integer (e.g., A = {a, e, i, o, u}, n(A) = 5).\n• Infinite Set: A set containing infinitely many elements (e.g., ℕ = {1, 2, 3, ...}, ℤ, ℝ).",
+        "explanationAm": "በሴቶች መካከል ያሉ ዝምድናዎች እና ንዑስ ሴቶች (Subsets)፦\n\nንዑስ ሴቶች (Subsets & Proper Subsets)፦\n• ንዑስ ሴት (A ⊆ B)፦ በሴት A ውስጥ ያሉ አባላት በሙሉ በሴት B ውስጥም ሲገኙ።\n  – ባዶ ሴት የሁሉም ሴት ንዑስ ሴት ነው (∅ ⊆ A)።\n• እውነተኛ ንዑስ ሴት (Proper Subset A ⊂ B)፦ A ⊆ B ሆኖ ነገር ግን A ከ B ጋር እኩል ካልሆነ (A ≠ B)።\n\nእኩል እና እኩያ ሴቶች፦\n• እኩል ሴቶች (A = B)፦ ሁለቱም ሴቶች ሙሉ በሙሉ ተመሳሳይ አባላትን ሲይዙ።\n  – እኩያ ሴቶች (A ≡ B)፦ የአባላቶቻቸው ብዛት እኩል ሲሆን (n(A) = n(B))።\n\nፓወር ሴት (Power Set P(A))፦\nፓወር ሴት ማለት የአንድ ሴት A የሁሉም ንዑስ ሴቶች ስብስብ ነው።\n• ሴት A n አባላት ካሉት፣ የፓወር ሴት አባላት ብዛት 2ⁿ ይሆናል፦ n(P(A)) = 2ⁿ።\n• ምሳሌ፦ A = {1, 2} ከሆነ P(A) = {∅, {1}, {2}, {1, 2}} (ብዛት = 2² = 4)።",
+        "explanationOm": "Subsets fi Power Set:\n\n• Subset (A ⊆ B): Miseensi A hundi B keessatti yoo argame.\n• Proper Subset (A ⊂ B): A ⊆ B ta'ee garuu A ≠ B ta'u.\n• Equal Sets (A = B): Miseensota wal-fakkaataa qabu.\n• Equivalent Sets: Baay'ina miseensotaa wal-qixa qabu (n(A) = n(B)).\n• Power Set P(A): Tuuta subsets A hunda qabatu. Baay'ini miseensota isaa 2ⁿ ta'a.",
+        "keyTakeawayEn": "A ⊆ B means every element of A is in B; the Power Set P(A) contains all subsets of A and has 2ⁿ elements for n(A) = n."
+      },
+      {
+        "sectionId": "g9_m1_s4",
+        "headingEn": "1.4 Operations on Sets and Venn Diagrams",
+        "bodyEn": "Fundamental set operations combine or modify sets within a Universal Set U:\n\n1. Set Union (A ∪ B):\nThe set of all elements that belong to set A, or set B, or both.\n• A ∪ B = {x ∈ U | x ∈ A or x ∈ B}.\n\n2. Set Intersection (A ∩ B):\nThe set of all elements that belong to BOTH set A and set B simultaneously.\n• A ∩ B = {x ∈ U | x ∈ A and x ∈ B}.\n• Disjoint Sets: Sets A and B are disjoint if they share no common elements (A ∩ B = ∅).\n\n3. Set Difference / Relative Complement (A \\ B or A - B):\nThe set of elements that belong to A but do NOT belong to B.\n• A \\ B = {x ∈ U | x ∈ A and x ∉ B}.\n\n4. Absolute Complement (A' or Aᶜ):\nThe set of all elements in the universal set U that do NOT belong to set A.\n• A' = U \\ A = {x ∈ U | x ∉ A}.\n\nDe Morgan's Laws:\nFor any two sets A and B in a universal set U:\n1. First Law: (A ∪ B)' = A' ∩ B' (The complement of a union equals the intersection of the complements).\n2. Second Law: (A ∩ B)' = A' ∩ B' (The complement of an intersection equals the union of the complements).\n\nVenn Diagrams:\nVisual diagrams using rectangles for Universal Set U and overlapping circles for sets A and B to illustrate operations.",
+        "explanationAm": "የሴት ኦፕሬሽኖች (Set Operations)፦\n\n1. ዩኒየን (Union A ∪ B)፦ በሴት A ወይም በሴት B ወይም በሁለቱም ውስጥ ያሉ አባላት ስብስብ።\n   – A ∪ B = {x | x ∈ A ወይም x ∈ B}።\n\n2. ኢንተርሴክሽን (Intersection A ∩ B)፦ በሁለቱም በሴት A እና በሴት B ውስጥ በጋራ የሚገኙ አባላት::\n   – A ∩ B = {x | x ∈ A እና x ∈ B}።\n   – ዲስጆይንት ሴቶች (Disjoint Sets)፦ በጋራ አባል የሌላቸው (A ∩ B = ∅)።\n\n3. ሴት ዲፍረንስ (Set Difference A \\ B)፦ በ A ውስጥ ያሉ ነገር ግን በ B ውስጥ የሌሉ አባላት።\n\n4. ኮምፕሊመንት (Complement A')፦ በዩኒቨርሳል ሴት U ውስጥ ያሉ ነገር ግን በ A ውስጥ የሌሉ አባላት (A' = U \\ A)።\n\nየዲ ሞርጋን ህጎች (De Morgan's Laws)፦\n1. (A ∪ B)' = A' ∩ B'\n2. (A ∩ B)' = A' ∪ B'።",
+        "explanationOm": "Dalagaa Tuutaa (Set Operations):\n\n1. Union (A ∪ B): Miseensota A ykn B ykn lamaan keessa jiran.\n2. Intersection (A ∩ B): Miseensota A fi B keessatti wal-ooma ta'an.\n3. Difference (A \\ B): Miseensota A keessa jiran kan B keessa hin jirre.\n4. Complement (A'): Miseensota U keessa jiran kan A keessa hin jirre.\n5. Seera De Morgan: (A ∪ B)' = A' ∩ B' fi (A ∩ B)' = A' ∪ B'.",
+        "keyTakeawayEn": "Set operations include Union (A ∪ B), Intersection (A ∩ B), Difference (A \\ B), and Complement (A'); De Morgan's laws state (A ∪ B)' = A' ∩ B'."
+      },
+      {
+        "sectionId": "g9_m1_s5",
+        "headingEn": "1.5 Practical Applications of Set Theory",
+        "bodyEn": "Set theory provides powerful problem-solving models for analyzing real-world surveys, database queries, and statistics using the Inclusion-Exclusion Principle.\n\nPrinciple of Inclusion-Exclusion for Two Finite Sets:\nFor any two finite sets A and B:\nn(A ∪ B) = n(A) + n(B) - n(A ∩ B).\n\nSolving Survey Problems Step-by-Step:\n• Total Universal Set: n(U) = n(A ∪ B) + n((A ∪ B)').\n• Elements in ONLY set A: n(A only) = n(A) - n(A ∩ B).\n• Elements in ONLY set B: n(B only) = n(B) - n(A ∩ B).\n\nWorked Example:\nIn a Grade 9 class of 50 students, 30 students play Football (F), 25 play Basketball (B), and 10 play both sports.\n• Total playing at least one sport: n(F ∪ B) = n(F) + n(B) - n(F ∩ B) = 30 + 25 - 10 = 45 students.\n• Students playing Football ONLY: 30 - 10 = 20 students.\n• Students playing Basketball ONLY: 25 - 10 = 15 students.\n• Students playing NEITHER sport: n(U) - n(F ∪ B) = 50 - 45 = 5 students.",
+        "explanationAm": "የሴት ንድፈ-ሀሳብ ለዕለት ተዕለት ችግሮች እና መረጃዎችን ለመተንተን ያገለግላል።\n\nየሁለት ሴቶች የኢንክሉዥን-ኤክስክሉዥን ህግ፦\nn(A ∪ B) = n(A) + n(B) - n(A ∩ B)።\n\nየዳሰሳ ጥናት (Survey) ስሌት ደረጃዎች፦\n• በA ውስጥ ብቻ ያሉ፦ n(A ብቻ) = n(A) - n(A ∩ B)።\n• በB ውስጥ ብቻ ያሉ፦ n(B ብቻ) = n(B) - n(A ∩ B)።\n• በሁለቱም የሌሉ፦ n(U) - n(A ∪ B)።\n\nየተሰራ ምሳሌ፦\nበአንድ ክፍል ውስጥ ባሉ 50 ተማሪዎች ውስጥ፣ 30 ተማሪዎች ኳስ (F)፣ 25 ተማሪዎች ባስኬትቦል (B) እና 10 ተማሪዎች ሁለቱንም ይጫወታሉ።\n• ቢያንስ አንዱን የሚጫወቱ፦ n(F ∪ B) = 30 + 25 - 10 = 45 ተማሪዎች።\n• ኳስ ብቻ የሚጫወቱ፦ 30 - 10 = 20 ተማሪዎች።\n• ባስኬትቦል ብቻ የሚጫወቱ፦ 25 - 10 = 15 ተማሪዎች።\n• ሁለቱንም የማይጫወቱ፦ 50 - 45 = 5 ተማሪዎች።",
+        "explanationOm": "Hojiirra Oolmaa Tuutaa (Inclusion-Exclusion Principle):\n\nFoormulaa Bu'uuraa:\nn(A ∪ B) = n(A) + n(B) - n(A ∩ B).\n\nFakkeenya:\nKlassii barattoota 50 keessatti, 30 kubbaa miilaa (F), 25 kubbaa harkaa (B), 10 immoo lamaan uwwisu.\n• Kan akkasumas taphatan: n(F ∪ B) = 30 + 25 - 10 = 45.\n• Kubbaa miilaa qofa: 30 - 10 = 20.\n• Kubbaa harkaa qofa: 25 - 10 = 15.\n• Kan homaa hin taphanne: 50 - 45 = 5.",
+        "keyTakeawayEn": "Real-world survey problems are solved using the Inclusion-Exclusion formula n(A ∪ B) = n(A) + n(B) - n(A ∩ B)."
+      }
+    ],
+    "glossary": [
+      {
+        "termEn": "Set",
+        "termAm": "ሴት (Set)",
+        "termOm": "Tuuta (Set)",
+        "definitionEn": "A well-defined collection of distinct objects or numbers.",
+        "definitionAm": "በጥቅል የተገለጹ እና የተለዩ ነገሮች ወይም ቁጥሮች ስብስብ።",
+        "definitionOm": "Wal-itti qabama wantoota adda addaa beekamoo ta'aniiti."
+      },
+      {
+        "termEn": "Subset",
+        "termAm": "ንዑስ ሴት",
+        "termOm": "Subset",
+        "definitionEn": "A set whose elements are all contained within another parent set.",
+        "definitionAm": "አባላቱ በሙሉ በሌላ ዋና ሴት ውስጥ የሚገኙበት ሴት።",
+        "definitionOm": "Tuuta miseensi isaa hundi tuuta biraa keessatti argamu."
+      },
+      {
+        "termEn": "Power Set",
+        "termAm": "ፓወር ሴት (Power Set)",
+        "termOm": "Power Set",
+        "definitionEn": "The set of all possible subsets of a given set, containing 2ⁿ elements.",
+        "definitionAm": "የአንድ ሴት የሁሉም ንዑስ ሴቶች ስብስብ።",
+        "definitionOm": "Tuuta subsets hunda qabatu."
+      },
+      {
+        "termEn": "Union",
+        "termAm": "ዩኒየን (Union)",
+        "termOm": "Union",
+        "definitionEn": "The set combining all elements belonging to set A, set B, or both.",
+        "definitionAm": "በሴት A ወይም በሴት B ወይም በሁለቱም ያሉ አባላት ስብስብ።",
+        "definitionOm": "Tuuta miseensota A ykn B walitti qabu."
+      },
+      {
+        "termEn": "Intersection",
+        "termAm": "ኢንተርሴክሽን (Intersection)",
+        "termOm": "Intersection",
+        "definitionEn": "The set containing elements shared in common by both set A and set B.",
+        "definitionAm": "በሁለቱም ሴቶች ውስጥ በጋራ የሚገኙ አባላት ስብስብ።",
+        "definitionOm": "Tuuta miseensota A fi B keessatti wal-ooma ta'an."
+      },
+      {
+        "termEn": "Complement of a Set",
+        "termAm": "ኮምፕሊመንት (Complement)",
+        "termOm": "Complement",
+        "definitionEn": "The set of all elements in the universal set U that do not belong to set A.",
+        "definitionAm": "በዩኒቨርሳል ሴት U ውስጥ ያሉ ነገር ግን በ A ውስጥ የሌሉ አባላት።",
+        "definitionOm": "Miseensota U keessa jiran kan A keessa hin jirre."
+      }
+    ]
+  },
+  {
+    "id": "g9_math_ch2",
+    "subject": "Mathematics",
+    "grade": 9,
+    "titleEn": "Unit 2: The Number System",
+    "titleAm": "ምዕራፍ 2፦ የቁጥሮች ስርዓት (The Number System)",
+    "titleOm": "Boqonnaa 2: Sirna Lakkoofsotaa (The Number System)",
+    "sections": [
+      {
+        "sectionId": "g9_m2_s1",
+        "headingEn": "2.1 Natural Numbers, Integers, and Divisibility Rules",
+        "bodyEn": "The Number System builds hierarchically starting from natural counting numbers up to complex real numbers:\n\nKey Number Sets:\n• Natural Numbers (ℕ): Counting numbers ℕ = {1, 2, 3, 4, ...}.\n• Whole Numbers (𝕎): Natural numbers including zero 𝕎 = {0, 1, 2, 3, ...}.\n• Integers (ℤ): Whole numbers and their negative opposites ℤ = {..., -3, -2, -1, 0, 1, 2, 3, ...}.\n  – Positive Integers (ℤ⁺) = {1, 2, 3, ...}\n  – Negative Integers (ℤ⁻) = {..., -3, -2, -1}.\n\nPrimes, Composites, Even & Odd:\n• Even Integers: Divisible by 2 without remainder (form 2k, k ∈ ℤ).\n• Odd Integers: Not divisible by 2 (form 2k + 1, k ∈ ℤ).\n• Prime Numbers: Natural numbers greater than 1 having exactly two distinct factors: 1 and itself (e.g., 2, 3, 5, 7, 11, 13, 17, 19). Note: 2 is the ONLY even prime.\n• Composite Numbers: Natural numbers greater than 1 having more than two factors (e.g., 4, 6, 8, 9, 10, 12). Note: 1 is neither prime nor composite.\n\nDivisibility Rules:\n• Divisible by 2: Last digit is even (0, 2, 4, 6, 8).\n• Divisible by 3: Sum of all digits is divisible by 3.\n• Divisible by 4: Last two digits form a number divisible by 4.\n• Divisible by 5: Last digit is 0 or 5.\n• Divisible by 9: Sum of all digits is divisible by 9.\n\nPrime Factorization, GCF, and LCM:\n• Fundamental Theorem of Arithmetic: Every composite natural number greater than 1 can be expressed uniquely as a product of prime numbers.\n• Greatest Common Factor (GCF / GCD): Highest integer that divides two or more integers without remainder.\n• Least Common Multiple (LCM): Smallest positive integer that is a multiple of two or more integers.",
+        "explanationAm": "የቁጥሮች ስርዓት መነሻዎች፦\n\nየቁጥር ስብስቦች፦\n• ተፈጥሮአዊ ቁጥሮች (Natural Numbers ℕ)፦ ℕ = {1, 2, 3, 4, ...}።\n• ሙሉ ቁጥሮች (Whole Numbers 𝕎)፦ 𝕎 = {0, 1, 2, 3, ...}።\n• ኢንቲጀሮች (Integers ℤ)፦ ℤ = {..., -2, -1, 0, 1, 2, ...}።\n\nፕራይም እና ኮምፖዚት ቁጥሮች፦\n• ፕራይም ቁጥሮች (Prime Numbers)፦ ከ 1 በላይ ሆነው ሁለት አካፋዮች (1 እና እራሱን) ብቻ ያላቸው (ለምሳሌ፦ 2, 3, 5, 7, 11)። (2 ብቸኛዋ ጥንድ ፕራይም ቁጥር ናት)።\n• ኮምፖዚት ቁጥሮች (Composite Numbers)፦ ከሁለት በላይ አካፋዮች ያላቸው (ለምሳሌ፦ 4, 6, 8, 9, 10)።\n\nየተካፋይነት ህጎች (Divisibility Rules)፦\n• በ 3 የሚካፈል፦ የቁጥሮቹ ድምር በ 3 የሚካፈል ከሆነ።\n• በ 5 የሚካፈል፦ የመጨረሻው ዲጂት 0 ወይም 5 ከሆነ።\n• በ 9 የሚካፈል፦ የቁጥሮቹ ድምር በ 9 የሚካፈል ከሆነ።\n\nGCF (ትልቅ የጋራ አካፋይ) እና LCM (ትንሽ የጋራ ብዜት)።",
+        "explanationOm": "Lakkoofsota Waqaalii fi Integers:\n\nSets Lakkoofsaa:\n• Natural Numbers (ℕ): {1, 2, 3, 4, ...}.\n• Whole Numbers (𝕎): {0, 1, 2, 3, ...}.\n• Integers (ℤ): {..., -2, -1, 0, 1, 2, ...}.\n\nPrime fi Composite Numbers:\n• Prime: Lakkoofsa 1 ol ta'anii qoodduu 2 qofa qaban (2, 3, 5, 7, 11).\n• Composite: Qoodduu 2 ol kan qaban (4, 6, 8, 9).\n\nGCF (Qoodduu Guddaa) fi LCM (Dachaa Xiqqaa).",
+        "keyTakeawayEn": "Natural numbers ℕ extend to integers ℤ; composite numbers factor uniquely into primes, determining GCF and LCM."
+      },
+      {
+        "sectionId": "g9_m2_s2",
+        "headingEn": "2.2 Rational Numbers and Decimal Representation",
+        "bodyEn": "A Rational Number is any number that can be expressed as a fraction a/b where a and b are integers and b ≠ 0.\n\nThe Set of Rational Numbers (ℚ):\nℚ = {a/b | a, b ∈ ℤ and b ≠ 0}.\n\nDecimal Representation of Rational Numbers:\nEvery rational number can be expanded into either:\n1. A Terminating Decimal: Division terminates with a remainder of zero (e.g., 1/2 = 0.5, 3/4 = 0.75, 5/8 = 0.625).\n   – A simplified fraction a/b terminates if and only if the prime factorization of denominator b contains only 2s and/or 5s.\n2. A Repeating (Recurring) Decimal: Division repeats a block of digits infinitely (e.g., 1/3 = 0.333... = 0.3̄, 2/11 = 0.1818... = 0.18̄).\n\nConverting Repeating Decimals to Fractions (a/b):\nAlgorithm to convert x = 0.151515...:\n1. Let x = 0.151515...\n2. Since 2 digits repeat, multiply both sides by 10² = 100:\n   100x = 15.151515...\n3. Subtract original equation (100x - x):\n   99x = 15\n4. Solve for x: x = 15 / 99 = 5 / 33.\n\nDensity Property of Rational Numbers:\nBetween any two distinct rational numbers r₁ and r₂, there exists infinitely many rational numbers (e.g., the average (r₁ + r₂)/2 is always between r₁ and r₂).",
+        "explanationAm": "ራሽናል ቁጥሮች (Rational Numbers ℚ)፦\n\nራሽናል ቁጥር ማለት በክፍልፋይ a/b መልክ መፃፍ የሚችል ቁጥር ሲሆን፣ a እና b ኢንቲጀሮች ናቸው፣ b ≠ 0።\nℚ = {a/b | a, b ∈ ℤ እና b ≠ 0}።\n\nየራሽናል ቁጥሮች ዴሲማል መግለጫ፦\nእያንዳንዱ ራሽናል ቁጥር በሁለት አይነት ዴሲማል ይገለፃል፦\n1.ሚያልቅ ዴሲማል (Terminating Decimal)፦ አካፍለን የሚያልቅ (ለምሳሌ፦ 1/2 = 0.5፣ 3/4 = 0.75)።\n2. ተደጋጋሚ ዴሲማል (Repeating/Recurring Decimal)፦ ቁጥሩ እየተደጋገመ የሚቀጥል (ለምሳሌ፦ 1/3 = 0.333... = 0.3̄)።\n\nተደጋጋሚ ዴሲማልን ወደ ክፍልፋይ (a/b) መቀየር፦\nምሳሌ፦ x = 0.1515... ን ወደ ክፍልፋይ መቀየር፦\n1. x = 0.1515...\n2. 2 ዲጂት ስለሚደጋገም በ 100 ማብዛት፦ 100x = 15.1515...\n3. መቀነስ፦ 100x - x = 15.1515... - 0.1515... ⇒ 99x = 15\n4. x = 15/99 = 5/33።",
+        "explanationOm": "Lakkoofsota Rational (ℚ):\n\nLakkoofsi Rational bifa a/b tiin barreeffama (a, b ∈ ℤ, b ≠ 0).\n\nDecimal Representation:\n1. Terminating Decimal: Kan dhumatu (fkn: 1/2 = 0.5).\n2. Repeating Decimal: Kan irra deddeebi'u (fkn: 1/3 = 0.333...).\n\nJijjiirraa Repeating Decimal gara Fraction:\nx = 0.1515...\n100x = 15.1515...\n99x = 15 ⇒ x = 15/99 = 5/33.",
+        "keyTakeawayEn": "Rational numbers ℚ are expressed as a/b (b ≠ 0) and expand into either terminating or repeating decimals."
+      },
+      {
+        "sectionId": "g9_m2_s3",
+        "headingEn": "2.3 Irrational Numbers and Surds",
+        "bodyEn": "An Irrational Number is a number that CANNOT be expressed as a ratio of two integers a/b.\n\nThe Set of Irrational Numbers (ℚ'):\nDecimals of irrational numbers are Non-Terminating and Non-Repeating.\n• Examples: Radical surds (√2, √3, √5, √7, ∛4), Mathematical constants (π ≈ 3.14159265..., e ≈ 2.71828182...).\n\nProof of Irrationality of √2 (Proof by Contradiction):\n1. Assume √2 is rational. Then √2 = a/b where a, b ∈ ℤ, b ≠ 0, and a/b is in simplest form (gcd(a,b) = 1).\n2. Squaring both sides: 2 = a²/b² ⇒ a² = 2b². Thus a² is even, which implies a is even (a = 2k).\n3. Substitute a = 2k: (2k)² = 2b² ⇒ 4k² = 2b² ⇒ b² = 2k². Thus b² is even, which implies b is even.\n4. If both a and b are even, they share a common factor of 2, contradicting gcd(a,b) = 1.\n5. Therefore, the assumption is false; √2 is IRRATIONAL.\n\nOperations & Rationalizing Denominators:\n• Product Rule for Surds: √(a × b) = √a × √b (e.g., √18 = √(9 × 2) = 3√2).\n• Rationalizing Denominators: Multiplying numerator and denominator by conjugate surd to eliminate square roots from denominator:\n  1 / (√a + √b) = (√a - √b) / (a - b).",
+        "explanationAm": "ኢራሽናል ቁጥሮች (Irrational Numbers ℚ')፦\n\nኢራሽናል ቁጥር ማለት በክፍልፋይ a/b መልክ መፃፍ የማይችል ቁጥር ነው። ዴሲማላቸው የማይያልቅ እና የማይደጋገም (Non-terminating, Non-repeating) ነው።\n• ምሳሌዎች፦ ራዲካሎች (√2, √3, √5)፣ ፓይ (π ≈ 3.14159...)፣ እና ኦይለር ቁጥር (e ≈ 2.71828...)።\n\n√2 ኢራሽናል መሆኑን ማረጋገጫ (Proof by Contradiction)፦\n1. √2 ራሽናል ነው ብለን እናስብ፦ √2 = a/b (a እና b የጋራ አካፋይ የላቸውም)።\n2. ካሬ ስናደርግ፦ 2 = a²/b² ⇒ a² = 2b² (ስለዚህ a ጥንድ ነው፣ a = 2k)።\n3. መተካት፦ (2k)² = 2b² ⇒ 4k² = 2b² ⇒ b² = 2k² (ስለዚህ b ጥንድ ነው)።\n4. a እና b ሁለቱም ጥንድ ከሆኑ የጋራ አካፋይ 2 አላቸው፤ ይህም ግምታችንን ይቃረናል።\n5. ስለዚህ √2 ኢራሽናል ቁጥር ነው።\n\nራዲካሎችን ማቃለል (Rationalizing Denominators)፦\n• ታች ያለውን ስኩዌር ሩት ለማጥፋት በኮንጁጌት ማብዛት፦\n  1 / (√a + √b) = (√a - √b) / (a - b)።",
+        "explanationOm": "Lakkoofsota Irrational (ℚ'):\n\nLakkoofsi Irrational bifa a/b tiin barreeffamuu hin danda'u. Decimal isaanii kan hin dhumanne fi hin irra deddeebine (fkn: √2, √3, π, e).\n\nRationalizing Denominators:\n1 / (√a + √b) = (√a - √b) / (a - b).",
+        "keyTakeawayEn": "Irrational numbers ℚ' cannot be written as a/b; their decimal expansions are non-terminating and non-repeating (e.g., √2, π)."
+      },
+      {
+        "sectionId": "g9_m2_s4",
+        "headingEn": "2.4 Real Numbers, Intervals, Exponents, and Absolute Value",
+        "bodyEn": "The Real Number System (ℝ) is the complete union of all rational and irrational numbers: ℝ = ℚ ∪ ℚ'.\n\nOrder & Interval Notation:\nEvery real number corresponds to a unique point on the continuous Real Number Line.\n• Closed Interval [a, b] = {x ∈ ℝ | a ≤ x ≤ b} (includes endpoints a and b).\n• Open Interval (a, b) = {x ∈ ℝ | a < x < b} (excludes endpoints a and b).\n• Half-Open Intervals [a, b) or (a, b].\n\nAbsolute Value |x|:\nThe magnitude or distance of a real number x from zero on the number line.\n• |x| = x if x ≥ 0; |x| = -x if x < 0.\n• Properties: |x| ≥ 0, |-x| = |x|, |x · y| = |x| · |y|, |x + y| ≤ |x| + |y| (Triangle Inequality).\n\nLaws of Exponents & Scientific Notation:\nFor non-zero real bases a, b and rational exponents m, n:\n1. Product Rule: aᵐ · aⁿ = aᵐ⁺ⁿ\n2. Quotient Rule: aᵐ / aⁿ = aᵐ⁻ⁿ\n3. Power of Power: (aᵐ)ⁿ = aᵐⁿ\n4. Negative Exponent: a⁻ⁿ = 1 / aⁿ\n5. Zero Exponent: a⁰ = 1 (a ≠ 0)\n6. Rational Exponents: aᵐ/ⁿ = ⁿ√(aᵐ).\n• Scientific Notation: Expressing numbers in the standard form a × 10ⁿ where 1 ≤ |a| < 10 and n ∈ ℤ.",
+        "explanationAm": "የሪያል ቁጥሮች ስርዓት (Real Numbers ℝ)፦\n\nሪያል ቁጥር ማለት የሁሉም ራሽናል እና ኢራሽናል ቁጥሮች ስብስብ ነው፦ ℝ = ℚ ∪ ℚ'።\n\nየኢንተርቫል መግለጫ (Interval Notation)፦\n• ዝግ ኢንተርቫል [a, b] = {x ∈ ℝ | a ≤ x ≤ b} (a እና b ይካተታሉ)።\n• ክፍት ኢንተርቫል (a, b) = {x ∈ ℝ | a < x < b} (a እና b አይካተቱም)።\n\nአብሶሊዩት ቫልዩ |x| (Absolute Value)፦\nበቁጥር መስመር ላይ የአንድ ቁጥር ከ 0 ያለው ርቀት (ርቀት ሁልጊዜ ፖዘቲቭ ነው)።\n• |x| = x (x ≥ 0 ከሆነ)፤ |x| = -x (x < 0 ከሆነ)።\n• ባሕርያት፦ |-5| = 5፣ |x · y| = |x| · |y|።\n\nየኤክስፖነንት ህጎች (Laws of Exponents)፦\n1. aᵐ · aⁿ = aᵐ⁺ⁿ\n2. aᵐ / aⁿ = aᵐ⁻ⁿ\n3. (aᵐ)ⁿ = aᵐⁿ\n4. a⁻ⁿ = 1 / aⁿ\n5. a⁰ = 1 (a ≠ 0)።\n• ሳይንሳዊ አፃፃፍ (Scientific Notation)፦ a × 10ⁿ (1 ≤ |a| < 10)።",
+        "explanationOm": "Real Numbers (ℝ = ℚ ∪ ℚ'):\n\nInterval Notation:\n• Closed Interval [a, b]: {x ∈ ℝ | a ≤ x ≤ b}.\n• Open Interval (a, b): {x ∈ ℝ | a < x < b}.\n\nAbsolute Value |x|:\nFageenya lakkoofsi tokko zero irraa qabu (|x| ≥ 0).\n\nLaws of Exponents:\naᵐ · aⁿ = aᵐ⁺ⁿ, aᵐ / aⁿ = aᵐ⁻ⁿ, (aᵐ)ⁿ = aᵐⁿ, a⁻ⁿ = 1 / aⁿ, a⁰ = 1.\nScientific Notation: a × 10ⁿ (1 ≤ |a| < 10).",
+        "keyTakeawayEn": "Real numbers ℝ = ℚ ∪ ℚ' encompass all line points, governed by interval notation, absolute values |x|, and exponent rules."
+      },
+      {
+        "sectionId": "g9_m2_s5",
+        "headingEn": "2.5 Applications of the Real Number System",
+        "bodyEn": "Real numbers and exponential modeling underpin practical problem solving in finance, science, engineering, and geometry.\n\nKey Real-World Application Domains:\n1. Financial Mathematics & Interest Calculations:\n   • Simple Interest: I = P × r × t (Principal P, annual rate r, time t in years).\n   • Compound Interest Formula: A = P(1 + r/n)ⁿᵗ (Total amount A accumulated over t years compounded n times per year).\n2. Scientific Calculations & Extremely Small/Large Quantities:\n   • Physics & Chemistry: Mass of an electron ($9.11 \times 10^{-31}\text{ kg}$), Speed of light ($3.0 \times 10^8\text{ m/s}$), Avogadro's number ($6.022 \times 10^{23}\text{ mol}^{-1}$).\n3. Geometric Measurement & Pythagorean Theorem:\n   • Diagonal of a square or right triangle hypotenuse involves irrational surds: $c = \\sqrt{a^2 + b^2}$.\n   • Circle Area $A = \\pi r^2$ and Circumference $C = 2\\pi r$ rely on the irrational constant $\\pi$.",
+        "explanationAm": "የሪያል ቁጥሮች ተግባራዊ ጥቅም፦\n\n1. የፋይናንስ እና የወለድ ስሌት፦\n   • ተራ ወለድ (Simple Interest)፦ I = P × r × t።\n   • ድርብ ወለድ (Compound Interest)፦ A = P(1 + r/n)ⁿᵗ (ወለድ በወለድ ላይ ሲታሰብ)።\n\n2. ሳይንሳዊ ስሌቶች እና ሳይንሳዊ አፃፃፍ፦\n   • የኤሌክትሮን ማስ፦ $9.11 \times 10^{-31}\text{ kg}$።\n   • የብርሃን ፍጥነት፦ $3.0 \times 10^8\text{ m/s}$።\n\n3. ጂኦሜትሪ እና የፓይታጎረስ ቴዎረም፦\n   • የማዕዘናዊ ሶስት ማዕዘን ጎን $c = \\sqrt{a^2 + b^2}$ (ኢራሽናል ቁጥሮችን ይጠቀማል)።\n   • የክብ ስፋት $A = \\pi r^2$ (ፓይ $\\pi$ ን ይጠቀማል)።",
+        "explanationOm": "Hojiirra Oolmaa Real Numbers:\n\n1. Safartuu Faayinaansii:\n   • Simple Interest: I = P × r × t.\n   • Compound Interest: A = P(1 + r/n)ⁿᵗ.\n\n2. Safartuu Saayinsii:\n   • Saffisa ifaa: $3.0 \times 10^8\text{ m/s}$.\n\n3. Jiyoomietrii:\n   • Seera Pythagoras: $c = \\sqrt{a^2 + b^2}$.\n   • Bal'ina Geengoo: $A = \\pi r^2$.",
+        "keyTakeawayEn": "Real numbers power financial compound interest A = P(1 + r/n)ⁿᵗ, scientific notation, and geometric radical calculations."
       }
     ],
     "glossary": [
       {
         "termEn": "Rational Number",
         "termAm": "ራሽናል ቁጥር",
-        "termOm": "Lakkoofsa Raashinaalii",
-        "definitionEn": "Any number that can be expressed as a ratio p/q of integers.",
-        "definitionAm": "በክፍልፋይ p/q መልክ ሊጻፍ የሚችል ቁጥር ።",
-        "definitionOm": "Lakkoofsa bifa p/q tiin barreeffamuu danda'u."
+        "termOm": "Rational Number",
+        "definitionEn": "Any number that can be expressed as a fraction a/b where a, b ∈ ℤ and b ≠ 0.",
+        "definitionAm": "በክፍልፋይ a/b መልክ መፃፍ የሚችል ቁጥር (b ≠ 0)።",
+        "definitionOm": "Lakkoofsa bifa a/b tiin barreeffamuu danda'u (b ≠ 0)."
+      },
+      {
+        "termEn": "Irrational Number",
+        "termAm": "ኢራሽናል ቁጥር",
+        "termOm": "Irrational Number",
+        "definitionEn": "A real number that cannot be written as a simple fraction a/b, having a non-terminating, non-repeating decimal expansion.",
+        "definitionAm": "በክፍልፋይ መፃፍ የማይችል፣ ዴሲማሉ የማይያልቅ እና የማይደጋገም ቁጥር (እንደ √2, π)።",
+        "definitionOm": "Lakkoofsa bifa a/b tiin barreeffamuu hin dandeenye (fkn: √2, π)."
+      },
+      {
+        "termEn": "Real Numbers",
+        "termAm": "ሪያል ቁጥሮች (ℝ)",
+        "termOm": "Real Numbers (ℝ)",
+        "definitionEn": "The complete set combining all rational and irrational numbers (ℝ = ℚ ∪ ℚ').",
+        "definitionAm": "የሁሉም ራሽናል እና ኢራሽናል ቁጥሮች ስብስብ (ℝ = ℚ ∪ ℚ')።",
+        "definitionOm": "Tuuta lakkoofsota rational fi irrational hunda qabatu (ℝ = ℚ ∪ ℚ')."
+      },
+      {
+        "termEn": "Absolute Value",
+        "termAm": "አብሶሊዩት ቫልዩ |x|",
+        "termOm": "Absolute Value |x|",
+        "definitionEn": "The non-negative distance of a real number from zero on the number line.",
+        "definitionAm": "በቁጥር መስመር ላይ የአንድ ቁጥር ከ 0 ያለው ርቀት።",
+        "definitionOm": "Fageenya lakkoofsi tokko zero irraa qabu."
+      },
+      {
+        "termEn": "Surd",
+        "termAm": "ሰርድ / ራዲካል",
+        "termOm": "Surd / Radical",
+        "definitionEn": "An unresolved radical root of a rational number that results in an irrational value (e.g., √3).",
+        "definitionAm": "ሊወጣ የማይችል የኢራሽናል ቁጥር ስኩዌር ሩት (ለምሳሌ፦ √3)።",
+        "definitionOm": "Lakkoofsa square root irraa gadi hin baane (fkn: √3)."
+      },
+      {
+        "termEn": "Compound Interest",
+        "termAm": "ድርብ ወለድ",
+        "termOm": "Compound Interest",
+        "definitionEn": "Interest calculated on both initial principal and accumulated interest over previous periods.",
+        "definitionAm": "በመጀመሪያው ገንዘብ እና በበቀለው ወለድ ላይ ተደምሮ የሚታሰብ ወለድ።",
+        "definitionOm": "Dhala qarshii bu'uuraa fi dhala kanaan duraa irratti lakka'amu."
       }
     ]
   }

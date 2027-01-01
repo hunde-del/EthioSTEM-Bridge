@@ -16,7 +16,11 @@ object LocalNeuralLlmHelper {
         return status.supportsNeuralLlm && ModelFileHelper.isModelAvailable(context)
     }
 
-    suspend fun generateStemExplanation(context: Context, textbookText: String): Result<String> =
+    suspend fun generateStemExplanation(
+        context: Context,
+        textbookText: String,
+        contextTopic: String? = null
+    ): Result<String> =
         withContext(Dispatchers.IO) {
             try {
                 val modelFile = ModelFileHelper.getModelFile(context)
@@ -32,8 +36,9 @@ object LocalNeuralLlmHelper {
                     llmInference = LlmInference.createFromOptions(context, options)
                 }
 
+                val contextClause = if (!contextTopic.isNullOrBlank()) " in the context of '$contextTopic'" else ""
                 val prompt = """
-                    You are an Ethiopian secondary school STEM tutor. Explain the following science concept clearly in 3 simple bullet points for a Grade 9-12 student:
+                    You are an Ethiopian secondary school STEM tutor. Explain the following science concept$contextClause clearly in 3 simple bullet points for a Grade 9-12 student:
                     "$textbookText"
                 """.trimIndent()
 

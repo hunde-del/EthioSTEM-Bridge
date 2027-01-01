@@ -16,6 +16,9 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Biotech
 import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.rounded.DirectionsRun
+import androidx.compose.material.icons.rounded.Functions
+import androidx.compose.material.icons.rounded.Navigation
 import androidx.compose.material.icons.rounded.Science
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -120,7 +123,10 @@ fun VirtualLabScreen(modifier: Modifier = Modifier) {
                         Spacer(modifier = Modifier.height(6.dp))
                         when (state.labId) {
                             "physics_ohm" -> PhysicsCircuitLabCard(modifier = Modifier.padding(bottom = 28.dp))
+                            "physics_motion" -> MotionKinematicsLabCard(modifier = Modifier.padding(bottom = 28.dp))
+                            "physics_vector" -> VectorResolutionLabCard(modifier = Modifier.padding(bottom = 28.dp))
                             "chemistry_ph" -> ChemistryPhLabCard(modifier = Modifier.padding(bottom = 28.dp))
+                            "math_quadratic" -> QuadraticGrapherLabCard(modifier = Modifier.padding(bottom = 28.dp))
                             else -> BiologyCellExplorerLabCard(modifier = Modifier.padding(bottom = 28.dp))
                         }
                     }
@@ -180,6 +186,30 @@ private fun LabCategoryHubPage(
         )
 
         LabHubCard(
+            subject = "PHYSICS",
+            title = "Motion & Free Fall Lab",
+            description = "Simulate displacement, final velocity, and Earth's gravity with adjustable kinematics variables.",
+            icon = Icons.Rounded.DirectionsRun,
+            surface = LavenderSelected,
+            border = LavenderBorder,
+            accent = VioletPrimary,
+            badgeText = "v = u + at",
+            onClick = { onSelectLab("physics_motion", "Motion & Free Fall Lab") }
+        )
+
+        LabHubCard(
+            subject = "PHYSICS",
+            title = "Vector Resolution & Resultant",
+            description = "Resolve vectors A⃗ and B⃗ into components and calculate net resultant magnitude and angle.",
+            icon = Icons.Rounded.Navigation,
+            surface = LavenderSelected,
+            border = LavenderBorder,
+            accent = VioletPrimary,
+            badgeText = "R⃗ = A⃗ + B⃗",
+            onClick = { onSelectLab("physics_vector", "Vector Resolution Lab") }
+        )
+
+        LabHubCard(
             subject = "CHEMISTRY",
             title = "Acid–Base pH Scale",
             description = "Test common solutions on a 0–14 indicator beaker with bubbling reactions and ion balance.",
@@ -189,6 +219,18 @@ private fun LabCategoryHubPage(
             accent = PeachText,
             badgeText = "0–14 pH indicator",
             onClick = { onSelectLab("chemistry_ph", "pH Scale Lab") }
+        )
+
+        LabHubCard(
+            subject = "MATHEMATICS",
+            title = "Quadratic Parabola Grapher",
+            description = "Plot f(x) = ax² + bx + c curves live with vertex coordinates, discriminant, and real roots.",
+            icon = Icons.Rounded.Functions,
+            surface = PeachSurface,
+            border = PeachBorder,
+            accent = PeachText,
+            badgeText = "Parabola & Vertex",
+            onClick = { onSelectLab("math_quadratic", "Quadratic Grapher Lab") }
         )
 
         LabHubCard(

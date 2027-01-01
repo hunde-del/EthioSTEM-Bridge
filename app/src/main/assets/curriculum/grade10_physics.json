@@ -3,27 +3,207 @@
     "id": "g10_phys_ch1",
     "subject": "Physics",
     "grade": 10,
-    "titleEn": "Unit 1: Work, Energy & Power",
-    "titleAm": "ምዕራፍ 1፦ ሥራ፣ ጉልበት (ኃይል) እና አቅም",
-    "titleOm": "Boqonnaa 1: Hojii, Anniisaa fi Humna",
+    "titleEn": "Unit 1: Vector Quantities",
+    "titleAm": "ምዕራፍ 1፦ ቬክተር መጠኖች (Vector Quantities)",
+    "titleOm": "Boqonnaa 1: Hammangoota Vector (Vector Quantities)",
     "sections": [
       {
         "sectionId": "g10_p1_s1",
-        "headingEn": "1.1 Mechanical Work & Energy Conservation",
-        "bodyEn": "Work is done when a force causes displacement (W = F · d · cosθ). Energy is the capacity to do work. The Law of Conservation of Energy states energy cannot be created or destroyed.",
-        "explanationAm": "ኃይል መፈናቀል ሲያስከትል ሥራ ይሰራል (W = F × d)። ጉልበት ሥራ የመስራት ብቃት ነው ። ጉልበት አይፈጠርም ወይም አይጠፋም ።",
-        "explanationOm": "Hojiin yeroo humni tarkaanfii fidu hojjatama (W = F × d). Anniisaan dandeettii hojii hojjachuuti. Anniisaan hin uumamu hin badus.",
-        "keyTakeawayEn": "Total mechanical energy (Kinetic + Potential) remains constant in closed frictionless systems."
+        "headingEn": "1.1 Scalars and Vector Quantities",
+        "bodyEn": "In physics, any measurable property used to describe physical phenomena is called a Physical Quantity. Physical quantities are classified into two fundamental groups: Scalars and Vectors.\n\nScalar Quantities:\nA Scalar Quantity is a physical quantity that is completely specified by its magnitude (a numerical value together with an appropriate measurement unit), having NO directional dependence.\n• Examples: Mass (e.g., 12.5 kg), Distance (e.g., 50 m), Speed (e.g., 20 m/s), Time (e.g., 10 s), Temperature (e.g., 300 K), Energy/Work (e.g., 500 J), Density (1000 kg/m³).\n• Arithmetic Operations: Scalars follow standard algebraic rules of addition, subtraction, multiplication, and division (e.g., 2 kg + 3 kg = 5 kg).\n\nVector Quantities:\nA Vector Quantity is a physical quantity that requires BOTH a magnitude (numerical value & unit) AND a specific spatial direction for its complete description.\n• Examples: Displacement (e.g., 50 m East), Velocity (e.g., 20 m/s North), Acceleration (e.g., 9.8 m/s² downward), Force (e.g., 10 N downward), Weight (e.g., 98 N toward Earth's center), Momentum (e.g., 50 kg·m/s North), Electric Field.\n• Vector Rules: Vectors CANNOT be added arithmetically because direction must be accounted for using vector geometry or trigonometry.",
+        "explanationAm": "በፊዚክስ ውስጥ የሚለኩ መጠኖች (Physical Quantities) በሁለት መሠረታዊ ክፍሎች ይከፈላሉ፦ ስካላር (Scalar) እና ቬክተር (Vector)።\n\nስካላር መጠኖች (Scalar Quantities)፦\nመጠን (Magnitude) እና አሃድ (Unit) ብቻ ያላቸው፣ አቅጣጫ የሌላቸው አካላዊ መጠኖች ናቸው።\n• ምሳሌዎች፦ ማስ (12.5 kg)፣ ርቀት (50 m)፣ ስፒድ (20 m/s)፣ ጊዜ (10 s)፣ ሙቀት (300 K)፣ ኤነርጂ እና ሥራ (500 J)፣ ዴንሲቲ።\n• የሂሳብ ስሌት፦ ተራ የሂሳብ ድምርን ይከተላሉ (ለምሳሌ፦ 2 kg + 3 kg = 5 kg)።\n\nቬክተር መጠኖች (Vector Quantities)፦\nምሉዕ ለመሆን ሁለቱንም፦ መጠን (Magnitude) እና አቅጣጫ (Direction) የሚፈልጉ አካላዊ መጠኖች ናቸው።\n• ምሳሌዎች፦ ቦታ መለወጥ/Displacement (50 m ወደ ምስራቅ)፣ ቪሎሲቲ (20 m/s ወደ ሰሜን)፣ አክሰሌሬሽን (9.8 m/s² ወደ ታች)፣ ኃይል/Force (10 N ወደ ታች)፣ ክብደት/Weight እና ሞመንተም።\n• ቬክተሮች በተራ ሂሳብ አይደመሩም፤ አቅጣጫቸው በጂኦሜትሪ ታሳቢ ይደረጋል።",
+        "explanationOm": "Hammangaa Fiiziksii:\n\n1. Scalar Quantities: Hammangaa guddistuu (Magnitude) qofa qabu, kallattii hin qaban (fkn: Ulfaatina, Fageenya, Saffisa, Yeroo, Tempireechara, Anniisaa).\n2. Vector Quantities: Hammangaa guddistuu fi Kallattii (Direction) qabu (fkn: Displacement, Velocity, Acceleration, Humna, Weight).",
+        "keyTakeawayEn": "Scalars possess magnitude only (mass, speed, energy); Vectors possess both magnitude and spatial direction (displacement, velocity, force)."
+      },
+      {
+        "sectionId": "g10_p1_s2",
+        "headingEn": "1.2 Vector Representations and Types of Vectors",
+        "bodyEn": "Vectors are represented algebraically using boldface letters (A) or letters with an arrow overhead (A⃗), while vector magnitude is denoted |A⃗| or simply A.\n\nGraphical Arrow Representation:\nGeometrically, a vector is represented by a scaled arrow segment:\n• Tail (Initial Point): Starting point of vector.\n• Head (Terminal Arrowhead): Points in the specific directional angle.\n• Arrow Length: Proportional to the vector's magnitude according to a specified scale (e.g., 1 cm = 5 N).\n\nSpecial Categories & Types of Vectors:\n1. Null / Zero Vector (0⃗): A vector having zero magnitude (|0⃗| = 0) and an arbitrary/indefinite direction.\n2. Unit Vector (û): A dimensionless vector having a magnitude of exactly 1 (|û| = 1), used strictly to specify spatial direction.\n3. Equal Vectors: Two or more vectors possessing EXACTLY the same magnitude AND pointing in the same direction.\n4. Negative of a Vector (-A⃗): A vector having the same magnitude as A⃗ but pointing in the EXACT OPPOSITE direction (180° opposite).\n5. Parallel Vectors: Vectors pointing in the same direction (angle θ = 0° between them).\n6. Anti-parallel Vectors: Vectors pointing in opposite directions (angle θ = 180° between them).",
+        "explanationAm": "የቬክተር መግለጫ እና የቬክተር አይነቶች፦\n\nበጂኦሜትሪ ቬክተር በቀስት (Arrow) ይገለፃል፦\n• ጅራት (Tail)፦ የቬክተሩ መነሻ ነጥብ።\n• ራስ (Head)፦ አቅጣጫውን የሚያሳይ የቀስቱ ጫፍ።\n• የቀስቱ ርዝመት፦ ከተቀመጠው ስኬል ጋር በተመጣጠነ መጠን የቬክተሩን መጠን ይወክላል።\n\nየቬክተር አይነቶች፦\n1. ዜሮ/ነል ቬክተር (Null Vector 0⃗)፦ መጠኑ ዜሮ የሆነ ቬክተር::\n2. ዩኒት ቬክተር (Unit Vector û)፦ መጠኑ 1 የሆነ እና አቅጣጫን ብቻ የሚያሳይ ቬክተር::\n3. እኩል ቬክተሮች (Equal Vectors)፦ ተመሳሳይ መጠን እና ተመሳሳይ አቅጣጫ ያላቸው።\n4. ኔጌቲቭ ቬክተር (-A⃗)፦ ተመሳሳይ መጠን አላቸው ነገር ግን አቅጣጫቸው ተቃራኒ (180° የተገለበጠ) የሆነ።\n5. ፓራለል ቬክተሮች፦ ተመሳሳይ አቅጣጫ ያላቸው (θ = 0°)።",
+        "explanationOm": "Mul'isa fi Gosa Vector:\n\n• Tail: Jalqaba vector.\n• Head: Xiyya kallattii agarsiisu.\n• Dheerina Xiyyaa: Guddistuu vector bakka bu'a.\n\nGosa Vector:\n1. Null Vector: Guddistuu zero qaba.\n2. Unit Vector: Guddistuu 1 qaba.\n3. Equal Vectors: Guddistuu fi kallattii wal-fakkaataa qabu.\n4. Negative Vector (-A⃗): Guddistuu wal-qixa garuu kallattii faallaa (180°).",
+        "keyTakeawayEn": "Vectors are graphically represented by scaled arrows where length represents magnitude and arrowhead shows direction."
+      },
+      {
+        "sectionId": "g10_p1_s3",
+        "headingEn": "1.3 Vector Addition, Subtraction, and Resultant Vector",
+        "bodyEn": "When multiple vectors act on an object, their combined effect is represented by a single vector called the Resultant Vector (R⃗).\n\nThe Resultant Vector (R⃗):\nThe Resultant Vector R⃗ is a single vector that produces the same physical effect as two or more individual vectors combined:\nR⃗ = A⃗ + B⃗.\n\nMathematical Laws of Vector Addition:\n1. Commutative Law: The order of vector addition does not alter the resultant:\n   A⃗ + B⃗ = B⃗ + A⃗.\n2. Associative Law: The grouping of vectors during addition does not alter the resultant:\n   A⃗ + (B⃗ + C⃗) = (A⃗ + B⃗) + C⃗.\n\nSpecial Collinear Cases:\n• Parallel Vectors (Same Direction θ = 0°): Resultant magnitude R = A + B (in the same direction).\n• Anti-parallel Vectors (Opposite Direction θ = 180°): Resultant magnitude R = |A - B| (in the direction of the larger vector).\n• Perpendicular Vectors (θ = 90°): Resultant magnitude calculated via Pythagorean theorem R = √(A² + B²).\n\nVector Subtraction:\nSubtracting vector B⃗ from vector A⃗ is defined as adding the negative (opposite) vector (-B⃗) to A⃗:\nA⃗ - B⃗ = A⃗ + (-B⃗).",
+        "explanationAm": "የቬክተር ድምር፣ ቅነሳ እና ሪዘልታንት ቬክተር (Resultant Vector)፦\n\nሪዘልታንት ቬክተር (Resultant Vector R⃗)፦\nሁለት ወይም ከዛ በላይ የሆኑ ቬክተሮች ተደምረው የሚሰጡትን ውጤት ብቻውን የሚወክል አንድ ቬክተር ነው፦ R⃗ = A⃗ + B⃗።\n\nየቬክተር ድምር ህጎች፦\n1. ኮሙታቲቭ ህግ፦ A⃗ + B⃗ = B⃗ + A⃗።\n2. አሶሲዬቲቭ ህግ፦ A⃗ + (B⃗ + C⃗) = (A⃗ + B⃗) + C⃗።\n\nልዩ አጋጣሚዎች፦\n• በደብል ተመሳሳይ አቅጣጫ (θ = 0°) ➔ R = A + B።\n• በተቃራኒ አቅጣጫ (θ = 180°) ➔ R = |A - B|።\n• በ 90° ማዕዘን (Perpendicular θ = 90°) ➔ R = √(A² + B²)።\n\nየቬክተር ቅነሳ (Vector Subtraction)፦\nA⃗ - B⃗ ማለት የ B⃗ ን ኔጌቲቭ ቬክተር (-B⃗) በ A⃗ ላይ መደመር ማለት ነው፦ A⃗ - B⃗ = A⃗ + (-B⃗)።",
+        "explanationOm": "Resultant Vector (R⃗ = A⃗ + B⃗):\n\n• Commutative Law: A⃗ + B⃗ = B⃗ + A⃗.\n• Perpendicular (90°): R = √(A² + B²).\n• Vector Subtraction: A⃗ - B⃗ = A⃗ + (-B⃗).",
+        "keyTakeawayEn": "The Resultant Vector R⃗ = A⃗ + B⃗ is the single vector representing combined vector effects; vector subtraction adds the negative vector A⃗ - B⃗ = A⃗ + (-B⃗)."
+      },
+      {
+        "sectionId": "g10_p1_s4",
+        "headingEn": "1.4 Graphical Methods of Vector Addition",
+        "bodyEn": "Graphical methods enable adding vectors accurately by drawing scaled diagrams using a ruler and protractor.\n\n1. Triangle Law of Vector Addition (Head-to-Tail Method):\nUsed for adding two vectors A⃗ and B⃗:\n• Draw vector A⃗ to scale starting from origin.\n• Place the tail of vector B⃗ at the head of vector A⃗.\n• The Resultant vector R⃗ is drawn from the tail of A⃗ (start) to the head of B⃗ (finish).\n\n2. Parallelogram Law of Vector Addition (Tail-to-Tail Method):\nUsed for two vectors A⃗ and B⃗ originating from a common point:\n• Place tails of both vectors A⃗ and B⃗ at the same initial point.\n• Complete a parallelogram using A⃗ and B⃗ as adjacent sides.\n• The Resultant vector R⃗ is the diagonal drawn from the common tail origin to the opposite vertex.\n\n3. Polygon Law of Vector Addition (Multiple Vectors):\nExtension of head-to-tail method for adding 3 or more vectors (A⃗, B⃗, C⃗, D⃗...):\n• Join vectors head-to-tail sequentially in series.\n• Resultant R⃗ is the closing vector drawn from tail of first vector to head of final vector.",
+        "explanationAm": "የቬክተር ድምር በግራፊካል ዘዴዎች (Graphical Methods)፦\n\n1. በትሪያንግል ህግ (Head-to-Tail Method)፦\n• የ ቬክተር A⃗ ን ቀስት በስኬል መስራት።\n• የ ቬክተር B⃗ ን ጅራት (Tail) በ A⃗ ራስ (Head) ላይ ማስቀመጥ።\n• ሪዘልታንት R⃗ ከ A⃗ ጅራት ተነስቶ ወደ B⃗ ራስ የሚሰመር ቀስት ነው።\n\n2. በፓራሌሎግራም ህግ (Parallelogram Method)፦\n• የሁለቱንም ቬክተሮች (A⃗ እና B⃗) ጅራት በአንድ ነጥብ ላይ ማገናኘት።\n• በሁለቱ ቬክተሮች አጋዥነት ፓራሌሎግራም መስራት።\n• ሪዘልታንት R⃗ ከመነሻው ነጥብ ወደ ተቃራኒው ማዕዘን የሚሰመር ዲያጎናል (Diagonal) መስመር ነው።\n\n3. የፖሊጎን ህግ (Polygon Method)፦ ከሁለት በላይ ለሆኑ በርካታ ቬክተሮች የሚጠቅም የ Head-to-Tail ዘዴ ነው።",
+        "explanationOm": "Malleen Graphiitiin Vector Dabalani:\n\n1. Triangle Method (Head-to-Tail): Tail B⃗ Head A⃗ irratti kaa'uun Resultant R⃗ jalqaba irraa gara dhumaatti sararuu.\n2. Parallelogram Method: Tails A⃗ fi B⃗ bakka tokkotti wal-qabsiisuun diagonal sararuu.\n3. Polygon Method: Vectors baay'ee Head-to-Tailiin wal-qabsiisuu.",
+        "keyTakeawayEn": "Graphical addition uses Triangle (Head-to-Tail), Parallelogram (Tail-to-Tail), or Polygon rules to determine resultant vector R⃗."
+      },
+      {
+        "sectionId": "g10_p1_s5",
+        "headingEn": "1.5 Vector Resolution into Rectangular Components",
+        "bodyEn": "Vector Resolution is the process of splitting a single vector into two perpendicular components along coordinate axes (x-axis and y-axis).\n\nRectangular Components of Vector A⃗:\nFor a vector A⃗ making an angle θ with the positive x-axis:\n• Horizontal Component (Aₓ): Aₓ = A · cos θ\n• Vertical Component (Aᵧ): Aᵧ = A · sin θ.\n• Vector Representation: A⃗ = Aₓ î + Aᵧ ĵ (where î and û represent unit vectors along x and y axes).\n\nReconstructing Vector Magnitude & Direction:\nIf components Aₓ and Aᵧ are known:\n• Magnitude: A = √(Aₓ² + Aᵧ²)\n• Direction Angle (θ): θ = tan⁻¹(|Aᵧ / Aₓ|).\n\nAnalytical Method for Adding Multiple Vectors:\n1. Resolve each vector into x and y components: Aₓ = A cos θ, Aᵧ = A sin θ.\n2. Sum all x-components: Rₓ = Σ Aₓ = Aₓ + Bₓ + Cₓ...\n3. Sum all y-components: Rᵧ = Σ Aᵧ = Aᵧ + Bᵧ + Cᵧ...\n4. Calculate Resultant Magnitude: R = √(Rₓ² + Rᵧ²)\n5. Calculate Resultant Angle: θ = tan⁻¹(|Rᵧ / Rₓ|).",
+        "explanationAm": "ቬክተርን ወደ ክፍሎቹ መበተን (Vector Resolution)፦\n\nአንድን ቬክተር A⃗ ከ x-axis ጋር θ ማዕዘን ሲሰራ ወደ ሁለት የቀጥታ ክፍሎች መበተን ይቻላል፦\n• አግድም ክፍል (Horizontal Component Aₓ)፦ Aₓ = A · cos θ\n• ቋሚ ክፍል (Vertical Component Aᵧ)፦ Aᵧ = A · sin θ።\n• በዩኒት ቬክተር፦ A⃗ = Aₓ î + Aᵧ ĵ።\n\nመጠን እና አቅጣጫን መልሶ ማስላት፦\n• መጠን፦ A = √(Aₓ² + Aᵧ²)\n• ማዕዘን አቅጣጫ፦ θ = tan⁻¹(|Aᵧ / Aₓ|)።\n\nአናሊቲካል መንገድ (Analytical Method for Resultant)፦\n1. የሁሉንም ቬክተሮች Rₓ = Σ Aₓ እና Rᵧ = Σ Aᵧ መደመር።\n2. ሪዘልታንት R = √(Rₓ² + Rᵧ²)።\n3. አቅጣጫ θ = tan⁻¹(|Rᵧ / Rₓ|)።",
+        "explanationOm": "Vector Resolution (Kutaatti Qooduu):\n\n• Horizontal Component: Aₓ = A cos θ.\n• Vertical Component: Aᵧ = A sin θ.\n• Magnitude: A = √(Aₓ² + Aᵧ²).\n• Angle: θ = tan⁻¹(|Aᵧ / Aₓ|).\n\nAnalytical Resultant:\nRₓ = Σ Aₓ, Rᵧ = Σ Aᵧ ⇒ R = √(Rₓ² + Rᵧ²).",
+        "keyTakeawayEn": "Vector resolution splits a vector into Aₓ = A cos θ and Aᵧ = A sin θ; resultant magnitude is R = √(Rₓ² + Rᵧ²)."
       }
     ],
     "glossary": [
       {
-        "termEn": "Work",
-        "termAm": "ሥራ",
-        "termOm": "Hojii",
-        "definitionEn": "Product of force and displacement in direction of force (Joules).",
-        "definitionAm": "የኃይል እና የመፈናቀል ብዜት (በጁል ይለካል) ።",
-        "definitionOm": "Baay'ataa humnaa fi tarkaanfii kallattii humnaatiin."
+        "termEn": "Scalar",
+        "termAm": "ስካላር",
+        "termOm": "Scalar",
+        "definitionEn": "Physical quantity specified completely by magnitude and unit, without direction.",
+        "definitionAm": "መጠን እና አሃድ ብቻ ያለው አቅጣጫ የሌለው አካላዊ መጠን።",
+        "definitionOm": "Hammangaa guddistuu qofa qabu."
+      },
+      {
+        "termEn": "Vector",
+        "termAm": "ቬክተር",
+        "termOm": "Vector",
+        "definitionEn": "Physical quantity requiring both magnitude and spatial direction.",
+        "definitionAm": "መጠን እና አቅጣጫ ያለው አካላዊ መጠን።",
+        "definitionOm": "Hammangaa guddistuu fi kallattii qabu."
+      },
+      {
+        "termEn": "Resultant Vector",
+        "termAm": "ሪዘልታንት ቬክተር (R⃗)",
+        "termOm": "Resultant Vector (R⃗)",
+        "definitionEn": "Single vector representing the combined net effect of multiple vectors.",
+        "definitionAm": "የሁለት እና ከዚያ በላይ ቬክተሮች ድምር ውጤት የሆነ አንድ ቬክተር።",
+        "definitionOm": "Vector tokko kan wal-iti qabama vectors biraa bakka bu'u."
+      },
+      {
+        "termEn": "Unit Vector",
+        "termAm": "ዩኒት ቬክተር (û)",
+        "termOm": "Unit Vector (û)",
+        "definitionEn": "Dimensionless vector possessing a magnitude of exactly one unit.",
+        "definitionAm": "መጠኑ 1 የሆነ እና አቅጣጫን ለመጠቆም የሚያገለግል ቬክተር።",
+        "definitionOm": "Vector guddistuu 1 qabu."
+      },
+      {
+        "termEn": "Vector Resolution",
+        "termAm": "ቬክተር መበተን (Vector Resolution)",
+        "termOm": "Vector Resolution",
+        "definitionEn": "Process of decomposing a single vector into perpendicular rectangular components.",
+        "definitionAm": "አንድን ቬክተር ወደ ቋሚ እና አግድም ክፍሎች የመክፈል ሂደት።",
+        "definitionOm": "Vector qaama adda addாtti qooduu."
+      },
+      {
+        "termEn": "Parallelogram Law",
+        "termAm": "የፓራሌሎግራም ህግ",
+        "termOm": "Seera Parallelogram",
+        "definitionEn": "Graphical method finding resultant diagonal of two tail-to-tail vectors.",
+        "definitionAm": "ሁለት ቬክተሮችን በጅራታቸው በማገናኘት ሪዘልታንቱን በዲያጎናል የመፈለጊያ ዘዴ።",
+        "definitionOm": "Malleen resultant diagonal irraa argachuun vector dabalani."
+      }
+    ]
+  },
+  {
+    "id": "g10_phys_ch2",
+    "subject": "Physics",
+    "grade": 10,
+    "titleEn": "Unit 2: Uniformly Accelerated Motion",
+    "titleAm": "ምዕራፍ 2፦ በቋሚ አክሰሌሬሽን የሚሄድ እንቅስቃሴ",
+    "titleOm": "Boqonnaa 2: Sosochii Saffisiisa Dhaabbataa (Uniformly Accelerated Motion)",
+    "sections": [
+      {
+        "sectionId": "g10_p2_s1",
+        "headingEn": "2.1 Position and Displacement",
+        "bodyEn": "Kinematics is the branch of mechanics describing the motion of objects without considering the forces causing the motion.\n\nPosition Vector (r⃗):\nThe location of a particle at any space point relative to a chosen reference frame origin O.\n\nDistance vs Displacement:\n• Distance (s): The total path length traveled by a moving body regardless of motion direction.\n  – Properties: Scalar quantity, always positive (s ≥ 0), depends on exact path taken.\n• Displacement (Δx⃗): The shortest straight-line vector distance pointing from initial position x⃗ᵢ to final position x⃗𝒪.\n  – Formula: Δx⃗ = x⃗𝒪 - x⃗ᵢ.\n  – Properties: Vector quantity (possesses magnitude and direction), can be positive, negative, or zero.\n  – Relationship: Magnitude of displacement is less than or equal to distance (|Δx⃗| ≤ s). Equals distance ONLY during 1D straight-line motion without direction reversal.",
+        "explanationAm": "ቦታ (Position) እና ቦታ መለወጥ (Displacement)፦\n\nቦታ (Position Vector r⃗)፦\nየአንድ አካል ቦታ ከመነሻ ነጥብ (Origin O) አንጻር የሚለካበት መግለጫ።\n\nርቀት (Distance) እና ቦታ መለወጥ (Displacement)፦\n• ርቀት (Distance s)፦ አንድ አካል የተጓዘው አጠቃላይ መንገድ ርዝመት።\n  – ስካላር መጠን ነው፣ ሁልጊዜ ፖዘቲቭ ነው (s ≥ 0)።\n• ቦታ መለወጥ (Displacement Δx⃗)፦ ከመነሻ ነጥብ (xᵢ) ወደ መድረሻ ነጥብ (x𝒪) የሚሰመር አጭሩ ቀጥተኛ መስመር።\n  – ፎርሙላ፦ Δx⃗ = x⃗𝒪 - x⃗ᵢ።\n  – ቬክተር መጠን ነው (ፖዘቲቭ፣ ኔጌቲቭ ወይም ዜሮ ሊሆን ይችላል)።\n  – |Δx⃗| ≤ s (ቦታ መለወጥ ከርቀት ያነሰ ወይም እኩል ነው)።",
+        "explanationOm": "Position fi Displacement:\n\n• Distance (s): Dheerina karaa qaamni tokko deeme (Scalar, s ≥ 0).\n• Displacement (Δx⃗): Sarara qajeelaa gabaabaa bakka jalqabaa irraa gara dhumaatti (Vector, Δx⃗ = x⃗𝒪 - x⃗ᵢ).\n• |Δx⃗| ≤ s.",
+        "keyTakeawayEn": "Distance (s) is total path length (scalar), while Displacement (Δx⃗ = x⃗𝒪 - x⃗ᵢ) is straight-line change in position (vector)."
+      },
+      {
+        "sectionId": "g10_p2_s2",
+        "headingEn": "2.2 Average Velocity and Instantaneous Velocity",
+        "bodyEn": "Speed and Velocity describe how fast an object moves, but velocity incorporates direction.\n\nAverage Speed vs Average Velocity:\n• Average Speed (v_avg): Total distance traveled divided by total elapsed time:\n  Average Speed = Total Distance / Total Time = s / t.\n• Average Velocity (v⃗_avg): Net displacement divided by total elapsed time:\n  v⃗_avg = Δx⃗ / Δt = (x⃗𝒪 - x⃗ᵢ) / (t𝒪 - tᵢ).\n  – Unit: meters per second (m/s).\n\nInstantaneous Velocity (v⃗):\nThe velocity of a moving object at a specific, exact instant in time.\n• Mathematical definition: The limit of average velocity as elapsed time interval Δt approaches zero:\n  v⃗ = lim(Δt → 0) [Δx⃗ / Δt] = dx⃗ / dt.\n• Speedometer Reading: A vehicle speedometer indicates Instantaneous Speed (magnitude of instantaneous velocity) at that second.",
+        "explanationAm": "አማካኝ ቪሎሲቲ (Average Velocity) እና ፈጣን ቪሎሲቲ (Instantaneous Velocity)፦\n\nአማካኝ ስፒድ እና አማካኝ ቪሎሲቲ፦\n• አማካኝ ስፒድ (Average Speed)፦ አጠቃላይ ርቀት ሲካፈል ለአጠቃላይ ጊዜ = s / t።\n• አማካኝ ቪሎሲቲ (v⃗_avg)፦ አጠቃላይ ቦታ መለወጥ (Displacement) ሲካፈል ለወሰደው ጊዜ፦\n  v⃗_avg = Δx⃗ / Δt = (x𝒪 - xᵢ) / (t𝒪 - tᵢ) (አሃድ፦ m/s)።\n\nፈጣን ቪሎሲቲ (Instantaneous Velocity v⃗)፦\nአንድ አካል በአንድ በተወሰነ ቅጽበት (instant) ላይ ያለው ቪሎሲቲ ነው።\n• ቪሎሲቲው በካሜራ ወይም በስፒዶሜትር (Speedometer) በቅጽበት የሚለካው መጠን ነው።",
+        "explanationOm": "Saffisa fi Velocity:\n\n• Average Speed = Total Distance / Total Time.\n• Average Velocity (v⃗_avg) = Δx⃗ / Δt = (x𝒪 - xᵢ) / (t𝒪 - tᵢ).\n• Instantaneous Velocity (v⃗): Saffisa yeroo qabatamaa tokko keessatti ilaalamu (Speedometer).",
+        "keyTakeawayEn": "Average velocity is v⃗_avg = Δx⃗ / Δt (vector), while instantaneous velocity is the precise velocity at a specific time instant."
+      },
+      {
+        "sectionId": "g10_p2_s3",
+        "headingEn": "2.3 Acceleration and Deceleration",
+        "bodyEn": "Acceleration (a⃗) measures the rate at which an object's velocity changes over time.\n\nDefinition & Formula of Acceleration:\n• Average Acceleration (a⃗_avg): The change in velocity Δv⃗ divided by elapsed time interval Δt:\n  a⃗_avg = Δv⃗ / Δt = (v⃗ - u⃗) / t,\n  where u⃗ is initial velocity, v⃗ is final velocity, and t is time.\n• SI Unit: meters per second squared (m/s²).\n\nTypes of Acceleration:\n1. Positive Acceleration: Velocity increases over time in the positive direction (v > u ⇒ a > 0).\n2. Deceleration / Retardation / Negative Acceleration: Velocity decreases over time (v < u ⇒ a < 0), meaning acceleration acts in the opposite direction of motion.\n3. Uniform (Constant) Acceleration: Velocity changes by equal amounts in equal time intervals.\n4. Zero Acceleration: Velocity remains constant (v = u), meaning the object moves with uniform velocity.",
+        "explanationAm": "አክሰሌሬሽን (Acceleration a⃗) እና ዲሰሌሬሽን (Deceleration)፦\n\nአክሰሌሬሽን በጊዜ ውስጥ የቪሎሲቲ ለውጥ መጠን ነው፦\n• አማካኝ አክሰሌሬሽን (a⃗_avg)፦\n  a⃗_avg = Δv / Δt = (v - u) / t፣\n  u = የመጀመሪያ ቪሎሲቲ፣ v = የመጨረሻ ቪሎሲቲ፣ t = ጊዜ።\n• SI አሃድ፦ m/s² (ሜትር በሰከንድ ስኩዌር)።\n\nየአክሰሌሬሽን አይነቶች፦\n1. ፖዘቲቭ አክሰሌሬሽን፦ ቪሎሲቲው እየጨመረ ሲሄድ (v > u)።\n2. ዲሰሌሬሽን (Deceleration / Retardation)፦ ቪሎሲቲው እየቀነሰ ሲሄድ (v < u፣ አክሰሌሬሽኑ ኔጌቲቭ ይሆናል)።\n3. ዩኒፎርም አክሰሌሬሽን፦ ቪሎሲቲው በእኩል ጊዜ ውስጥ በእኩል መጠን ሲለወጥ።\n4. ዜሮ አክሰሌሬሽን፦ ቪሎሲቲው ሳይለወጥ ቋሚ (uniform velocity) ሲሆን።",
+        "explanationOm": "Acceleration (a⃗):\n\nFoormulaa: a = (v - u) / t. (SI unit: m/s²).\n\n• Positive Acceleration: Saffisni dabalaa deema (v > u).\n• Deceleration: Saffisni hir'achaa deema (v < u, a < 0).\n• Uniform Acceleration: Jijjiiramni saffisaa yeroo wal-qixa keessatti wal-qixa ta'uu.",
+        "keyTakeawayEn": "Acceleration is the rate of change of velocity a = (v - u) / t in m/s²; velocity reduction is deceleration (negative acceleration)."
+      },
+      {
+        "sectionId": "g10_p2_s4",
+        "headingEn": "2.4 Kinematic Equations of Motion with Constant Acceleration",
+        "bodyEn": "Uniformly accelerated motion obeys four fundamental kinematic equations connecting initial velocity (u), final velocity (v), acceleration (a), time (t), and displacement (s):\n\nThe 4 Kinematic Equations:\n1. First Equation: v = u + a · t\n2. Second Equation: s = ½ (u + v) · t\n3. Third Equation: s = u · t + ½ a · t²\n4. Fourth Equation: v² = u² + 2 a · s.\n\nFree Fall Motion Under Gravity:\nVertical motion under Earth's gravity in the absence of air resistance represents uniform acceleration where:\n• Acceleration a = -g = -9.8 m/s² (or -10 m/s² downward).\n• Dropped from rest: Initial velocity u = 0.\n• At Maximum Height: Final vertical velocity v = 0.\n• Symmetric Flight Time: Time taken to reach maximum height equals time taken to fall back to release level.",
+        "explanationAm": "በቋሚ አክሰሌሬሽን የሚሄድ አካል 4ቱ የኪነማቲክስ ህጎች (Kinematic Equations)፦\n\n1. 1ኛው ኢኩዌዥን፦ v = u + a·t\n2. 2ኛው ኢኩዌዥን፦ s = ½ (u + v)·t\n3. 3ኛው ኢኩዌዥን፦ s = u·t + ½ a·t²\n4. 4ኛው ኢኩዌዥን፦ v² = u² + 2 a·s።\n\nተለዋዋጮች፦ u = የመጀመሪያ ቪሎሲቲ፣ v = የመጨረሻ ቪሎሲቲ፣ a = አክሰሌሬሽን፣ t = ጊዜ፣ s = ቦታ መለወጥ።\n\nበስበት ኃይል በነፃነት የሚወድቅ አካል (Free Fall)፦\n• አክሰሌሬሽን a = -g = -9.8 m/s² (ወደ ታች)።\n• በነፃነት ከተለቀቀ (dropped) ➔ u = 0።\n• ከፍተኛው ከፍታ ላይ ሲደርስ ➔ v = 0።",
+        "explanationOm": "Kinematic Equations (a = constant):\n\n1. v = u + at\n2. s = ½ (u + v)t\n3. s = ut + ½ at²\n4. v² = u² + 2as.\n\nFree Fall: a = -g = -9.8 m/s². Uumamaan ol kufu v = 0 ta'a.",
+        "keyTakeawayEn": "The 4 kinematic equations connect u, v, a, t, and s; free fall under gravity undergoes uniform downward acceleration g = 9.8 m/s²."
+      },
+      {
+        "sectionId": "g10_p2_s5",
+        "headingEn": "2.5 Graphical Representation of Motion",
+        "bodyEn": "Graphs provide clear visual analysis of motion parameters over time:\n\n1. Position-Time (x-t) Graphs:\n• Slope of x-t graph = Velocity (v = Δx / Δt).\n• Straight sloped line: Constant velocity (zero acceleration).\n• Curved parabolic line: Accelerated motion (changing slope).\n\n2. Velocity-Time (v-t) Graphs:\n• Slope of v-t graph = Acceleration (a = Δv / Δt).\n• Area under v-t curve = Net Displacement (s = ∫ v dt).\n• Horizontal line: Zero acceleration (constant velocity).\n• Straight sloped line: Constant (uniform) acceleration.\n\n3. Acceleration-Time (a-t) Graphs:\n• Area under a-t curve = Change in Velocity (Δv = v - u).\n• Horizontal line above zero: Uniform positive acceleration.",
+        "explanationAm": "የእንቅስቃሴ ግራፎች ትንተና፦\n\n1. ፖዚሽን-ጊዜ (x-t) ግራፍ፦\n• የስሎፑ ዋጋ (Slope) = ቪሎሲቲ (v = Δx / Δt)።\n• ቀጥተኛ መስመር ከሆነ ➔ ቋሚ ቪሎሲቲ።\n\n2. ቪሎሲቲ-ጊዜ (v-t) ግራፍ፦\n• የስሎፑ ዋጋ (Slope) = አክሰሌሬሽን (a = Δv / Δt)።\n• በ v-t ግራፍ ስር ያለው ስፋት (Area under curve) = ቦታ መለወጥ (Displacement s)።\n\n3. አክሰሌሬሽን-ጊዜ (a-t) ግራፍ፦\n• በ a-t ግራፍ ስር ያለው ስፋት (Area) = የቪሎሲቲ ለውጥ (Δv)።",
+        "explanationOm": "Graphii Motion:\n\n1. Position-Time (x-t) Graph: Slope = Velocity (v).\n2. Velocity-Time (v-t) Graph: Slope = Acceleration (a), Area under graph = Displacement (s).\n3. Acceleration-Time (a-t) Graph: Area under graph = Change in velocity (Δv).",
+        "keyTakeawayEn": "The slope of an x-t graph is velocity; the slope of a v-t graph is acceleration, and the area under a v-t graph is displacement."
+      },
+      {
+        "sectionId": "g10_p2_s6",
+        "headingEn": "2.6 Relative Velocity in One Dimension",
+        "bodyEn": "Relative Velocity describes the velocity of an object A as observed from the moving frame of reference of object B.\n\nRelative Velocity Formula:\nThe velocity of object A relative to object B (v⃗_AB) is:\nv⃗_AB = v⃗_A - v⃗_B,\nwhere v⃗_A and v⃗_B are velocities relative to a stationary ground reference frame.\n\n1D Motion Direction Rules:\n• Case 1: Two Objects Moving in the SAME Direction:\n  Relative speed v_AB = v_A - v_B. (Appears slower to each other).\n• Case 2: Two Objects Moving in OPPOSITE Directions:\n  Relative speed v_AB = v_A - (-v_B) = v_A + v_B. (Appears faster to each other, e.g., passing cars on a highway).",
+        "explanationAm": "ተዛማጅ ቪሎሲቲ (Relative Velocity in 1D)፦\n\nተዛማጅ ቪሎሲቲ ማለት የአንድ አካል A ቪሎሲቲ ከሌላው ተንቀሳቃሽ አካል B አንጻር የሚለካበት መንገድ ነው፦\nv⃗_AB = v⃗_A - v⃗_B።\n\nበአንድ መስመር ላይ ያሉ አጋጣሚዎች፦\n1. ሁለቱም አካላት በተመሳሳይ አቅጣጫ ሲጓዙ፦\n   v_AB = v_A - v_B (እርስ በርስ ቀስ ብለው የሚሄዱ ይመስላሉ)።\n2. ሁለቱም አካላት በተቃራኒ አቅጣጫ ሲጓዙ፦\n   v_AB = v_A + v_B (በከፍተኛ ፍጥነት የሚተላለፉ ይመስላሉ)።",
+        "explanationOm": "Relative Velocity (v⃗_AB = v⃗_A - v⃗_B):\n\n• Kallattii Wal-fakkaataa: v_AB = v_A - v_B.\n• Kallattii Faallaa: v_AB = v_A + v_B.",
+        "keyTakeawayEn": "Relative velocity v⃗_AB = v⃗_A - v⃗_B calculates object velocity relative to a moving observer."
+      }
+    ],
+    "glossary": [
+      {
+        "termEn": "Displacement",
+        "termAm": "ቦታ መለወጥ (Displacement)",
+        "termOm": "Displacement",
+        "definitionEn": "Shortest straight-line vector distance pointing from initial to final position.",
+        "definitionAm": "ከመነሻ ወደ መድረሻ ነጥብ የሚሰመር አጭሩ ቀጥተኛ መስመር (ቬክተር)።",
+        "definitionOm": "Sarara qajeelaa gabaabaa bakka jalqabaa irraa gara dhumaatti."
+      },
+      {
+        "termEn": "Velocity",
+        "termAm": "ቪሎሲቲ",
+        "termOm": "Velocity",
+        "definitionEn": "Vector rate of change of displacement with respect to time (m/s).",
+        "definitionAm": "በጊዜ ውስጥ የቦታ መለወጥ ለውጥ መጠን (ቬክተር)።",
+        "definitionOm": "Jijjiirama displacement yeroon qoodame."
+      },
+      {
+        "termEn": "Acceleration",
+        "termAm": "አክሰሌሬሽን",
+        "termOm": "Acceleration",
+        "definitionEn": "Rate of change of velocity over time (a = (v - u)/t in m/s²).",
+        "definitionAm": "በጊዜ ውስጥ የቪሎሲቲ ለውጥ መጠን (m/s²)።",
+        "definitionOm": "Jijjiirama velocity yeroon qoodame (m/s²)."
+      },
+      {
+        "termEn": "Free Fall",
+        "termAm": "በነፃነት መውደቅ (Free Fall)",
+        "termOm": "Free Fall",
+        "definitionEn": "Vertical motion under Earth's gravitational acceleration g = 9.8 m/s² without air drag.",
+        "definitionAm": "በምድር ስበት ኃይል g = 9.8 m/s² ብቻ ወደ ታች መውደቅ።",
+        "definitionOm": "Kufaatii anniisaa harkisa lafaa g qofaan raawwatamu."
+      },
+      {
+        "termEn": "Deceleration",
+        "termAm": "ዲሰሌሬሽን",
+        "termOm": "Deceleration",
+        "definitionEn": "Negative acceleration representing a reduction in speed over time.",
+        "definitionAm": "የቪሎሲቲ መጠን በጊዜ ሂደት መቀነስ (ኔጌቲቭ አክሰሌሬሽን)።",
+        "definitionOm": "Hir'ina saffisaa yeroon qoodame."
+      },
+      {
+        "termEn": "Relative Velocity",
+        "termAm": "ተዛማጅ ቪሎሲቲ",
+        "termOm": "Relative Velocity",
+        "definitionEn": "Velocity of one object relative to the moving reference frame of another object.",
+        "definitionAm": "የአንድ ተንቀሳቃሽ አካል ቪሎሲቲ ከሌላ ተንቀሳቃሽ አካል አንጻር።",
+        "definitionOm": "Saffisa qaama tokkoo qaama biraa irraa ilaalamu."
       }
     ]
   }

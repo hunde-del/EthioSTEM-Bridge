@@ -3,43 +3,91 @@
     "id": "g9_phys_ch1",
     "subject": "Physics",
     "grade": 9,
-    "titleEn": "Unit 1: Physical Quantities & Measurement",
-    "titleAm": "ምዕራፍ 1፦ ፊዚካዊ መጠኖች እና ልኬት",
-    "titleOm": "Boqonnaa 1: Hammangaa Fisikaalaa fi Safara",
+    "titleEn": "Unit 1: Physics and Human Society",
+    "titleAm": "ምዕራፍ 1፦ ፊዚክስ እና የሰው ልጅ ማህበረሰብ",
+    "titleOm": "Boqonnaa 1: Fiiziksii fi Hawaasa Namaa",
     "sections": [
       {
         "sectionId": "g9_p1_s1",
-        "headingEn": "1.1 Scalar and Vector Quantities",
-        "bodyEn": "A scalar quantity has magnitude only (e.g., mass, time, speed, distance). A vector quantity has both magnitude and direction (e.g., velocity, force, displacement, acceleration).",
-        "explanationAm": "ስኬላር መጠን መጠን (magnitude) ብቻ ያለው ነው (ለምሳሌ፡ ስብስብ፣ ጊዜ፣ ፍጥነት)። ቬክተር መጠን ግን መጠን እና አቅጣጫ አለው (ለምሳሌ፡ የፍጥነት ለውጥ፣ ኃይል፣ መፈናቀል)።",
-        "explanationOm": "Hammi iskaalaarii hamma (magnitude) qofa qaba (fkn: ulfaatina, yeroo, ariitii). Hammi veektarii immoo hamma fi kallattii qaba (fkn: vailoosiitii, humna, tarkaanfii).",
-        "keyTakeawayEn": "Vectors require both numerical magnitude and specific spatial direction."
+        "headingEn": "1.1 Definition and Nature of Physics",
+        "bodyEn": "The word 'Physics' originates from the ancient Greek word 'phusis', meaning 'nature'. Physics is the fundamental branch of natural science aimed at describing the basic mechanisms, laws, and processes that govern our universe.\n\nNature of Physics & Core Focus Areas:\n• Explains physical phenomena such as the principles of force, motion, work, light, sound, heat, electricity, magnetism, and atomic structure.\n• Explains the working principles of modern technological devices including smartphones, computers, airplanes, automobiles, space rockets, refrigerators, radios, and medical imaging systems.\n• Accounts for structural stability in historical Ethiopian architectural heritages such as the Obelisk of Axum, the Rock-Hewn Churches of Lalibela, Harar Jugol, and Fasilides Castle in Gondar, which have maintained their equilibrium for centuries.\n\nCareer Pathways in Physics:\nStudying physics prepares students for diverse professional careers in:\n• Transportation and Automotive Engineering\n• Aviation, Aerospace & Space Science\n• Medical Physics, Biomedical Engineering & Diagnostic Imaging\n• Meteorology, Climatology & Climate Modeling\n• Forensic Science, Ballistics & Defense Engineering\n• Telecommunications & Electronics Engineering.",
+        "explanationAm": "'ፊዚክስ' (Physics) የሚለው ቃል 'phusis' ከሚለው የጽንሰ-ተፈጥሮ የግሪክ ቃል የተገኘ ሲሆን ትርጉሙም 'ተፈጥሮ' ማለት ነው። ፊዚክስ በዓለም አቀፍ ደረጃ አጽናፈ ዓለምን (Universe) የሚገዙ መሠረታዊ ህጎችን እና አካላዊ ሂደቶችን የሚያጠና የተፈጥሮ ሳይንስ ዘርፍ ነው።\n\nየፊዚክስ ተፈጥሮ እና ዋና ዋና መስኮች፦\n• እንደ ኃይል፣ እንቅስቃሴ፣ ብርሃን፣ ድምፅ፣ ሙቀት፣ ኤሌክትሪክ፣ ማግኔቲዝም እና የአቶም አወቃቀር ያሉ አካላዊ ሁነቶችን ያብራራል።\n• የዘመናዊ ቴክኖሎጂ መሳሪያዎችን አሠራር ያብራራል፦ ስማርትፎኖች፣ ኮምፒውተሮች፣ አውሮፕላኖች፣ መኪኖች፣ ሮኬቶች፣ ሬዲዮ እና ቴሌቪዥን።\n• የታሪካዊ የኢትዮጵያ ቅርሶችን (እንደ የአክሱም ሐውልት፣ የላሊበላ ውቅር አብያተ ክርስቲያናት፣ የሐረር ጁጎል እና የፋሲለደስ ግንብ) ሚዛናቸውን ጠብቀው ለዘመናት መቆየታቸውን በፊዚክስ ህጎች ያስረዳል።\n\nየሙያ እድሎች፦\nበፊዚክስ ትምህርት ውስጥ የሚከተሉት የሙያ መስኮች ይገኛሉ፦ የትራንስፖርት እና ኤቪዬሽን፣ የጠፈር ሳይንስ (Space science)፣ የሕክምና ፊዚክስ (Medical Physics)፣ ሜቲዮሮሎጂ (የአየር ንብረት)፣ ፎረንሲክስ እና ቴሌኮሙኒኬሽን።",
+        "explanationOm": "Jechi 'Fiiziksii' jedhu jecha Giriikii 'phusis' irraa dhufe, hiikni isaa 'uumama' jechuudha. Fiiziksiin saayinsii bu'uura uumamaa fi seera uumamaa qoratudha.\n\nAmala Fiiziksii:\n• Humna, sosochii, ifa, sagalee, ho'a, electrikii fi aatomiikii qorata.\n• Hojii meeshaalee teeknoloojii ammayyaa (fkn: kompiyuutara, mobaayila, rookeetii, konkolaataa) ibsa.\n• Dhaala seenaa Itoophiyaa (Siidaa Aksuum, Gamoo Laalibalaa, Jugol Harar) seera miila qabaniin ijaaraman ibsa.\n\nCarraa Hojii:\nGuddina teeknoloojii, geejjiba, saayinsii samii (space science), yaala meedikaalaa (Medical Physics) fi meeteoroloojii keessatti gahee guddaa qaba.",
+        "keyTakeawayEn": "Physics stems from the Greek 'phusis' (nature) and is the foundational science describing the principles governing energy, matter, space, and time."
       },
       {
         "sectionId": "g9_p1_s2",
-        "headingEn": "1.2 SI Base and Derived Units",
-        "bodyEn": "The International System of Units (SI) defines seven fundamental base units, including meter (m) for length, kilogram (kg) for mass, and second (s) for time. Derived units are built from base units, such as Newton (kg·m/s²) for force.",
-        "explanationAm": "የዓለም አቀፍ መለኪያ ሥርዓት (SI) ሰባት መሠረታዊ መለኪያዎችን ይይዛል (ሜትር፣ ኪሎግራም፣ ሰከንድ)። የወጡ መለኪያዎች ከመሠረታዊ መለኪያዎች የተገነቡ ናቸው (ለምሳሌ፡ ኒውተን)።",
-        "explanationOm": "Sirni Safara Addunyaa (SI) safaroota bu'uuraa torba (meetra, kiiloograama, sekondii) qaba. Safaroonni ba'an immoo safaroota bu'uuraa irraa ijaarama (fkn: Niyootinii).",
-        "keyTakeawayEn": "SI Base units form the fundamental building blocks for all scientific measurement."
+        "headingEn": "1.2 Branches of Physics",
+        "bodyEn": "As technological capability and scientific knowledge expanded, physics evolved into key specialized branches:\n\nMajor Branches of Physics:\n1. Mechanics: The study of motion, forces, and energy acting on physical bodies. Subdivided into:\n   • Classical Mechanics: Deals with macroscopic objects moving at speeds much less than the speed of light (Newtonian mechanics).\n   • Quantum Mechanics: Deals with subatomic particles (protons, neutrons, electrons) exhibiting wave-particle duality.\n2. Acoustics: The study of the generation, transmission, reflection, absorption, and effects of mechanical sound waves.\n3. Optics: The study of the behavior, wave/particle properties, propagation, refraction, reflection, and diffraction of light.\n4. Thermodynamics: The study of heat transfer, thermal energy, temperature, work conversion, and thermodynamic laws.\n5. Electromagnetism: The study of electric charges, electric fields, magnetic fields, electromagnetic waves, and electrical circuits.\n6. Nuclear Physics: The study of the structure, binding energy, radioactivity, fission, and fusion reactions of atomic nuclei.\n7. Astrophysics: Applies physical laws and observational methods to study astronomical bodies (stars, planets, black holes, galaxies).",
+        "explanationAm": "የሳይንስ እውቀት እያደገ ሲመጣ ፊዚክስ ወደ ተለያዩ ዋና ዋና ዘርፎች ተከፍሏል፦\n\nዋና ዋና የፊዚክስ ዘርፎች፦\n1. ሜካኒክስ (Mechanics)፦ የቁሶችን እንቅስቃሴ እና የኃይል ተፅዕኖ ያጠናል። በሁለት ይከፈላል፦ ክላሲካል ሜካኒክስ (ለትልልቅ አካላት) እና ኳንተም ሜካኒክስ (ለንዑሳን አተሞች)።\n2. አኮስቲክስ (Acoustics)፦ የድምፅ ሞገዶችን መፈጠር፣ ስርጭት እና ባህሪ ያጠናል።\n3. ኦፕቲክስ (Optics)፦ የብርሃን ባሕርያት፣ ስርጭት እና እንቅስቃሴ ያጠናል።\n4.  термоዳይናሚክስ (Thermodynamic)፦ የሙቀት ኤነርጂ እና የሙቀት ለውጥን ያጠናል።\n5. ኤሌክትሮማግኔቲዝም (Electromagnetism)፦ ኤሌክትሪክ፣ ማግኔቲዝም እና የኤሌክትሮማግኔቲክ ሞገዶችን ያጠናል።\n6. ኒውክሌር ፊዚክስ (Nuclear Physics)፦ የአተሞችን ኒውክሊየስ፣ ራዲዮአክቲቪቲ እና የኒውክሌር ምላሾችን ያጠናል።\n7. አስትሮፊዚክስ (Astrophysics)፦ የህዋ አካላትን (ከዋክብት፣ ፕላኔቶች፣ ጋላክሲዎች) በፊዚክስ ህግ ያጠናል።",
+        "explanationOm": "Dameewwan Fiiziksii Ijoo:\n\n1. Mechanics: Sosochii fi humna qaamotaa qorata (Classical mechanics & Quantum mechanics).\n2. Acoustics: Sagalee fi dambalii sagalee qorata.\n3. Optics: Amala fi dambalii ifaa qorata.\n4. Thermodynamics: Ho'a fi anniisaa ho'aa qorata.\n5. Electromagnetism: Humni electrikii fi magneetiin wal-qabate qorata.\n6. Nuclear Physics: Caasaa fi wal-nyaatinsa yuukiliyaasii aatomii qorata.\n7. Astrophysics: Urjiilee fi qaamota samii qorata.",
+        "keyTakeawayEn": "Physics encompasses major sub-disciplines including mechanics, acoustics, optics, thermodynamics, electromagnetism, nuclear physics, and astrophysics."
+      },
+      {
+        "sectionId": "g9_p1_s3",
+        "headingEn": "1.3 Related Fields to Physics",
+        "bodyEn": "Physics serves as the foundational cornerstone for engineering, technological innovations, and multi-disciplinary natural sciences:\n\nInterdisciplinary Applications of Physics:\n• Chemistry & Chemical Physics: Chemical bonding, atomic energy levels, electron configurations, and molecular spectroscopy are directly rooted in atomic and quantum physics.\n• Engineering & Architecture: Structural mechanics determines load bearing in bridges and high-rises; building acoustics controls sound isolation; thermodynamic engineering optimizes HVAC heating/cooling systems.\n• Geology & Geophysics: Geophysics uses wave propagation to analyze earthquake seismic waves, continental drift, radiometric isotope dating, and Earth's magnetic core field.\n• Biophysics: Applies physical laws (fluid dynamics, thermodynamics, optics) to biological processes such as blood flow pressure, optical eye mechanics, and cell membrane ion transport.\n• Medical Physics: Underpins diagnostic imaging technologies such as X-rays, Computed Tomography (CT scans), Magnetic Resonance Imaging (MRI), Positron Emission Tomography (PET), and ultrasound Doppler blood flow meters.",
+        "explanationAm": "ፊዚክስ ለሌሎች በርካታ የሳይንስ እና የምህንድስና ዘርፎች መሠረት ነው፦\n\nየፊዚክስ ተዛማጅ ዘርፎች፦\n• ኬሚስትሪ፦ የአተሞች እና የሞለኪውሎች ስብጥር በኳንተም ፊዚክስ ላይ የተመሰረተ ነው።\n• ምህንድስና (Engineering)፦ የህንፃዎች ጥንካሬ፣ ድልድዮች፣ አኮስቲክስ እና ኤሌክትሪክ ስርዓት በፊዚክስ ህጎች ይሰራል::\n• ጂኦፊዚክስ (Geophysics)፦ የመሬት መንቀጥቀጥ (Earthquakes)፣ የጨረራ ዕድሜ መለኪያ (Radioactive dating) እና የመሬት ማግኔቲክ መስክን ያጠናል።\n• ባዮፊዚክስ (Biophysics)፦ የደም ዝውውር ግፊትን፣ የዓይን ብርሃን አሰራርን እና የሴል ህጎችን በፊዚክስ ያብራራል።\n• ሕክምና ፊዚክስ (Medical Physics)፦ የኤክስ-ሬይ (X-ray)፣ MRI፣ CT scan እና አልትራሳውንድ (Ultrasound) ቴክኖሎጂዎችን ያቀርባል።",
+        "explanationOm": "Fiiziksiin Saayinsii Biroo Wajjin Wal-qabata:\n\n• Keemistirii: Wal-nyaatinsa aatomotaa fi molakiyuulotaa seera fiiziksiin ibsa.\n• Injiineringii: Ijaarsa gamoowwanii, riqichootaa fi teeknoloojii hojjechaaf fayyada.\n• Geophysics: Chocho'a lafaa (Earthquake) fi meeshaa lafaa qorachuuf fayyada.\n• Biophysics: Dambalii dhiigaa fi ijaarsa qaama lubbu-qabeeyyii qorata.\n• Medical Physics: X-ray, MRI, CT scan fi Ultrasound yaala meedikaala keessatti uuma.",
+        "keyTakeawayEn": "Physics provides essential foundational principles for chemistry, engineering, geophysics, biophysics, and modern medical diagnostic technologies like MRI and X-rays."
+      },
+      {
+        "sectionId": "g9_p1_s4",
+        "headingEn": "1.4 Historical Issues and Prominent Contributors",
+        "bodyEn": "The evolution of physics spans from Classical Physics (Renaissance to end of 19th Century) to Modern Physics (20th Century to present), marked by groundbreaking discoveries:\n\nProminent Historic Physicists & Discoveries:\n1. Galileo Galilei (1564–1642): Father of modern observational astronomy and the scientific method; proved all falling objects accelerate equally regardless of mass in the absence of air resistance.\n2. Sir Isaac Newton (1643–1727): Formulated the Three Laws of Motion, Law of Universal Gravitation ($F = G \frac{m_1 m_2}{r^2}$), and differential calculus.\n3. Michael Faraday (1791–1867): Discovered Electromagnetic Induction, laying the foundation for electric motors, generators, and transformers.\n4. James Clerk Maxwell (1831–1879): Formulated Maxwell's Electromagnetic Equations, proving light is an electromagnetic wave.\n5. Marie Curie (1867–1934): Pioneered radioactivity research, discovered Radium and Polonium; first person awarded two Nobel Prizes in Physics and Chemistry.\n6. Albert Einstein (1879–1955): Formulated Special and General Relativity, Mass-Energy Equivalence ($E = mc^2$), and the Photoelectric Effect (Nobel Prize 1921).\n7. Niels Bohr (1885–1962): Developed quantized atomic orbital model of hydrogen.\n8. Dr. Aklilu Lemma (1935–1997): Renowned Ethiopian scientist who discovered that the endod plant (*Phytolacca dodecandra*) acts as a natural molluscicide against snails carrying schistosomiasis (bilharzia).",
+        "explanationAm": "የፊዚክስ ታሪክ ከክላሲካል ፊዚክስ (እስከ 19ኛው ክፍለ ዘመን) ወደ ዘመናዊ ፊዚክስ (20ኛው ክፍለ ዘመን) የተሸጋገረባቸው ታላላቅ ሳይንቲስቶች፦\n\nታዋቂ የፊዚክስ ሳይንቲስቶች፦\n1. ጋሊሊዮ ጋሊሊ፦ የሳይንሳዊ ዘዴ እና የስበት ኃይል የመጀመሪያ መራማሪ።\n2. ሲር አይዛክ ኒውተን፦ ሦስቱን የእንቅስቃሴ ህጎች እና የዓለም አቀፍ የስበት ህግን ያወጣ።\n3. ማይክል ፋራዳይ፦ የኤሌክትሮማግኔቲክ እንዳክሽን (Electromagnetic Induction) በማግኘት የኤሌክትሪክ ሞተርን የፈጠረ።\n4. ጀምስ ክላርክ ማክስዌል፦ ኤሌክትሪክ እና ማግኔቲዝምን በአንድ ህግ ያቀናጀ።\n5. ማሪ ኩሪ፦ የጨረራ (Radioactivity) ተመራማሪ፣ ራዲየም እና ፖሎኒየምን ያገኘች፣ የሁለት ኖቤል ተሸላሚ።\n6. አልበርት አይንስታይን፦ የሪላቲቪቲ ቴዎሪን ($E = mc^2$) እና ፎቶኤሌክትሪክ ኢፌክትን ያወጣ።\n7. ዶክተር አክሊሉ ለማ፦ የኢትዮጵያ ታላቅ ሳይንቲስት፤ እምዶድ (*Endod*) የቢልሃርዚያ በሽታ አስተላላፊ እጮችን እንደሚገድል ያረጋገጠ::",
+        "explanationOm": "Saayinsiistoota Fiiziksii Beekamoo fi Gumaacha Isaanii:\n\n1. Galileo Galilei: Seera kufaatii qaamotaa fi intala samii daawwachuu uume.\n2. Sir Isaac Newton: Seera sochii sadan fi Seera Harkisa lafaa uume.\n3. Michael Faraday: Humni electrikii magneetiin uumamuu agarsiise (Electromagnetic Induction).\n4. Marie Curie: Qorannoo Radioactivity geggeessitee badhaasa Nobel 2 injifatte.\n5. Albert Einstein: Seera Relative Theory ($E = mc^2$) uume.\n6. Dr. Aklilu Lemma: Saayinsiistii Itoophiyaa; Biqiltuun Endod dhibee Bilharzia ittisuu isa argate.",
+        "keyTakeawayEn": "Physics evolved through key historical figures like Galileo, Newton, Faraday, Curie, Einstein, and Ethiopian scientist Dr. Aklilu Lemma."
       }
     ],
     "glossary": [
       {
-        "termEn": "Scalar",
-        "termAm": "ስኬላር",
-        "termOm": "Iskaalaarii",
-        "definitionEn": "A physical quantity that has magnitude only.",
-        "definitionAm": "መጠን ብቻ ያለው ፊዚካዊ መጠን።",
-        "definitionOm": "Hamma qofa kan qabu hammangaa fisikaalaa."
+        "termEn": "Physics",
+        "termAm": "ፊዚክስ",
+        "termOm": "Fiiziksii",
+        "definitionEn": "The branch of natural science that studies matter, energy, force, and their interactions.",
+        "definitionAm": "ቁስ፣ ኤነርጂ፣ ኃይል እና እርስ በርስ ያላቸውን ግንኙነት የሚያጠና የተፈጥሮ ሳይንስ።",
+        "definitionOm": "Saayinsii uumamaa amala wanta, anniisaa fi humna qoratu."
       },
       {
-        "termEn": "Vector",
-        "termAm": "ቬክተር",
-        "termOm": "Veektarii",
-        "definitionEn": "A physical quantity with both magnitude and direction.",
-        "definitionAm": "መጠን እና አቅጣጫ ያለው ፊዚካዊ መጠን።",
-        "definitionOm": "Hamma fi kallattii kan qabu hammangaa fisikaalaa."
+        "termEn": "Mechanics",
+        "termAm": "ሜካኒክስ",
+        "termOm": "Mechanics",
+        "definitionEn": "Branch of physics dealing with the motion of objects and the forces acting upon them.",
+        "definitionAm": "የቁሶችን እንቅስቃሴ እና በላያቸው ላይ የሚያርፈውን ኃይል የሚያጠና የፊዚክስ ዘርፍ።",
+        "definitionOm": "Damee fiiziksii sosochii qaamotaa fi humna isaaniin wal-qabatu qoratu."
+      },
+      {
+        "termEn": "Acoustics",
+        "termAm": "አኮስቲክስ",
+        "termOm": "Acoustics",
+        "definitionEn": "The study of sound production, transmission, and mechanical wave properties.",
+        "definitionAm": "የድምፅ መፈጠር፣ ስርጭት እና ባህሪያት ጥናት።",
+        "definitionOm": "Qorannoo dambalii sagalee fi uumama sagalee."
+      },
+      {
+        "termEn": "Optics",
+        "termAm": "ኦፕቲክስ",
+        "termOm": "Optics",
+        "definitionEn": "The branch of physics studying light behavior, reflection, refraction, and propagation.",
+        "definitionAm": "የብርሃን ባህሪ፣ ነጸብራቅ እና እንቅስቃሴ ጥናት።",
+        "definitionOm": "Damee fiiziksii amala fi dambalii ifaa qoratu."
+      },
+      {
+        "termEn": "Electromagnetism",
+        "termAm": "ኤሌክትሮማግኔቲዝም",
+        "termOm": "Electromagnetism",
+        "definitionEn": "The study of electric charges, magnetic fields, and electromagnetic waves.",
+        "definitionAm": "የኤሌክትሪክ ቻርጅ፣ የማግኔት መስክ እና ኤሌክትሮማግኔቲክ ሞገድ ጥናት።",
+        "definitionOm": "Qorannoo humna electrikii fi magneetii."
+      },
+      {
+        "termEn": "Radioactivity",
+        "termAm": "ራዲዮአክቲቪቲ",
+        "termOm": "Radioactivity",
+        "definitionEn": "Spontaneous emission of radiation particles or energy rays by unstable atomic nuclei.",
+        "definitionAm": "ያልረጉ የአቶም ኒውክሊየሶች በራሳቸው ጊዜ ጨረራ የማስወጣት ሂደት።",
+        "definitionOm": "Gadi lakkisa dambalii anniisaa yuukiliyaasii aatomii irraa uumamu."
       }
     ]
   },
@@ -47,27 +95,91 @@
     "id": "g9_phys_ch2",
     "subject": "Physics",
     "grade": 9,
-    "titleEn": "Unit 2: Kinematics (Motion in a Straight Line)",
-    "titleAm": "ምዕራፍ 2፦ የእንቅስቃሴ ጥናት በቅን መስመር",
-    "titleOm": "Boqonnaa 2: Socho'a Sarara Qajeelaa",
+    "titleEn": "Unit 2: Physical Quantities",
+    "titleAm": "ምዕራፍ 2፦ አካላዊ መጠኖች (Physical Quantities)",
+    "titleOm": "Boqonnaa 2: Hammangoota Fiiziksii (Physical Quantities)",
     "sections": [
       {
         "sectionId": "g9_p2_s1",
-        "headingEn": "2.1 Distance vs Displacement & Velocity",
-        "bodyEn": "Distance is the total path length traveled (scalar). Displacement is the shortest straight-line vector distance from start to finish. Velocity is the rate of change of displacement (v = Δs/Δt).",
-        "explanationAm": "ርቀት የተጓዘው አጠቃላይ መንገድ ሲሆን (ስኬላር)፤ መፈናቀል ግን ከተነሱበት እስከ ደረሱበት ያለው አጭሩ መንገድ ነው (ቬክተር)። ቪሎሲቲ የመፈናቀል ለውጥ ፍጥነት ነው።",
-        "explanationOm": "Fageenyi dheerina daandii ammam akka deemamee dha. Tarkaanfiin (displacement) daandii qajeelaa gabaabaadha. Vailoosiitiin saffisa jijjiirama tarkaanfiiti.",
-        "keyTakeawayEn": "Velocity measures both how fast an object moves and its direction of travel."
+        "headingEn": "2.1 Scales, Standards, Units and Prefixes",
+        "bodyEn": "A Physical Quantity is any property of a material or system that can be quantified and measured using an instrument.\n\nThe International System of Units (SI Units):\nEstablished in 1960 to maintain global standardization in science and trade.\n\nThe 7 Base SI Units:\n1. Length: meter (m)\n2. Mass: kilogram (kg)\n3. Time: second (s)\n4. Electric Current: ampere (A)\n5. Temperature: kelvin (K)\n6. Amount of Substance: mole (mol)\n7. Luminous Intensity: candela (cd).\n\nSI Unit Prefixes (Power of 10 Multipliers):\nPrefixes simplify expressing very large or very small values:\n• Tera (T) = 10¹² = 1,000,000,000,000\n• Giga (G) = 10⁹ = 1,000,000,000\n• Mega (M) = 10⁶ = 1,000,000\n• Kilo (k) = 10³ = 1,000\n• Hecto (h) = 10² = 100\n• Deca (da) = 10¹ = 10\n• Deci (d) = 10⁻¹ = 0.1\n• Centi (c) = 10⁻² = 0.01\n• Milli (m) = 10⁻³ = 0.001\n• Micro (μ) = 10⁻⁶ = 0.000001\n• Nano (n) = 10⁻⁹ = 0.000000001\n• Pico (p) = 10⁻¹² = 0.000000000001\n• Femto (f) = 10⁻¹⁵.",
+        "explanationAm": "አካላዊ መጠን (Physical Quantity) ማለት በቁጥር ሊለካ የሚችል የማንኛውም ነገር ባህሪ ነው።\n\nዓለም አቀፍ የመለኪያ አሃዶች (SI Units)፦\nበዓለም አቀፍ ደረጃ ሳይንሳዊ ልውውጥን ተመሳሳይ ለማድረግ 7 መሠረታዊ የSI አሃዶች ተዘጋጅተዋል፦\n1. ርዝመት፦ ሜትር (m)\n2. ማስ (ክብደት)፦ ኪሎግራም (kg)\n3. ጊዜ፦ ሰከንድ (s)\n4. ኤሌክትሪክ கரንድ፦ አምፔር (A)\n5. ሙቀት፦ ኬልቪን (K)\n6. የቁስ መጠን፦ ሞል (mol)\n7. የብርሃን መጠን፦ ካንዴላ (cd)።\n\nየSI ቅድመ-ቅጣዮች (Prefixes)፦\n• ኪሎ (k) = 10³ (1,000)\n• ሜጋ (M) = 10⁶ (1,000,000)\n• ጊጋ (G) = 10⁹ (1,000,000,000)\n• ሴንቲ (c) = 10⁻² (0.01)\n• ሚሊ (m) = 10⁻³ (0.001)\n• ማይክሮ (μ) = 10⁻⁶ (0.000001)\n• ናኖ (n) = 10⁻⁹።",
+        "explanationOm": "Hammangaa Fiiziksii (Physical Quantity) jechuun waan safaramuu danda'u hunda.\n\nSafartuuwwan Bu'uuraa SI (7 Base SI Units):\n1. Dheerina: meter (m)\n2. Ulfaatina: kilogram (kg)\n3. Yeroo: second (s)\n4. Current Electrikii: ampere (A)\n5. Tempireechara: kelvin (K)\n6. Baay'ina Wantaa: mole (mol)\n7. Ifa: candela (cd).\n\nSI Prefixes:\nKilo (10³), Mega (10⁶), Giga (10⁹), Centi (10⁻²), Milli (10⁻³), Micro (10⁻⁶), Nano (10⁻⁹).",
+        "keyTakeawayEn": "The SI System relies on 7 base units (m, kg, s, A, K, mol, cd) combined with decimal metric prefixes."
+      },
+      {
+        "sectionId": "g9_p2_s2",
+        "headingEn": "2.2 Measurement and Laboratory Safety",
+        "bodyEn": "Measurement is the process of quantitatively comparing an unknown physical quantity with a known standard unit using measuring instruments.\n\nMeasuring Instruments & Precision:\n• Meter Rule & Measuring Tape: Measures length down to 1 mm (0.1 cm) precision.\n• Vernier Caliper: Measures internal/external dimensions and depth down to 0.1 mm (0.01 cm).\n• Micrometer Screw Gauge: Measures small wire diameters and sheet thickness down to 0.01 mm (0.001 cm).\n• Triple Beam Balance & Digital Balance: Measures mass in grams/kilograms.\n• Digital Stopwatch: Measures time intervals down to 0.01 s.\n\nMeasurement Errors & Safety Precautions:\n1. Parallax Error: Occurs when reading an instrument scale from an oblique angle rather than perpedicularly (line of sight must be perpendicular to scale).\n2. Zero Error: Occurs when an instrument fails to read zero when measuring nothing (must calibrate or adjust zero mark before use).\n3. Systematic Errors: Errors caused by faulty calibration or environmental factors that skew readings consistently in one direction.\n4. Random Errors: Unpredictable fluctuations caused by environmental variations (reduced by calculating the mean of repeated trials).",
+        "explanationAm": "መለካት ማለት የማይታወቅ አካላዊ መጠንን ከታወቀ መለኪያ አሃድ ጋር ማወዳደር ነው።\n\nየመለኪያ መሳሪያዎች፦\n• ሜትር ሩል (Meter rule)፦ ርዝመትን እስከ 1 mm ጥራት ይለካል::\n• ቨርኒየር ካሊፐር (Vernier Caliper)፦ የውስጥ/የውጭ ዲያሜትርን እስከ 0.1 mm ይለካል።\n• ማይክሮሜትር ስክሩ ጌጅ (Micrometer Screw Gauge)፦ የሽቦ ውፍረትን እስከ 0.01 mm ይለካል።\n• ዲጂታል ስቶፕዋች (Stopwatch)፦ ጊዜን እስከ 0.01 s ይለካል።\n\nየመለኪያ ስህተቶች (Measurement Errors)፦\n1. ፓራላክስ ስህተት (Parallax Error)፦ መለኪያውን በግድግድ (ዘመድ) አንግል በማየት የሚፈጠር ስህተት (ሁልጊዜ በ 90° አንግል ትክክለኝነት ማየት ያስፈልጋል)።\n2. ዜሮ ስህተት (Zero Error)፦ መሳሪያው ከመለካቱ በፊት ዜሮ ላይ አለመቀመጡ የሚያመጣው ስህተት::",
+        "explanationOm": "Madaallii fi Safartuu (Measurement):\n\nMeeshaalee Safartuu:\n• Meter rule: Dheerina 1 mm safara.\n• Vernier Caliper: Qaawwa fi bal'ina keessoo 0.1 mm safara.\n• Micrometer Screw Gauge: Haphiina sibiilaa 0.01 mm safara.\n• Stopwatch: Yeroo 0.01 s safara.\n\nDogoggora Safartuu (Errors):\n1. Parallax Error: Kallattii ijaa sirrii hin taaneen uumama.\n2. Zero Error: Meeshaan jalqaba irratti zero irra jiru dhabuu.",
+        "keyTakeawayEn": "Accurate physics measurements require choosing proper instruments (calipers, micrometers) and avoiding parallax and zero calibration errors."
+      },
+      {
+        "sectionId": "g9_p2_s3",
+        "headingEn": "2.3 Classification of Physical Quantities",
+        "bodyEn": "Physical quantities are classified into two major distinct categorizations:\n\nClassification 1: Fundamental vs Derived Quantities\n• Fundamental (Base) Quantities: Independent quantities that cannot be defined in terms of other physical quantities (Length, Mass, Time, Current, Temperature, Amount of substance, Luminous intensity).\n• Derived Quantities: Quantities expressed mathematically by combining fundamental base quantities. Examples:\n  – Area = Length × Width [m²]\n  – Volume = Length × Width × Height [m³]\n  – Speed / Velocity = Distance / Time [m/s]\n  – Density = Mass / Volume [kg/m³]\n  – Force = Mass × Acceleration [N or kg·m/s²]\n  – Work / Energy = Force × Distance [J or N·m]\n  – Power = Work / Time [W or J/s]\n  – Pressure = Force / Area [Pa or N/m²].\n\nClassification 2: Scalar vs Vector Quantities\n• Scalar Quantities: Physical quantities that possess magnitude (numerical size & unit) ONLY, with no directional dependence.\n  Examples: Mass (5 kg), Time (10 s), Distance (50 m), Speed (20 m/s), Temperature (300 K), Energy (500 J), Density, Work.\n• Vector Quantities: Physical quantities that possess BOTH magnitude AND a specific spatial direction.\n  Examples: Displacement (50 m East), Velocity (20 m/s North), Acceleration (9.8 m/s² downward), Force (10 N downward), Weight (98 N toward Earth center), Momentum, Electric Field.",
+        "explanationAm": "አካላዊ መጠኖች በሁለት ዋና ዋና መንገዶች ይከፈላሉ፦\n\nምደባ 1፦ መሠረታዊ እና ተፅዕኖአዊ (Derived) መጠኖች፦\n• መሠረታዊ መጠኖች (Fundamental)፦ በራሳቸው የሚቆሙ (ርዝመት፣ ማስ፣ ጊዜ፣ ኤሌክትሪክ கரንድ፣ ሙቀት)።\n• ተፅዕኖአዊ መጠኖች (Derived)፦ ከመሠረታዊ መጠኖች ተጣስተው የሚወጡ፦\n  – ስፋት (Area) = m²\n  – ይዞታ (Volume) = m³\n  – ስፒድ/ቪሎሲቲ = m/s\n  – ዴንሲቲ (Density) = kg/m³\n  – ኃይል (Force) = N (kg·m/s²)\n  – ሥራ/ኤነርጂ = J (N·m)።\n\nምደባ 2፦ ስካላር (Scalar) እና ቬክተር (Vector) መጠኖች፦\n• ስካላር (Scalar)፦ መጠን (Magnitude) ብቻ ያላቸው፣ አቅጣጫ የሌላቸው (ለምሳሌ፦ ማስ 5 kg፣ ጊዜ 10 s፣ ርቀት 50 m፣ ስፒድ፣ ሙቀት፣ ኤነርጂ)።\n• ቬክተር (Vector)፦ መጠን እና አቅጣጫ (Direction) ያላቸው (ለምሳሌ፦ ቦታ መለወጥ/Displacement 50 m ወደ ምስራቅ፣ ቪሎሲቲ 20 m/s ወደ ሰሜን፣ ኃይል 10 N ወደ ታች፣ ክብደት/Weight)።",
+        "explanationOm": "Qoodinsa Hammangaa Fiiziksii:\n\n1. Bu'uuraa (Base) vs Kan Uumaman (Derived):\n• Base: Dheerina (m), Ulfaatina (kg), Yeroo (s).\n• Derived: Bal'ina (m²), Saffisa (m/s), Density (kg/m³), Humna (N), Hojii (J).\n\n2. Scalar vs Vector:\n• Scalar: Guddistuu (Magnitude) qofa qaba (Ulfaatina, Yeroo, Fageenya, Saffisa, Anniisaa).\n• Vector: Guddistuu fi Kallattii (Direction) qaba (Displacement, Velocity, Humna, Ulfaata).",
+        "keyTakeawayEn": "Quantities are categorized as Base or Derived, and as Scalar (magnitude only) or Vector (magnitude plus direction)."
+      },
+      {
+        "sectionId": "g9_p2_s4",
+        "headingEn": "2.4 Unit Conversion and Dimensional Analysis",
+        "bodyEn": "Dimensional Analysis and Unit Conversion are mathematical tools used to verify equation validity and convert values between metric units.\n\nDimensional Analysis Symbols:\nFundamental dimensions are represented by upper-case letters:\n• Length = [L]\n• Mass = [M]\n• Time = [T].\n\nDimensional Formulas of Derived Quantities:\n• Area = [L²]\n• Volume = [L³]\n• Speed / Velocity = [L T⁻¹]\n• Acceleration = [L T⁻²]\n• Force = [M L T⁻²]\n• Work / Energy = [M L² T⁻²]\n• Power = [M L² T⁻³]\n• Density = [M L⁻³].\n\nStandard Unit Conversions:\n• Velocity Conversion:\n  To convert km/h to m/s: multiply by 1000 / 3600 = 5 / 18.\n  (e.g., 72 km/h = 72 × (5/18) = 20 m/s).\n  To convert m/s to km/h: multiply by 18 / 5 = 3.6.\n  (e.g., 10 m/s = 10 × 3.6 = 36 km/h).\n• Density Conversion:\n  To convert g/cm³ to kg/m³: multiply by 1,000.\n  (e.g., Water density = 1 g/cm³ = 1,000 kg/m³).",
+        "explanationAm": "ዳይሜንሽናል አናሊሲስ (Dimensional Analysis) የኢኩዌዥኖችን ትክክለኛነት ለማረጋገጥ እና አሃዶችን ለመቀየር ያገለግላል።\n\nመሠረታዊ ዳይሜንሽኖች፦\n• ርዝመት = [L]\n• ማስ = [M]\n• ጊዜ = [T]።\n\nየተፅዕኖአዊ መጠኖች ዳይሜንሽን፦\n• ስፒድ/ቪሎሲቲ = [L T⁻¹]\n• አክሰሌሬሽን = [L T⁻²]\n• ኃይል (Force) = [M L T⁻²]\n• ሥራ/ኤነርጂ = [M L² T⁻²]።\n\nየአሃድ ለውጥ ስሌት፦\n• km/h ወደ m/s ለመቀየር፦ በ (5/18) ማብዛት (ለምሳሌ፦ 72 km/h = 72 × (5/18) = 20 m/s)።\n• m/s ወደ km/h ለመቀየር፦ በ 3.6 ማብዛት (ለምሳሌ፦ 10 m/s = 36 km/h)።\n• g/cm³ ወደ kg/m³ ለመቀየር፦ በ 1000 ማብዛት (ለምሳሌ፦ የውኃ ዴንሲቲ 1 g/cm³ = 1000 kg/m³)።",
+        "explanationOm": "Dimensional Analysis fi Jijjiirraa Safartuu:\n\nDaayiminsheeni Bu'uuraa:\n• Dheerina = [L]\n• Ulfaatina = [M]\n• Yeroo = [T].\n\nFormuulaa Daayiminsheeni:\n• Saffisa = [L T⁻¹]\n• Acceleration = [L T⁻²]\n• Humna = [M L T⁻²]\n• Hojii = [M L² T⁻²].\n\nJijjiirraa Safartuu:\n• km/h gara m/s: 5/18'n baay'isuu (fkn: 72 km/h = 20 m/s).\n• m/s gara km/h: 3.6'n baay'isuu (fkn: 10 m/s = 36 km/h).\n• g/cm³ gara kg/m³: 1000'n baay'isuu (1 g/cm³ = 1000 kg/m³).",
+        "keyTakeawayEn": "Dimensional analysis uses [L], [M], and [T] to check physical equations, while conversion factors enable seamless metric transformations."
       }
     ],
     "glossary": [
       {
-        "termEn": "Velocity",
-        "termAm": "ቪሎሲቲ (የአቅጣጫ ፍጥነት)",
-        "termOm": "Vailoosiitii",
-        "definitionEn": "Speed in a specified direction (displacement over time).",
-        "definitionAm": "የተወሰነ አቅጣጫ ያለው ፍጥነት (መፈናቀል ለጊዜ)።",
-        "definitionOm": "Saffisa kallattii murtaa'e qabu (tarkaanfii yeroof)."
+        "termEn": "SI Unit System",
+        "termAm": "የSI አሃድ ስርዓት",
+        "termOm": "Sirna Safartuu SI",
+        "definitionEn": "International standard metric system of 7 base physical units.",
+        "definitionAm": "ዓለም አቀፍ የ7 መሠረታዊ አካላዊ መለኪያ አሃዶች ስርዓት።",
+        "definitionOm": "Sirna safartuu adunyaa bu'uuraa 7 qabu."
+      },
+      {
+        "termEn": "Scalar Quantity",
+        "termAm": "ስካላር መጠን",
+        "termOm": "Scalar Quantity",
+        "definitionEn": "Physical quantity having magnitude only with no directional dependence.",
+        "definitionAm": "መጠን ብቻ ያለው አቅጣጫ የሌለው አካላዊ መጠን።",
+        "definitionOm": "Hammangaa guddistuu qofa qabu."
+      },
+      {
+        "termEn": "Vector Quantity",
+        "termAm": "ቬክተር መጠን",
+        "termOm": "Vector Quantity",
+        "definitionEn": "Physical quantity possessing both magnitude and spatial direction.",
+        "definitionAm": "መጠን እና አቅጣጫ ያለው አካላዊ መጠን።",
+        "definitionOm": "Hammangaa guddistuu fi kallattii qabu."
+      },
+      {
+        "termEn": "Fundamental Quantity",
+        "termAm": "መሠረታዊ መጠን",
+        "termOm": "Hammangaa Bu'uuraa",
+        "definitionEn": "Base independent physical quantity from which all derived quantities are formed.",
+        "definitionAm": "በራሱ የሚቆም መሠረታዊ አካላዊ መጠን (ርዝመት፣ ማስ፣ ጊዜ)።",
+        "definitionOm": "Hammangaa bu'uuraa of danda'e."
+      },
+      {
+        "termEn": "Derived Quantity",
+        "termAm": "ተፅዕኖአዊ መጠን",
+        "termOm": "Hammangaa Uumamaa",
+        "definitionEn": "Physical quantity derived mathematically by combining base quantities.",
+        "definitionAm": "ከመሠረታዊ መጠኖች ተጣስቶ የሚወጣ መጠን (ኃይል፣ ቪሎሲቲ፣ ኤነርጂ)።",
+        "definitionOm": "Hammangaa hammangoota bu'uuraa irraa uumame."
+      },
+      {
+        "termEn": "Parallax Error",
+        "termAm": "የፓራላክስ ስህተት",
+        "termOm": "Parallax Error",
+        "definitionEn": "Apparent displacement in instrument reading caused by viewing scale from an oblique angle.",
+        "definitionAm": "መለኪያውን ከተዛባ አንግል በማየት የሚፈጠር የመለኪያ ስህተት።",
+        "definitionOm": "Dogoggora ija kallattii sirrii hin taaneen ilaaluun uumamu."
       }
     ]
   }

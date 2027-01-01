@@ -3,27 +3,191 @@
     "id": "g10_math_ch1",
     "subject": "Mathematics",
     "grade": 10,
-    "titleEn": "Unit 1: Polynomials & Quadratic Equations",
-    "titleAm": "ምዕራፍ 1፦ ፖሊኖሚያሎች እና ኳድራቲክ እኩልታዎች",
-    "titleOm": "Boqonnaa 1: Polinoomiyaalii fi Himoota Kuaadraatiikii",
+    "titleEn": "Unit 1: Relations and Functions",
+    "titleAm": "ምዕራፍ 1፦ ሪሌሽኖች እና ፋንክሽኖች (Relations and Functions)",
+    "titleOm": "Boqonnaa 1: Relations fi Functions",
     "sections": [
       {
         "sectionId": "g10_m1_s1",
-        "headingEn": "1.1 Solving Quadratic Equations",
-        "bodyEn": "A quadratic equation takes the standard form ax² + bx + c = 0. Roots can be found using the quadratic formula: x = (-b ± √(b² - 4ac)) / 2a.",
-        "explanationAm": "ኳድራቲክ እኩልታ በ ax² + bx + c = 0 መልክ ይጻፋል ። መፍትሔው በኳድራቲክ ፎርሙላ x = (-b ± √(b² - 4ac)) / 2a ይፈለጋል ።",
-        "explanationOm": "Himi kuaadraatiikii bifa ax² + bx + c = 0 tiin barreeffama. Furmaanni foormulaa kuaadraatiikiitiin argama.",
-        "keyTakeawayEn": "The discriminant (b² - 4ac) determines the number and type of roots."
+        "headingEn": "1.1 Relations, Cartesian Products, Domain & Range",
+        "bodyEn": "A Relation R is any subset of the Cartesian product A × B between two sets A and B.\n\nCartesian Product (A × B):\nGiven two non-empty sets A and B, the Cartesian product A × B is the set of all ordered pairs (a, b) such that a ∈ A and b ∈ B:\nA × B = {(a, b) | a ∈ A and b ∈ B}.\n• If n(A) = p and n(B) = q, then n(A × B) = p × q, and there are 2^(p×q) possible relations from A to B.\n\nDefinition of a Relation:\nA relation R from set A to set B is a subset of A × B (R ⊆ A × B).\n• If (x, y) ∈ R, we say \"x is related to y\" and write x R y.\n\nDomain and Range of a Relation:\n• Domain of R (Dom(R)): The set of all first coordinates (inputs) of the ordered pairs in R:\n  Dom(R) = {x ∈ A | (x, y) ∈ R for some y ∈ B}.\n• Range of R (Range(R)): The set of all second coordinates (outputs) of the ordered pairs in R:\n  Range(R) = {y ∈ B | (x, y) ∈ R for some x ∈ A}.\n\nRepresentations of Relations:\nRelations can be represented by 5 standard methods:\n1. Roster Method (Set of ordered pairs): R = {(1, 2), (2, 4), (3, 6)}.\n2. Arrow / Mapping Diagram: Directed arrows connecting input elements in set A to output elements in set B.\n3. Table of Values: Input (x) column and Output (y) column.\n4. Graph on Coordinate Plane: Plotting points (x, y) on Cartesian axes.\n5. Algebraic Rule / Formula: Equation defining the relationship (e.g., R = {(x, y) | y = 2x + 1}).\n\nInverse of a Relation (R⁻¹):\nThe inverse of a relation R, denoted R⁻¹, is obtained by interchanging the first and second coordinates of every ordered pair in R:\nR⁻¹ = {(y, x) | (x, y) ∈ R}.\n• Dom(R⁻¹) = Range(R) and Range(R⁻¹) = Dom(R).",
+        "explanationAm": "ሪሌሽን (Relation) ማለት የሁለት ሴቶች A እና B የካርቴዥያን ብዜት (A × B) ንዑስ ሴት (Subset) ነው።\n\nካርቴዥያን ብዜት (Cartesian Product A × B)፦\nA × B = {(a, b) | a ∈ A እና b ∈ B}።\n• n(A) = p እና n(B) = q ከሆነ n(A × B) = p × q ይሆናል።\n\nየሪሌሽን ትርጉም (Relation R)፦\nR ከሴት A ወደ ሴት B ያለ ሪሌሽን ሲሆን R ⊆ A × B ነው።\n\nዶሜይን እና ሬንጅ (Domain & Range)፦\n• ዶሜይን (Dom(R))፦ በሪሌሽኑ ውስጥ ያሉ የመጀመሪያዎቹ መጋጠሚያዎች (x values) ስብስብ።\n• ሬንጅ (Range(R))፦ በሪሌሽኑ ውስጥ ያሉ ሁለተኛዎቹ መጋጠሚያዎች (y values) ስብስብ።\n\nየሪሌሽን መግለጫ መንገዶች፦\n1. የተጣመሩ ቁጥሮች ስብስብ (Ordered pairs): R = {(1, 2), (2, 4)}.\n2. የአስኳል ቀስት ምስል (Arrow diagram).\n3. የሰንጠረዥ ፎርማት (Table).\n4. በግራፍ (Graph).\n5. በአልጀብራ ፎርሙላ (y = 2x + 1)።\n\nኢንቨርስ ሪሌሽን (Inverse Relation R⁻¹)፦\nየሪሌሽን R ኢንቨርስ የሚገኘው የ (x, y) መጋጠሚያዎችን በመቀያየር (y, x) በማድረግ ነው፦\nR⁻¹ = {(y, x) | (x, y) ∈ R}።\n• Dom(R⁻¹) = Range(R) እና Range(R⁻¹) = Dom(R)።",
+        "explanationOm": "Hojii fi Wal-qabsiisa Tuuta (Relations):\n\nCartesian Product (A × B):\nA × B = {(a, b) | a ∈ A fi b ∈ B}.\n\nRelation R:\nR ⊆ A × B (Sub-set Cartesian product).\n\nDomain fi Range:\n• Domain (Dom(R)): Lakkoofsota jalqabaa (x values).\n• Range (Range(R)): Lakkoofsota lammaffaa (y values).\n\nInverse Relation R⁻¹:\n(x, y) gara (y, x) jijjiiruu. Dom(R⁻¹) = Range(R).",
+        "keyTakeawayEn": "A relation R ⊆ A × B has a Domain (first coordinates) and Range (second coordinates); its inverse R⁻¹ swaps (x, y) into (y, x)."
+      },
+      {
+        "sectionId": "g10_m1_s2",
+        "headingEn": "1.2 Functions, Types of Functions, and Function Operations",
+        "bodyEn": "A Function f from set A to set B (f: A → B) is a special relation that assigns to EACH element x in set A EXACTLY ONE element y in set B.\n\nDefinition & Vertical Line Test:\n• Formal definition: f ⊆ A × B is a function if ∀x ∈ A, there exists a unique y ∈ B such that (x, y) ∈ f.\n• Vertical Line Test: A graph on a coordinate plane represents a function if and only if NO vertical line intersects the graph at more than one point.\n\nTypes of Functions:\n1. One-to-One (Injective) Function: A function where distinct inputs produce distinct outputs.\n   – Formal condition: f(x₁) = f(x₂) ⇒ x₁ = x₂.\n   – Horizontal Line Test: A function is one-to-one if no horizontal line intersects its graph more than once.\n2. Onto (Surjective) Function: A function where every element in co-domain B is an image of at least one element in domain A (Range(f) = B).\n3. One-to-One Correspondence (Bijective): A function that is BOTH one-to-one (injective) and onto (surjective).\n\nSpecial Function Families:\n• Linear Function: f(x) = ax + b (graph is a straight line with slope m = a).\n• Quadratic Function: f(x) = ax² + bx + c (a ≠ 0, graph is a parabola).\n  – Vertex (h, k): h = -b / (2a), k = f(-b / (2a)).\n  – Axis of Symmetry: vertical line x = -b / (2a).\n\nAlgebraic Operations on Functions:\nGiven functions f(x) and g(x):\n1. Addition: (f + g)(x) = f(x) + g(x)\n2. Subtraction: (f - g)(x) = f(x) - g(x)\n3. Multiplication: (f · g)(x) = f(x) · g(x)\n4. Division: (f / g)(x) = f(x) / g(x), provided g(x) ≠ 0.\n5. Composite Function (f ∘ g)(x): (f ∘ g)(x) = f(g(x)), evaluating g(x) first, then substituting into f.",
+        "explanationAm": "ፋንክሽን (Function f: A → B) ማለት ከሴት A ለሚገኝ ለእያንዳንዱ x አባል ከሴት B አንድ እና አንድ ብቻ y የሚያጣምር ልዩ ሪሌሽን ነው።\n\nየቨርቲካል መስመር ፍተሻ (Vertical Line Test)፦\nአንድ ግራፍ ፋንክሽን መሆኑን ለማረጋገጥ የማንኛውም ቀጥተኛ (vertical) መስመር ግራፉን ከአንድ ነጥብ በላይ እንዳይቆርጠው ማረጋገጥ ነው።\n\nየፋንክሽን አይነቶች፦\n1. ዋን-ቱ-ዋን (One-to-One / Injective)፦ የተለያዩ x ዎች የተለያዩ y የሚሰጡበት (Horizontal Line test ያሟላል)።\n2. ኦንቱ (Onto / Surjective)፦ ሬንጁ ከኮ-ዶሜይኑ ጋር እኩል ሲሆን (Range = B)።\n3. ባይጄክቲቭ (Bijective)፦ ሁለቱንም (One-to-one እና Onto) ሲያሟላ::\n\nልዩ ፋንክሽኖች፦\n• ሊኒየር ፋንክሽን፦ f(x) = ax + b (ቀጥተኛ መስመር፣ ስሎፕ a)።\n• ኳድራቲክ ፋንክሽን፦ f(x) = ax² + bx + c (ፓራቦላ)።\n  – ቨርቴክስ (h, k)፦ h = -b / (2a)፣ k = f(h)።\n  – የሲሜትሪ መስመር፦ x = -b / (2a)።\n\nየፋንክሽን ኮምፖዚሽን ((f ∘ g)(x))፦\n(f ∘ g)(x) = f(g(x)) (የ g(x) ውጤትን በ f(x) ውስጥ መተካት)።",
+        "explanationOm": "Faankshinii (Function f: A → B):\n\nWal-qabsiisa addaa x kuta A keessaa jiruuf y kuta B keessaa tokko qofa kan kennu.\n\nVertical Line Test: Sararri dhiibbaa graphi gubbaa bakka tokko olitti muruu hin qabu.\n\nGosa Faankshinii:\n1. One-to-One (Injective): f(x₁) = f(x₂) ⇒ x₁ = x₂.\n2. Onto (Surjective): Range = Co-domain B.\n3. Bijective: Injective fi Surjective wajjin.\n\nFunction Operations & Composition:\n(f + g)(x) = f(x) + g(x), (f ∘ g)(x) = f(g(x)).",
+        "keyTakeawayEn": "A function maps each input to exactly one output; composite functions are defined by (f ∘ g)(x) = f(g(x))."
+      },
+      {
+        "sectionId": "g10_m1_s3",
+        "headingEn": "1.3 Applications of Relations and Functions",
+        "bodyEn": "Mathematical functions serve as core modeling engines for economic business analysis, physics trajectory mechanics, and engineering optimization.\n\nBusiness & Economics Applications:\n• Linear Cost Function: C(x) = V · x + F (Variable cost V per unit x plus Fixed cost F).\n• Revenue Function: R(x) = p · x (Price p per unit times quantity sold x).\n• Profit Function: P(x) = R(x) - C(x) = (p - V)x - F.\n• Break-Even Point: The production quantity x where Revenue equals Cost (R(x) = C(x) or Profit P(x) = 0).\n\nPhysics & Quadratic Projectile Motion Applications:\nThe height h(t) of an object launched vertically into the air under gravity is modeled by the quadratic function:\nh(t) = -½ g t² + v₀ t + h₀,\nwhere g is gravitational acceleration (9.8 m/s² or 32 ft/s²), v₀ is initial vertical velocity, and h₀ is initial height.\n• Maximum Height Attained: Occurs at the vertex time t = -v₀ / (2a).\n• Time of Flight / Landing: Solved by setting height h(t) = 0 using the quadratic formula.",
+        "explanationAm": "የፋንክሽን ተግባራዊ ጥቅሞች በንግድ እና በፊዚክስ፦\n\nየንግድ ስሌቶች (Business Modeling)፦\n• ወጪ (Cost C(x)) = V·x + F (ተለዋዋጭ ወጪ + መደበኛ ወጪ)።\n• ገቢ (Revenue R(x)) = p·x (ዋጋ × ብዛት)።\n• ትርፍ (Profit P(x)) = R(x) - C(x) (ገቢ ሲቀነስ ወጪ)።\n• ብሬክ-ኢቭን ነጥብ (Break-Even Point)፦ ገቢ እና ወጪ እኩል የሚሆኑበት ነጥብ (P(x) = 0)።\n\nየፊዚክስ ኳድራቲክ ሞዴል (Projectile Motion)፦\nወደ አየር የተወረወረ አካል ከፍታ h(t) በኳድራቲክ ኢኩዌዥን ይገለፃል፦\nh(t) = -½ g t² + v₀ t + h₀።\n• ከፍተኛው ከፍታ (Maximum Height)፦ በቨርቴክስ ጊዜ t = -v₀ / (2a) ላይ ይገኛል።",
+        "explanationOm": "Hojiirra Oolmaa Faankshinii:\n\n1. Safartuu Baasii fi Bu'aa (Business):\n• Cost C(x) = Vx + F.\n• Revenue R(x) = px.\n• Profit P(x) = R(x) - C(x).\n\n2. Fiiziksii (Projectile Motion):\n• Height h(t) = -½ g t² + v₀ t + h₀.\n• Maximum height time: t = -v₀ / (2a).",
+        "keyTakeawayEn": "Functions model business profit P(x) = R(x) - C(x) and projectile motion height h(t) = -½ gt² + v₀t + h₀."
       }
     ],
     "glossary": [
       {
-        "termEn": "Quadratic Formula",
-        "termAm": "የኳድራቲክ ፎርሙላ",
-        "termOm": "Foormulaa Kuaadraatiikii",
-        "definitionEn": "Formula x = (-b ± √(b² - 4ac)) / 2a used to find roots.",
-        "definitionAm": "የኳድራቲክ እኩልታዎችን መፍትሔ መፈለጊያ ቀመር ።",
-        "definitionOm": "Foormulaa hiika himoota kuaadraatiikii argachuuf tajaajilu."
+        "termEn": "Relation",
+        "termAm": "ሪሌሽን (Relation)",
+        "termOm": "Relation",
+        "definitionEn": "Any set of ordered pairs representing a subset of Cartesian product A × B.",
+        "definitionAm": "የሁለት ሴቶች የካርቴዥያን ብዜት (A × B) ንዑስ ሴት የሆነ የተጣመሩ ቁጥሮች ስብስብ።",
+        "definitionOm": "Sub-set Cartesian product A x B ta'e."
+      },
+      {
+        "termEn": "Function",
+        "termAm": "ፋንክሽን (Function)",
+        "termOm": "Function",
+        "definitionEn": "A relation pairing each domain element x with exactly one unique output y.",
+        "definitionAm": "ለእያንዳንዱ x አባል አንድ እና አንድ ብቻ y የሚያጣምር ልዩ ሪሌሽን።",
+        "definitionOm": "Wal-qabsiisa x keessaa y tokko qofaaf kennu."
+      },
+      {
+        "termEn": "Domain",
+        "termAm": "ዶሜይን (Domain)",
+        "termOm": "Domain",
+        "definitionEn": "The set of all first coordinates (inputs) in a relation or function.",
+        "definitionAm": "በሪሌሽን ወይም ፋንክሽን ውስጥ ያሉ የመግቢያ (x values) ስብስብ።",
+        "definitionOm": "Tuuta lakkoofsota jalqabaa (x values)."
+      },
+      {
+        "termEn": "Range",
+        "termAm": "ሬንጅ (Range)",
+        "termOm": "Range",
+        "definitionEn": "The set of all second coordinates (outputs) resulting from a relation or function.",
+        "definitionAm": "በሪሌሽን ወይም ፋንክሽን ውስጥ ያሉ የወቅቱ (y values) ስብስብ።",
+        "definitionOm": "Tuuta lakkoofsota lammaffaa (y values)."
+      },
+      {
+        "termEn": "One-to-One Function",
+        "termAm": "ዋን-ቱ-ዋን ፋንክሽን",
+        "termOm": "One-to-One Function",
+        "definitionEn": "Injective function where distinct domain inputs map to distinct range outputs.",
+        "definitionAm": "የተለያዩ መግቢያዎች (x) ያላቸው የተለያዩ ውጤቶችን (y) የሚሰጡበት ፋንክሽን።",
+        "definitionOm": "Faankshinii x adda addaa y adda addaa kennu."
+      },
+      {
+        "termEn": "Composite Function",
+        "termAm": "ኮምፖዚት ፋንክሽን (f ∘ g)",
+        "termOm": "Composite Function (f ∘ g)",
+        "definitionEn": "Function created by applying function f to the output of function g: (f ∘ g)(x) = f(g(x)).",
+        "definitionAm": "የፋንክሽን g(x) ውጤትን በ f(x) ውስጥ በመተካት የሚፈጠር ፋንክሽን።",
+        "definitionOm": "Faankshinii g(x) gara f(x) galchuun uumamu."
+      }
+    ]
+  },
+  {
+    "id": "g10_math_ch2",
+    "subject": "Mathematics",
+    "grade": 10,
+    "titleEn": "Unit 2: Polynomial Functions",
+    "titleAm": "ምዕራፍ 2፦ ፖሊኖሚያል ፋንክሽኖች (Polynomial Functions)",
+    "titleOm": "Boqonnaa 2: Faankshinii Polynomial (Polynomial Functions)",
+    "sections": [
+      {
+        "sectionId": "g10_m2_s1",
+        "headingEn": "2.1 Definition and Properties of Polynomial Functions",
+        "bodyEn": "A Polynomial Function P of degree n is a real-valued function defined by the general formula:\nP(x) = aₙ xⁿ + aₙ₋₁ xⁿ⁻¹ + ... + a₁ x + a₀,\nwhere n ∈ 𝕎 (n is a non-negative integer: 0, 1, 2, ...), aₙ, aₙ₋₁, ..., a₀ are real numbers, and the leading coefficient aₙ ≠ 0.\n\nKey Terminology of Polynomials:\n• Degree of Polynomial (n): The highest exponent power of x appearing with a non-zero coefficient.\n• Leading Coefficient (aₙ): The coefficient multiplied by the highest power term xⁿ.\n• Constant Term (a₀): The standalone term with exponent x⁰.\n• Domain: The domain of EVERY polynomial function is the entire set of Real Numbers ℝ = (-∞, ∞).\n\nPolynomial Classification by Degree:\n• Degree 0: Constant Function P(x) = c (e.g., P(x) = 5).\n• Degree 1: Linear Function P(x) = ax + b (e.g., P(x) = 3x - 7).\n• Degree 2: Quadratic Function P(x) = ax² + bx + c (e.g., P(x) = 2x² - 4x + 1).\n• Degree 3: Cubic Function P(x) = ax³ + bx² + cx + d.\n• Degree 4: Quartic Function P(x) = ax⁴ + bx³ + cx² + dx + e.\n\nNon-Examples of Polynomial Functions:\n• f(x) = 3x⁻² + 5 (Exponent -2 is negative, not a whole number).\n• f(x) = √x + 4 = x¹/² + 4 (Exponent 1/2 is a fraction, not an integer).\n• f(x) = 2 / (x - 1) (Variable x is in denominator).",
+        "explanationAm": "ፖሊኖሚያል ፋንክሽን (Polynomial Function P(x))፦\n\nP(x) = aₙ xⁿ + aₙ₋₁ xⁿ⁻¹ + ... + a₁ x + a₀ ፎርማት ያለው ፋንክሽን ሲሆን፦\n• n ሙሉ ቁጥር (0, 1, 2, ...) መሆን አለበት።\n• aₙ ≠ 0 መሆን አለበት።\n\nመሠረታዊ ቃላት፦\n• ዲግሪ (Degree n)፦ ትልቁ የ x ኤክስፖነንት ፓወር።\n• ሊዲንግ ኮፊሸንት (Leading Coefficient aₙ)፦ የትልቁ ፓወር ተባዥ ቁጥር።\n• ኮንስታንት (Constant a₀)፦ ተለዋዋጭ x የሌለው ቁጥር።\n• ዶሜይን፦ የሁሉም ፖሊኖሚያል ፋንክሽኖች ዶሜይን ሁሉም ሪያል ቁጥሮች (ℝ = (-∞, ∞)) ናቸው።\n\nፖሊኖሚያል ያልሆኑ ምሳሌዎች፦\n• f(x) = 3x⁻² + 5 (ኤክስፖነንቱ ኔጌቲቭ ስለሆነ)።\n• f(x) = √x = x¹/² (ኤክስፖነንቱ ክፍልፋይ ስለሆነ)።\n• f(x) = 2 / (x - 1) (x ታች ስለሚገኝ)።",
+        "explanationOm": "Faankshinii Polynomial P(x):\n\nFormuulaa: P(x) = aₙ xⁿ + aₙ₋₁ xⁿ⁻¹ + ... + a₁ x + a₀.\n\n• Degree n: Exponent x guddaa (n ∈ 𝕎).\n• Leading Coefficient aₙ: Lakkoofsa xⁿ wajjin jiru.\n• Domain: Real numbers hunda (ℝ = (-∞, ∞)).\n\nWaan Polynomial miti:\n• Exponent negative (x⁻²), radical (√x), ykn denominator keessa (1/x).",
+        "keyTakeawayEn": "A polynomial P(x) = aₙxⁿ + ... + a₀ has non-negative integer exponents n ∈ 𝕎 and domain ℝ."
+      },
+      {
+        "sectionId": "g10_m2_s2",
+        "headingEn": "2.2 Operations on Polynomial Functions & Division Algorithms",
+        "bodyEn": "Polynomials can be added, subtracted, multiplied, and divided algebraically.\n\nDivision Algorithm for Polynomials:\nIf P(x) and D(x) are polynomials with D(x) ≠ 0 and degree of D(x) ≤ degree of P(x), there exist unique polynomials Q(x) (Quotient) and R(x) (Remainder) such that:\nP(x) = D(x) · Q(x) + R(x),\nwhere either R(x) = 0 or degree of R(x) < degree of D(x).\n• Equivalent rational fraction form: P(x) / D(x) = Q(x) + R(x) / D(x).\n\nPolynomial Long Division vs Synthetic Division:\n• Long Division: Standard algorithmic division applicable to polynomials of any degree.\n• Synthetic Division: A shorthand computational method for dividing a polynomial P(x) by a linear binomial divisor of the form (x - c).\n\nSynthetic Division Algorithm for P(x) / (x - c):\n1. Write c from divisor (x - c) on the left.\n2. List all coefficients of P(x) horizontally in descending order (inserting 0 for missing terms).\n3. Bring down the leading coefficient.\n4. Multiply brought-down value by c, write product under next coefficient, add down, and repeat.",
+        "explanationAm": "የፖሊኖሚያል አካፋይ ህግ (Division Algorithm)፦\n\nP(x) = D(x) · Q(x) + R(x)\n(ተካፋይ = አካፋይ × ድርሻ + ቀሪ)።\n• ቀሪው R(x) = 0 ወይም የ R(x) ዲግሪ ከአካፋዩ D(x) ዲግሪ ማነስ አለበት።\n\nሲንቴቲክ ዲቪዥን (Synthetic Division)፦\nፖሊኖሚያል P(x) ን በሊኒየር አካፋይ (x - c) በቀላሉ ለማካፈል የሚያስችል ፈጣን ዘዴ ነው።\n1. የአካፋዩን c በግራ በኩል መፃፍ።\n2. የ P(x) ኮፊሸንቶችን በቅደም ተከተል በረድፍ መፃፍ (የጎደለ ካለ 0 መተካት)።\n3. የመጀመሪያውን ኮፊሸንት ወደ ታች ማውረድ።\n4. በ c እያበዙ በመደመር ቀሪውን እና የQ(x) ኮፊሸንቶችን ማግኘት።",
+        "explanationOm": "Seera Qoodinsa Polynomial:\n\nP(x) = D(x) · Q(x) + R(x).\n• Remainder R(x) degree in D(x) gadi ta'a.\n\nSynthetic Division:\nMalleen saphisaa P(x) divisor (x - c) tiin qooduuf fayyadu.",
+        "keyTakeawayEn": "Polynomial division satisfies P(x) = D(x)Q(x) + R(x); synthetic division efficiently divides P(x) by (x - c)."
+      },
+      {
+        "sectionId": "g10_m2_s3",
+        "headingEn": "2.3 Remainder, Factor, and Rational Root Theorems",
+        "bodyEn": "Three fundamental theorems simplify evaluating polynomials, finding binomial factors, and determining rational zero roots:\n\n1. The Remainder Theorem:\nIf a polynomial P(x) is divided by a linear binomial (x - c), then the remainder R is equal to P(c).\n• Example: The remainder when P(x) = 2x³ - 5x² + 3x - 7 is divided by (x - 2) is P(2) = 2(8) - 5(4) + 3(2) - 7 = 16 - 20 + 6 - 7 = -5.\n\n2. The Factor Theorem:\nA linear binomial (x - c) is a factor of polynomial P(x) if and only if P(c) = 0.\n• Consequence: If P(c) = 0, then c is a root/zero of P(x), and (x - c) divides P(x) completely with zero remainder.\n\n3. The Rational Root (Zero) Theorem:\nIf P(x) = aₙ xⁿ + aₙ₋₁ xⁿ⁻¹ + ... + a₁ x + a₀ has integer coefficients, then every rational zero of P(x) written in simplest form p/q satisfies:\n• p is an integer factor of the constant term a₀.\n• q is an integer factor of the leading coefficient aₙ.\n• Possible Rational Zeros = ± (Factors of constant term a₀) / (Factors of leading coefficient aₙ).",
+        "explanationAm": "ሦስቱ መሠረታዊ የፖሊኖሚያል ቴዎረሞች፦\n\n1. ሪሜንደር ቴዎረም (Remainder Theorem)፦\nፖሊኖሚያል P(x) በ (x - c) ሲካፈል የሚቀረው ቀሪ R ከ P(c) ጋር እኩል ነው (R = P(c))።\n\n2. ፋክተር ቴዎረም (Factor Theorem)፦\n(x - c) የ P(x) ብዜት (factor) የሚሆነው P(c) = 0 ከሆነ ብቻ እና ብቻ ነው።\n• P(c) = 0 ከሆነ c የ P(x) ዜሮ (root) ነው፤ (x - c) ደግሞ ያለ ቀሪ ያካፍለዋል።\n\n3. ራሽናል ሩት ቴዎረም (Rational Root Theorem)፦\nየ P(x) ሊሆኑ የሚችሉ ራሽናል ሩቶች p/q ሲሆኑ፦\n• p የኮንስታንቱ a₀ አካፋይ ነው።\n• q የሊዲንግ ኮፊሸንቱ aₙ አካፋይ ነው።\n• ሊሆኑ የሚችሉ ራሽናል ሩቶች = ± (የ a₀ አካፋዮች) / (የ aₙ አካፋዮች)።",
+        "explanationOm": "Theorems Polynomial:\n\n1. Remainder Theorem: P(x) divisor (x - c) tiin yoo qoodame, Remainder R = P(c) ta'a.\n2. Factor Theorem: (x - c) factor P(x) ta'a yoo P(c) = 0 ta'e qofa.\n3. Rational Root Theorem: Rational roots p/q = ± (Factors a₀) / (Factors aₙ).",
+        "keyTakeawayEn": "Remainder Theorem gives R = P(c); Factor Theorem states (x - c) is a factor iff P(c) = 0; Rational Root Theorem tests p/q = ±(factors a₀ / factors aₙ)."
+      },
+      {
+        "sectionId": "g10_m2_s4",
+        "headingEn": "2.4 Zeros of Polynomial Functions & Fundamental Theorem of Algebra",
+        "bodyEn": "A zero (or root) of a polynomial function P(x) is a number c such that P(c) = 0.\n\nMultiplicity of Zeros:\nIf (x - c)ᵏ is a factor of P(x) but (x - c)ᵏ⁺¹ is not, then c is a zero of multiplicity k.\n• Even Multiplicity (k = 2, 4, 6...): The graph touches the x-axis at (c, 0) and turns around without crossing.\n• Odd Multiplicity (k = 1, 3, 5...): The graph crosses the x-axis at (c, 0). (If k > 1, graph flattens near x-axis as it crosses).\n\nThe Fundamental Theorem of Algebra:\nEvery polynomial function P(x) of degree n ≥ 1 with complex coefficients has at least one complex zero.\n• Linear Factorization Theorem: A polynomial P(x) of degree n has exactly n complex zeros (counting multiplicities) and can be factored into n linear factors:\n  P(x) = aₙ (x - c₁) (x - c₂) ... (x - cₙ).\n• Complex Conjugate Root Theorem: If a + bi is a complex zero of P(x) with real coefficients, then its complex conjugate a - bi is also a zero.",
+        "explanationAm": "የፖሊኖሚያል ዜሮዎች (Zeros) እና መልቲፕሊሲቲ፦\n\nዜሮ (Root/Zero) ማለት P(c) = 0 የሚያደርግ የ c ዋጋ ነው።\n\nየዜሮ መልቲፕሊሲቲ (Multiplicity k)፦\n(x - c)ᵏ የ P(x) ብዜት ሲሆን፦\n• ጥንድ መልቲፕሊሲቲ (k = 2, 4...)፦ ግራፉ x-axis ን ነክቶ ይመለሳል (touches without crossing)።\n• ነጠላ መልቲፕሊሲቲ (k = 1, 3...)፦ ግራፉ x-axis ን አቋርጦ ያልፋል (crosses x-axis)።\n\nየአልጀብራ መሠረታዊ ቴዎረም (Fundamental Theorem of Algebra)፦\nማንኛውም ዲግሪው n ≥ 1 የሆነ ፖሊኖሚያል ፋንክሽን P(x) በድምሩ n ዜሮዎች (ኮምፕሌክስ ቁጥሮችን ጨምሮ) አሉት።\n• ኮምፕሌክስ ኮንጁጌት፦ a + bi ዜሮ ከሆነ a - bi ም ዜሮ ይሆናል።",
+        "explanationOm": "Zeros of Polynomial & Multiplicity:\n\nP(c) = 0 yoo ta'e c'n Zero P(x) ti.\n\n• Even Multiplicity: Graphiin x-axis tuqee deebi'a.\n• Odd Multiplicity: Graphiin x-axis qaxxaamura.\n\nFundamental Theorem of Algebra: Polynomial degree n qabu zeros n (complex numbers dabalatee) qaba.",
+        "keyTakeawayEn": "Degree n polynomials have n complex zeros; even multiplicity zeros touch the x-axis while odd multiplicity zeros cross it."
+      },
+      {
+        "sectionId": "g10_m2_s5",
+        "headingEn": "2.5 Graphs of Polynomial Functions",
+        "bodyEn": "Graphs of polynomial functions are smooth, continuous curves with no breaks, sharp corners, or asymptotes.\n\nEnd Behavior Test (Leading Coefficient Test):\nThe behavior of the graph of P(x) = aₙ xⁿ + ... as x → ∞ or x → -∞ is determined entirely by leading term aₙ xⁿ:\n1. Degree n EVEN, Leading Coefficient aₙ > 0: Rises to left and rises to right (↑ ↑) [e.g., y = x²].\n2. Degree n EVEN, Leading Coefficient aₙ < 0: Falls to left and falls to right (↓ ↓) [e.g., y = -x²].\n3. Degree n ODD, Leading Coefficient aₙ > 0: Falls to left and rises to right (↓ ↑) [e.g., y = x³].\n4. Degree n ODD, Leading Coefficient aₙ < 0: Rises to left and falls to right (↑ ↓) [e.g., y = -x³].\n\nTurning Points:\nA turning point is a point where the graph changes from increasing to decreasing (local maximum) or vice versa (local minimum).\n• A polynomial function of degree n has AT MOST n - 1 turning points.\n\nStep-by-Step Graph Sketching Strategy:\n1. Determine End Behavior using degree n and leading coefficient aₙ.\n2. Find y-intercept by computing P(0).\n3. Find x-intercepts (zeros) by solving P(x) = 0 and determine multiplicity behavior (touch vs cross).\n4. Plot key points and join with a smooth, continuous curve.",
+        "explanationAm": "የፖሊኖሚያል ግራፎች ባህሪያት፦\n\nየፖሊኖሚያል ግራፍ ለስላሳ እና ተከታታይ (smooth and continuous) መስመር ነው።\n\nየመጨረሻ ጫፎች አቅጣጫ (End Behavior Test)፦\n1. ዲግሪ n ጥንድ (EVEN)፣ aₙ > 0 ➔ ሁለቱም ወደ ላይ ይወጣሉ (↑ ↑)።\n2. ዲግሪ n ጥንድ (EVEN)፣ aₙ < 0 ➔ ሁለቱም ወደ ታች ይወርዳሉ (↓ ↓)።\n3. ዲግሪ n ነጠላ (ODD)፣ aₙ > 0 ➔ ግራ ወደ ታች፣ ቀኝ ወደ ላይ (↓ ↑)።\n4. ዲግሪ n ነጠላ (ODD)፣ aₙ < 0 ➔ ግራ ወደ ላይ፣ ቀኝ ወደ ታች (↑ ↓)።\n\nተርኒንግ ነጥቦች (Turning Points)፦\nዲግሪው n የሆነ ፖሊኖሚያል ቢበዛ n - 1 ተርኒንግ ነጥቦች አሉት።",
+        "explanationOm": "Graphii Polynomial:\n\nEnd Behavior Test:\n• Even n, aₙ > 0: (↑ ↑)\n• Even n, aₙ < 0: (↓ ↓)\n• Odd n, aₙ > 0: (↓ ↑)\n• Odd n, aₙ < 0: (↑ ↓).\n\nTurning Points: Polynomial degree n qabu turning points baay'ee isaanii n - 1 qaba.",
+        "keyTakeawayEn": "Polynomial graphs are smooth and continuous; end behavior is governed by leading term aₙxⁿ and features at most n-1 turning points."
+      },
+      {
+        "sectionId": "g10_m2_s6",
+        "headingEn": "2.6 Applications of Polynomial Functions",
+        "bodyEn": "Polynomial functions model complex non-linear volume optimization, structural design, fluid capacity, and economic cost functions.\n\nVolume Optimization of Open-Top Boxes:\nA classic application involves creating an open-top box from a rectangular cardboard sheet of length L and width W by cutting out equal squares of side length x from each of the four corners and folding up the sides.\n• Dimensions of folded box: Height = x, Length = L - 2x, Width = W - 2x.\n• Volume Polynomial Function: V(x) = x (L - 2x) (W - 2x).\n• Physical Domain Constraint: 0 < x < min(L/2, W/2).\n• Finding Maximum Volume: Evaluating the turning point of V(x) inside the physical domain gives maximum volumetric capacity.\n\nRevenue and Profit Modeling:\n• Non-Linear Demand Function: Price p(x) = -a x + b.\n• Revenue Polynomial: R(x) = x · p(x) = -a x² + b x (Quadratic polynomial yielding maximum revenue at vertex x = b / (2a)).",
+        "explanationAm": "የፖሊኖሚያል ፋንክሽን ስራ ላይ ማዋል፦\n\nየሳጥን ይዞታን ማሳደግ (Volume Optimization)፦\nርዝመቱ L እና ወርዱ W የሆነ ወረቀት አራቱን ማዕዘናት x በሚያክል ካሬ ቆርጦ በማጠፍ ክፍት ሳጥን ሲሰራ፦\n• የሳጥኑ ይዞታ ፎርሙላ፦ V(x) = x (L - 2x) (W - 2x)።\n• የ x ገደብ፦ 0 < x < W/2።\n• የ V(x) ግራፍ ከፍተኛ ነጥብ (vertex/local max) በሳጥኑ ውስጥ የሚይዘውን ከፍተኛ መጠን ይሰጠናል።",
+        "explanationOm": "Hojiirra Oolmaa Polynomial:\n\nVolume Optimization:\nGamoolee fi saandoqa uumuuf Volume V(x) = x (L - 2x) (W - 2x) fayyadamuu. Vertex V(x) oomisha guddaa kennu addaan baasa.",
+        "keyTakeawayEn": "Polynomial functions model volume optimization V(x) = x(L-2x)(W-2x) and economic non-linear profit curves."
+      }
+    ],
+    "glossary": [
+      {
+        "termEn": "Polynomial Function",
+        "termAm": "ፖሊኖሚያል ፋንክሽን",
+        "termOm": "Polynomial Function",
+        "definitionEn": "Function P(x) = aₙxⁿ + ... + a₀ with real coefficients and non-negative integer exponents.",
+        "definitionAm": "የኤክስፖነንት ፓወሩ ሙሉ ቁጥር (n ∈ 𝕎) የሆነ አልጀብራዊ ፋንክሽን።",
+        "definitionOm": "Faankshinii exponent lakkoofsa guutuu qabu."
+      },
+      {
+        "termEn": "Degree of Polynomial",
+        "termAm": "የፖሊኖሚያል ዲግሪ (Degree)",
+        "termOm": "Degree of Polynomial",
+        "definitionEn": "The highest exponent power n of variable x in a non-zero polynomial.",
+        "definitionAm": "በፖሊኖሚያል ውስጥ የሚገኝ የ x ከፍተኛው ኤክስፖነንት ፓወር።",
+        "definitionOm": "Power x guddaa polynomial keessatti argamu."
+      },
+      {
+        "termEn": "Synthetic Division",
+        "termAm": "ሲንቴቲክ ዲቪዥን",
+        "termOm": "Synthetic Division",
+        "definitionEn": "Shorthand method for dividing a polynomial P(x) by a linear binomial (x - c).",
+        "definitionAm": "ፖሊኖሚያል P(x) ን በሊኒየር አካፋይ (x - c) በቀላሉ ለማካፈል የሚያስችል ዘዴ።",
+        "definitionOm": "Malleen saphisaa P(x) (x - c) tiin qooduuf fayyadu."
+      },
+      {
+        "termEn": "Remainder Theorem",
+        "termAm": "ሪሜንደር ቴዎረም",
+        "termOm": "Remainder Theorem",
+        "definitionEn": "Theorem stating that when P(x) is divided by (x - c), the remainder is R = P(c).",
+        "definitionAm": "P(x) በ (x - c) ሲካፈል የሚቀረው ቀሪ R = P(c) መሆኑን የሚያረጋግጥ ቴዎረም።",
+        "definitionOm": "P(x) (x - c) tiin yoo qoodame Remainder R = P(c) ta'uu agarsiisa."
+      },
+      {
+        "termEn": "Factor Theorem",
+        "termAm": "ፋክተር ቴዎረም",
+        "termOm": "Factor Theorem",
+        "definitionEn": "Theorem stating that binomial (x - c) is a factor of P(x) if and only if P(c) = 0.",
+        "definitionAm": "(x - c) የ P(x) ብዜት የሚሆነው P(c) = 0 ሲሆን ብቻ መሆኑን የሚያረጋግጥ ቴዎረም።",
+        "definitionOm": "(x - c) factor P(x) ta'a yoo P(c) = 0 ta'e qofa."
+      },
+      {
+        "termEn": "End Behavior",
+        "termAm": "የመጨረሻ ጫፎች አቅጣጫ (End Behavior)",
+        "termOm": "End Behavior",
+        "definitionEn": "The asymptotic trend of a graph as x approaches positive or negative infinity.",
+        "definitionAm": "x ወደ ፖዘቲቭ ወይም ኔጌቲቭ ኢንፊኒቲ ሲሄድ የግራም ጫፎች የሚከተሉት አቅጣጫ።",
+        "definitionOm": "Kallattii graphiin x gara infinity deemu agarsiisu."
       }
     ]
   }

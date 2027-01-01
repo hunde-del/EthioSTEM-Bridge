@@ -75,13 +75,20 @@ fun EthioSTEMAppRoot() {
             Surface(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(WarmIvoryBackground)
-                    .systemBarsPadding(),
+                    .background(WarmIvoryBackground),
                 color = WarmIvoryBackground
             ) {
-                AuthScreen(
-                    onAuthSuccess = { isLoggedIn = true }
-                )
+                Column(modifier = Modifier.fillMaxSize()) {
+                    Spacer(modifier = Modifier.windowInsetsTopHeight(WindowInsets.statusBars))
+                    HorizontalDivider(color = NavBarBorder, thickness = 1.dp)
+                    Box(modifier = Modifier.weight(1f)) {
+                        AuthScreen(
+                            onAuthSuccess = { isLoggedIn = true }
+                        )
+                    }
+                    HorizontalDivider(color = NavBarBorder, thickness = 1.dp)
+                    Spacer(modifier = Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars))
+                }
             }
         } else {
             MainAppScaffold(
@@ -110,6 +117,19 @@ fun MainAppScaffold(onSignOut: () -> Unit) {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         containerColor = WarmIvoryBackground,
+        topBar = {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(WarmIvoryBackground)
+            ) {
+                Spacer(modifier = Modifier.windowInsetsTopHeight(WindowInsets.statusBars))
+                HorizontalDivider(
+                    color = NavBarBorder,
+                    thickness = 1.dp
+                )
+            }
+        },
         bottomBar = {
             Column(
                 modifier = Modifier
@@ -125,7 +145,7 @@ fun MainAppScaffold(onSignOut: () -> Unit) {
                         shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)
                     )
             ) {
-                HorizontalDivider(color = NavBarBorder, thickness = 0.75.dp)
+                HorizontalDivider(color = NavBarBorder, thickness = 1.dp)
                 NavigationBar(
                     containerColor = StandardCardWhite,
                     tonalElevation = 0.dp,
@@ -165,6 +185,8 @@ fun MainAppScaffold(onSignOut: () -> Unit) {
                         )
                     }
                 }
+                HorizontalDivider(color = NavBarBorder, thickness = 1.dp)
+                Spacer(modifier = Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars))
             }
         }
     ) { innerPadding ->
