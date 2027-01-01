@@ -4,7 +4,7 @@ AI-Powered Offline Bilingual STEM & Virtual Laboratory for Android
 
 
 
-EthioSTEM Bridge is an offline-first Native Android application built to help Ethiopian secondary school students (Grades 7–12) overcome two major educational barriers: the sudden language transition from regional mother tongues (አማርኛ / Amharic and Afaan Oromoo) to English STEM instruction, and the lack of physical science laboratories in schools.
+EthioSTEM Bridge is an offline-first Native Android application built to help Ethiopian secondary school students (Grades 9–12) overcome two major educational barriers: the sudden language transition from regional mother tongues (አማርኛ / Amharic and Afaan Oromoo) to English STEM instruction, and the lack of physical science laboratories in schools.
 
 📥 Download & Install (100% Offline After Setup)
 
